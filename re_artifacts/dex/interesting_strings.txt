@@ -1,0 +1,104 @@
+ tmpDetached
+'\nSee https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+(function() {\n    var streamRe = /https?:\/\/[^\s"'<>`\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^\s"'<>`\\]*)?/gi;\n    var phpRe    = /https?:\/\/[^\s"'<>`\\]+\.php\?[^\s"'<>`\\]*(?:m3u8|mpd)[^\s"'<>`\\]*/gi;\n    var httpRe   = /https?:\/\/[^\s"'<>`\\]{10,}/gi;\n    var streamTest = /\.(?:m3u8|mpd|mp4|webm|mkv)(\?|&|$|#)/i;\n    var manifestTest = /\.(?:m3u8|mpd)(\?|&|$|#)/i;\n    var phpTest    = /\.php\?.*(?:m3u8|mpd)/i;\n    var urls = [];\n    var fallback = [];\n\n    function addIfStream(u) {\n        u = (u || '').trim().replace(/\\/g, '').replace(/\\u0026/g, '&');\n        if (!u || u.indexOf('http') !== 0) return;\n        if (streamTest.test(u) || phpTest.test(u)) urls.push(u);\n    }\n\n    // 1. Raw <script> textContent — looser than innerHTML (no HTML entity encoding)\n    try {\n        var scripts = document.querySelectorAll('script:not([src])');\n        for (var i = 0; i < scripts.length; i++) {\n            var txt = scripts[i].textContent || '';\n            var m;\n            // Reset regex state before each use\n            streamRe.lastIndex = 0; phpRe.lastIndex = 0;\n            while ((m = streamRe.exec(txt)) !== null) addIfStream(m[0]);\n            while ((m = phpRe.exec(txt))    !== null) addIfStream(m[0]);\n            if (urls.length > 0) break;\n        }\n    } catch(e) {}\n\n    // 2. base64 candidate decoding — many embed sites encode the stream URL\n    if (urls.length === 0) {\n        try {\n            var html = document.documentElement.innerHTML;\n            // Look for base64 strings ≥30 chars (long enough to encode a URL)\n            var b64Re = /["'`]([A-Za-z0-9+\/]{30,}={0,2})["'`]/g;\n            var bm;\n            while ((bm = b64Re.exec(html)) !== null) {\n                try {\n                    var decoded = atob(bm[1]);\n                    if (decoded.indexOf('http') === 0) {\n                        streamRe.lastIndex = 0;\n                        var dm = streamRe.exec(decoded);\n                        if (dm) { addIfStream(dm[0]); if (urls.length > 0) break; }\n                    }\n                } catch(ignore) {}\n            }\n        } catch(e) {}\n    }\n\n    // 3. OG / Twitter / schema.org <meta> video tags\n    if (urls.length === 0) {\n        try {\n            var metaSelectors = [\n                'meta[property="og:video:secure_url"]',\n                'meta[property="og:video:url"]',\n                'meta[property="og:video"]',\n                'meta[name="twitter:player:stream"]',\n                'meta[name="twitter:player"]',\n                'meta[itemprop="contentUrl"]',\n                'meta[itemprop="embedUrl"]'\n            ];\n            for (var mi = 0; mi < metaSelectors.length; mi++) {\n                var meta = document.querySelector(metaSelectors[mi]);\n                if (meta) {\n                    var mc = meta.getAttribute('content') || '';\n                    if (mc.indexOf('http') === 0) {\n                        if (streamTest.test(mc) || phpTest.test(mc)) { urls.push(mc); break; }\n                        else fallback.push(mc);\n                    }\n                }\n            }\n        } catch(e) {}\n    }\n\n    // 4. data-* attributes — data-src, data-source, data-file, data-url, data-hls, data-m3u8\n    if (urls.length === 0) {\n        try {\n            var dataAttrSel = [\n                '[data-src]','[data-source]','[data-file]','[data-url]',\n                '[data-hls]','[data-m3u8]','[data-stream]','[data-video]',\n                '[data-mp4]','[data-dash]','[data-mpd]'\n            ];\n            for (var di = 0; di < dataAttrSel.length; di++) {\n                var datEls = document.querySelectorAll(dataAttrSel[di]);\n                for (var dk = 0; dk < datEls.length; dk++) {\n                    var dv = datEls[dk].dataset.src || datEls[dk].dataset.source\n                           || datEls[dk].dataset.file || datEls[dk].dataset.url\n                           || datEls[dk].dataset.hls  || datEls[dk].dataset.m3u8\n                           || datEls[dk].dataset.stream || datEls[dk].dataset.video\n                           || datEls[dk].dataset.mp4 || datEls[dk].dataset.dash\n                           || datEls[dk].dataset.mpd || '';\n                    if (dv && dv.indexOf('http') === 0) {\n                        addIfStream(dv);\n                        if (urls.length > 0) break;\n                    }\n                }\n                if (urls.length > 0) break;\n            }\n        } catch(e) {}\n    }\n\n    // 5. JSON blobs — <script type="application/json"> and JSON.parse-able inline scripts\n    if (urls.length === 0) {\n        try {\n            function walkJson(obj, depth) {\n                if (!obj || depth > 6) return;\n                if (typeof obj === 'string') { addIfStream(obj); return; }\n                if (Array.isArray(obj)) {\n                    for (var ai = 0; ai < obj.length; ai++) walkJson(obj[ai], depth + 1);\n                } else if (typeof obj === 'object') {\n                    var watchKeys = ['src','source','sources','file','files','url','hls',\n                                     'dash','mpd','m3u8','stream','video','playback_url',\n                                     'contentUrl','embedUrl','mediaUrl'];\n                    for (var wk = 0; wk < watchKeys.length; wk++) {\n                        if (obj[watchKeys[wk]]) walkJson(obj[watchKeys[wk]], depth + 1);\n                    }\n                    // Also walk all keys shallowly for unknown schemas\n                    if (depth < 2) {\n                        for (var k in obj) walkJson(obj[k], depth + 1);\n                    }\n                }\n            }\n            var jsonScripts = document.querySelectorAll(\n                'script[type="application/json"], script[type="application/ld+json"]'\n            );\n            for (var ji = 0; ji < jsonScripts.length; ji++) {\n                try {\n                    walkJson(JSON.parse(jsonScripts[ji].textContent), 0);\n                } catch(je) {}\n                if (urls.length > 0) break;\n            }\n        } catch(e) {}\n    }\n\n    // 6. <iframe> / <embed> src — nested embed fallback\n    if (urls.length === 0) {\n        try {\n            var embeds = document.querySelectorAll('iframe[src], embed[src], frame[src]');\n            for (var ei = 0; ei < embeds.length; ei++) {\n                var esrc = embeds[ei].src || embeds[ei].getAttribute('src') || '';\n                if (esrc && esrc.indexOf('http') === 0\n                        && esrc.indexOf(window.location.hostname) === -1) {\n                    fallback.push(esrc); break;\n                }\n            }\n        } catch(e) {}\n    }\n\n    if (urls.length > 0) {\n        for (var ui = 0; ui < urls.length; ui++) {\n            if (manifestTest.test(urls[ui]) || phpTest.test(urls[ui])) return urls[ui];\n        }\n        return urls[0];\n    }\n    if (fallback.length > 0) return fallback[0];\n    return '';\n})()
+(function() {\n    var urls = [];\n\n    // 1. HTML5 <video> / <source> — currentSrc is what is actually loaded/playing\n    try {\n        var els = document.querySelectorAll('video, source');\n        for (var i = 0; i < els.length; i++) {\n            var s = els[i].currentSrc || els[i].src || els[i].getAttribute('src') || '';\n            if (s && s.indexOf('http') === 0) urls.push(s);\n        }\n    } catch(e) {}\n\n    // 2. Regex scan of full page HTML — catches quoted stream URLs in any JS config\n    try {\n        var html = document.documentElement.innerHTML;\n        // Standard stream extensions\n        var re1 = /["'`](https?:\/\/[^"'`\s<>\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^"'`\s<>\\]*)?)/gi;\n        var m;\n        while ((m = re1.exec(html)) !== null) urls.push(m[1]);\n        // PHP URLs with stream extension in query string (e.g. stream.php?file=live.m3u8)\n        var re2 = /["'`](https?:\/\/[^"'`\s<>\\]+\.php\?[^"'`\s<>\\]*(?:m3u8|mpd)[^"'`\s<>\\]*)/gi;\n        while ((m = re2.exec(html)) !== null) urls.push(m[1]);\n        // .loadSource('url') / .load('url') call site patterns\n        var re3 = /\.(?:loadSource|load|setSource|setSrc)\s*\(\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;\n        while ((m = re3.exec(html)) !== null) urls.push(m[1]);\n        // JSON "file":"url" / "src":"url" / "source":"url" / "url":"url" / "hls":"url"\n        var re4 = /["'](?:file|src|source|hls|dash|url)["']\s*:\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;\n        while ((m = re4.exec(html)) !== null) urls.push(m[1]);\n    } catch(e) {}\n\n    // 3. JW Player API\n    try {\n        if (typeof jwplayer !== 'undefined') {\n            var jw = jwplayer();\n            if (jw && typeof jw.getPlaylistItem === 'function') {\n                var item = jw.getPlaylistItem();\n                if (item) {\n                    if (item.file) urls.push(item.file);\n                    var srcs = item.sources || [];\n                    for (var j = 0; j < srcs.length; j++) {\n                        if (srcs[j].file) urls.push(srcs[j].file);\n                    }\n                }\n            }\n        }\n    } catch(e) {}\n\n    // 4. Video.js API\n    try {\n        if (typeof videojs !== 'undefined') {\n            var vplayers = videojs.getPlayers() || {};\n            for (var k in vplayers) {\n                var vp = vplayers[k];\n                if (!vp) continue;\n                if (typeof vp.currentSrc === 'function') {\n                    var cs = vp.currentSrc();\n                    if (cs) urls.push(cs);\n                }\n                var optSrcs = (vp.options_ || {}).sources || [];\n                for (var l = 0; l < optSrcs.length; l++) {\n                    if (optSrcs[l].src) urls.push(optSrcs[l].src);\n                }\n            }\n        }\n    } catch(e) {}\n\n    // 5. HLS.js instance globals\n    try {\n        var hlsCandidates = ['_hls', 'hls', 'HLS', 'hlsInstance', 'hlsPlayer'];\n        for (var h = 0; h < hlsCandidates.length; h++) {\n            var hi = window[hlsCandidates[h]];\n            if (hi && hi.url) { urls.push(hi.url); break; }\n        }\n    } catch(e) {}\n\n    // 6. Clappr\n    try {\n        var cCandidates = ['_clapprPlayer', 'clapprPlayer', 'clappr'];\n        for (var c = 0; c < cCandidates.length; c++) {\n            var cp = window[cCandidates[c]];\n            if (!cp) continue;\n            var opts = cp.options || {};\n            var csrc = opts.source || (opts.sources && opts.sources[0]) || '';\n            if (csrc && typeof csrc === 'string') { urls.push(csrc); break; }\n        }\n    } catch(e) {}\n\n    // 7. DPlayer\n    try {\n        var dpCandidates = ['dp', 'dplayer', 'DPlayer', '_dplayer'];\n        for (var d = 0; d < dpCandidates.length; d++) {\n            var dp = window[dpCandidates[d]];\n            if (dp && dp.options && dp.options.video && dp.options.video.url) {\n                urls.push(dp.options.video.url); break;\n            }\n        }\n    } catch(e) {}\n\n    // 8. Shaka Player\n    try {\n        var shaka = window.shakaPlayer || window.player;\n        if (shaka && typeof shaka.getAssetUri === 'function') {\n            var uri = shaka.getAssetUri();\n            if (uri) urls.push(uri);\n        }\n    } catch(e) {}\n\n    // 9. Bitmovin\n    try {\n        var bCandidates = ['bitmovinplayer', 'bitmovin', 'bitmovinPlayer'];\n        for (var b = 0; b < bCandidates.length; b++) {\n            var bp = window[bCandidates[b]];\n            if (!bp) continue;\n            var bSrc = typeof bp.getSource === 'function' ? bp.getSource() : null;\n            if (bSrc) {\n                if (bSrc.hls) { urls.push(bSrc.hls); break; }\n                if (bSrc.dash) { urls.push(bSrc.dash); break; }\n            }\n        }\n    } catch(e) {}\n\n    // 10. Generic window.player / window.videoPlayer catch-all\n    try {\n        var generic = ['player', 'videoPlayer', 'Player', 'streamPlayer', 'myPlayer'];\n        for (var g = 0; g < generic.length; g++) {\n            var gp = window[generic[g]];\n            if (!gp) continue;\n            var gs = gp.source || gp.src\n                     || (typeof gp.currentSrc === 'function' && gp.currentSrc())\n                     || (typeof gp.getPlaybackURL === 'function' && gp.getPlaybackURL());\n            if (gs && typeof gs === 'string' && gs.indexOf('http') === 0) { urls.push(gs); break; }\n        }\n    } catch(e) {}\n\n    // Filter: first URL matching a recognised stream pattern\n    var manifestRe = /https?:\/\/.{4,}\.(?:m3u8|mpd)(\?|&|$|#)/i;\n    var directRe = /https?:\/\/.{4,}\.(?:mp4|webm|mkv)(\?|&|$|#)/i;\n    var phpRe    = /https?:\/\/.+\.php\?.*(?:m3u8|mpd)/i;\n    var direct = '';\n    for (var f = 0; f < urls.length; f++) {\n        var u = (urls[f] || '').trim().replace(/\\/g, '');\n        if (!u) continue;\n        if (manifestRe.test(u) || phpRe.test(u)) return u;\n        if (!direct && directRe.test(u)) direct = u;\n    }\n    return direct;\n})()
+, remainingSamplesAtTimestampDelta 
+, remainingTimestampDeltaChanges 
+, slug=
+, tokenApi=
+, updateLink=
+, updateWeb=
+.cdn.hotstar.com
+.m3u8
+.mpd
+/api/playlist-token
+/api/playlist-token?slug=
+/api/v1/sdk/consent?key=
+/config.json
+/index.m3u8
+/mono.m3u8?
+<LA_URL>https://x</LA_URL>
+App measurement deactivated via resources. This method is being deprecated. Please refer to https://firebase.google.com/support/guides/disable-analytics
+CREATE TABLE IF NOT EXISTS `favourites_new` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `image` TEXT NOT NULL, `slug` TEXT NOT NULL, `cat` TEXT NOT NULL, `formats` TEXT NOT NULL, `isFav` INTEGER NOT NULL, PRIMARY KEY(`id`))
+CREATE TABLE IF NOT EXISTS `favourites` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `image` TEXT NOT NULL, `slug` TEXT NOT NULL, `cat` TEXT NOT NULL, `formats` TEXT NOT NULL, `geo` TEXT NOT NULL DEFAULT 'ALL', `isFav` INTEGER NOT NULL, PRIMARY KEY(`id`))
+CREATE UNIQUE INDEX IF NOT EXISTS `index_favourites_slug` ON `favourites` (`slug`)
+Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.
+Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted
+DELETE FROM favourites WHERE slug = ?
+INSERT INTO favourites_new (id, title, image, slug, cat, formats, isFav)\nSELECT id, title, image, slug, cat, formats, isFav FROM favourites
+INSERT OR REPLACE INTO `favourites` (`id`,`title`,`image`,`slug`,`cat`,`formats`,`geo`,`isFav`) VALUES (?,?,?,?,?,?,?,?)
+Invalid google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI. provided id
+Lcom/android/installreferrer/api/InstallReferrerClient$Builder;
+Lcom/android/installreferrer/api/InstallReferrerClient;
+Lcom/android/installreferrer/api/InstallReferrerStateListener;
+Lcom/android/installreferrer/api/ReferrerDetails;
+Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+Lcom/google/android/gms/common/api/GoogleApiActivity;
+Lcom/google/android/gms/common/api/Scope;
+Lcom/google/android/gms/common/api/Status;
+Lcom/google/android/gms/common/api/internal/BasePendingResult;
+Lcom/google/android/gms/measurement/api/AppMeasurementSdk;
+Lcom/unity3d/services/core/api/Storage;
+MPD
+Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+MpdParser
+Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.
+Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.
+Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.
+Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.
+Temp-detached state out of sync with reality. holder.isTmpDetached(): 
+This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542
+UPDATE favourites SET title = ?,image = ?,cat = ?,formats = ?,geo = ? WHERE slug = ?
+[Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+[Lcom/google/android/gms/common/api/Scope;
+[Lcom/google/android/gms/common/api/Status;
+androidx.media3.datasource.rtmp.RtmpDataSource
+caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.
+format=m3u8-aapl
+format=mpd-time-csf
+getTempDir
+hotstar.com
+http://
+http://dashif.org/guidelines/last-segment-number
+http://dashif.org/guidelines/thumbnail_tile
+http://dashif.org/guidelines/trickmode
+http://dashif.org/thumbnail_tile
+http://ns.adobe.com/xap/1.0/
+http://ns.adobe.com/xap/1.0/ 
+http://schemas.android.com/apk/res/android
+http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense
+http://www.w3.org/ns/ttml#parameter
+https://
+https://aomedia.org/emsg/ID3
+https://app-measurement.com/a
+https://app-measurement.com/s/d
+https://default.url
+https://developer.apple.com/streaming/emsg-id3
+https://developers.cashraven.io
+https://dokoplay.xyz
+https://dokoplay.xyz/server_lookup.php?channel_id=premium
+https://fcmregistrations.googleapis.com/v1/projects/
+https://firebaseinstallations.googleapis.com/v1/
+https://firebaseremoteconfig.googleapis.com/v1/projects/
+https://firebaseremoteconfigrealtime.googleapis.com/v1/projects/
+https://gateway.unityads.unity3d.com/v1
+https://google.com/search?
+https://newembedplay.xyz
+https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps
+https://pscp.tv
+https://rtstv.xyz
+https://vk.com
+https://www.cricbuzz.com/
+https://www.googleadservices.com/pagead/conversion/app/deeplink?id_type=adid&sdk_version=
+https://www.hotstar.com/
+index_favourites_slug
+java.io.tmpdir
+jna.tmpdir
+jumpDrawablesToCurrentState
+m3u8
+mpd
+rtstv
+slug
+tmpDetach 
+updateLink
+updateWeb

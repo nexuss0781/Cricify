@@ -1,0 +1,15 @@
+manifest
+com.cricfytv.sports
+com.android.vending.activities.Splash (LAUNCHER/LEANBACK_LAUNCHER)
+com.android.vending.activities.MainActivity
+com.android.vending.activities.WebActivity
+com.android.vending.activities.CrashReportActivity
+com.android.vending.player.PlayerActivity
+com.android.vending.player.FloatingPlayerActivity
+com.android.vending.player.FloatingPlayerService
+com.android.vending.helpers.PushService (Firebase MESSAGING_EVENT)
+com.android.vending.helpers.CricfyCastOptionsProvider
+com.google.firebase.provider.FirebaseInitProvider
+com.google.firebase.messaging.FirebaseMessagingService
+com.unity3d.ads.adplayer.FullScreenWebViewDisplay
+permissions include INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, FOREGROUND_SERVICE, POST_NOTIFICATIONS, REQUEST_INSTALL_PACKAGES etc.

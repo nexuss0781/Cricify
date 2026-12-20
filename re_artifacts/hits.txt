@@ -1,0 +1,1112 @@
+[classes.dex]       matchDef
+[classes.dex]       matchMin
+[classes.dex]       matchPercent
+[classes.dex]   Filter did not match: 
+[classes.dex]   Filter matched!  match=0x
+[classes.dex]  and origin=?
+[classes.dex]  can only be used with android:layout_width="match_parent" (or fill_parent)
+[classes.dex]  does not match required extension for Preferences file: preferences_pb
+[classes.dex]  does not match result 
+[classes.dex]  does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}.
+[classes.dex]  does not match to required "type/subtype" format
+[classes.dex]  has sent connection request multiple times
+[classes.dex]  is invalid or does not match channel count 
+[classes.dex]  release without a matched acquire!
+[classes.dex]  requires Google Play Store, but its signature doesn't match that of Google Play services.
+[classes.dex]  tmpDetached
+[classes.dex] $transactionOrigin
+[classes.dex] %n is not valid. No matched LogEventDropped-Reason found. Treated it as REASON_UNKNOWN
+[classes.dex] ' didn't match expected id '
+[classes.dex] '. Assuming AES-CTR crypto mode.
+[classes.dex] (function() {
+    function fireClick(el) {
+        if (!el) return;
+        try { el.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new PointerEvent('pointerup',   {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('mousedown',     {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('mouseup',       {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('click',         {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.click(); } catch(e) {}
+    }
+
+    // 1. Direct video.play() — works when gesture requirement is on <video> itself
+    var videos = document.querySelectorAll('video');
+    for (var i = 0; i < videos.length; i++) {
+        try { videos[i].muted = true; videos[i].play(); } catch(e) {}
+        fireClick(videos[i]);
+    }
+
+    // 2. Play-button selectors (ordered: specific → generic)
+    //    Covers: JW Player, Video.js, Plyr, DPlayer, Flowplayer, Clappr,
+    //            Prism, custom overlays, Font Awesome / Ionicons play icons
+    var selectors = [
+        // JW Player
+        '.jw-icon-display', '.jw-display-icon-display', '.jwplayer .jw-icon-rewind',
+        // Video.js
+        '.vjs-big-play-button', '.vjs-play-control',
+        // Plyr
+        '.plyr__control--overlaid', '.plyr [data-plyr="play"]',
+        // Flowplayer
+        '.fp-play', '.fp-toggle',
+        // DPlayer
+        '.dplayer-play-icon', '.dplayer-play',
+        // Prism (Naver)
+        '.prism-big-play-btn',
+        // Bitmovin
+        '.bmpui-ui-hugeplaybacktogglebutton',
+        // Generic custom overlays
+        '.play-btn', '.play-button', '.btn-play', '.playBtn', '.play_btn',
+        '.big-play-btn', '.bigPlayBtn', '.bigPlay', '.big-play',
+        '.play-overlay', '.video-overlay', '.player-overlay', '.stream-overlay',
+        '.overlay-play', '.poster-play', '.thumb-play',
+        // Attribute-based
+        '[data-action="play"]', '[aria-label="Play"]', '[title="Play"]',
+        '[class*="play-btn"]', '[class*="playBtn"]', '[class*="play_btn"]',
+        '[class*="PlayBtn"]', '[class*="play-button"]', '[class*="PlayButton"]',
+        // Icon fonts
+        'i.fa-play', 'i.ion-play', 'i.material-icons',
+        // Broad fallback
+        'button[class*="play"]', 'span[class*="play"]',
+        'div[class*="play"]',   'a[class*="play"]'
+    ];
+
+    var clicked = false;
+    for (var j = 0; j < selectors.length; j++) {
+        try {
+            var found = document.querySelectorAll(selectors[j]);
+            for (var k = 0; k < found.length; k++) {
+                var el = found[k];
+                // Only interact with visible elements
+                if (el && (el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)) {
+                    fireClick(el);
+                    clicked = true;
+                }
+            }
+        } catch(e) {}
+        if (clicked) break;
+    }
+
+    // 3. Player library .play() calls
+    try { if (typeof jwplayer !== 'undefined') jwplayer().play(); } catch(e) {}
+    try {
+        if (typeof videojs !== 'undefined') {
+            var vps = videojs.getPlayers() || {};
+            for (var vk in vps) { try { if (vps[vk]) vps[vk].play(); } catch(e) {} }
+        }
+    } catch(e) {}
+    try { if (window.player   && typeof window.player.play   === 'function') window.player.play();   } catch(e) {}
+    try { if (window._player  && typeof window._player.play  === 'function') window._player.play();  } catch(e) {}
+    try { if (window.dp       && typeof window.dp.play       === 'function') window.dp.play();       } catch(e) {}
+    try { if (window.flowplayer && typeof window.flowplayer().play === 'function') window.flowplayer().play(); } catch(e) {}
+
+    return clicked;
+})()
+[classes.dex] (function() {
+    var streamRe = /https?:\/\/[^\s"'<>`\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^\s"'<>`\\]*)?/gi;
+    var phpRe    = /https?:\/\/[^\s"'<>`\\]+\.php\?[^\s"'<>`\\]*(?:m3u8|mpd)[^\s"'<>`\\]*/gi;
+    var httpRe   = /https?:\/\/[^\s"'<>`\\]{10,}/gi;
+    var streamTest = /\.(?:m3u8|mpd|mp4|webm|mkv)(\?|&|$|#)/i;
+    var manifestTest = /\.(?:m3u8|mpd)(\?|&|$|#)/i;
+    var phpTest    = /\.php\?.*(?:m3u8|mpd)/i;
+    var urls = [];
+    var fallback = [];
+
+    function addIfStream(u) {
+        u = (u || '').trim().replace(/\\/g, '').replace(/\\u0026/g, '&');
+        if (!u || u.indexOf('http') !== 0) return;
+        if (streamTest.test(u) || phpTest.test(u)) urls.push(u);
+    }
+
+    // 1. Raw <script> textContent — looser than innerHTML (no HTML entity encoding)
+    try {
+        var scripts = document.querySelectorAll('script:not([src])');
+        for (var i = 0; i < scripts.length; i++) {
+            var txt = scripts[i].textContent || '';
+            var m;
+            // Reset regex state before each use
+            streamRe.lastIndex = 0; phpRe.lastIndex = 0;
+            while ((m = streamRe.exec(txt)) !== null) addIfStream(m[0]);
+            while ((m = phpRe.exec(txt))    !== null) addIfStream(m[0]);
+            if (urls.length > 0) break;
+        }
+    } catch(e) {}
+
+    // 2. base64 candidate decoding — many embed sites encode the stream URL
+    if (urls.length === 0) {
+        try {
+            var html = document.documentElement.innerHTML;
+            // Look for base64 strings ≥30 chars (long enough to encode a URL)
+            var b64Re = /["'`]([A-Za-z0-9+\/]{30,}={0,2})["'`]/g;
+            var bm;
+            while ((bm = b64Re.exec(html)) !== null) {
+                try {
+                    var decoded = atob(bm[1]);
+                    if (decoded.indexOf('http') === 0) {
+                        streamRe.lastIndex = 0;
+                        var dm = streamRe.exec(decoded);
+                        if (dm) { addIfStream(dm[0]); if (urls.length > 0) break; }
+                    }
+                } catch(ignore) {}
+            }
+        } catch(e) {}
+    }
+
+    // 3. OG / Twitter / schema.org <meta> video tags
+    if (urls.length === 0) {
+        try {
+            var metaSelectors = [
+                'meta[property="og:video:secure_url"]',
+                'meta[property="og:video:url"]',
+                'meta[property="og:video"]',
+                'meta[name="twitter:player:stream"]',
+                'meta[name="twitter:player"]',
+                'meta[itemprop="contentUrl"]',
+                'meta[itemprop="embedUrl"]'
+            ];
+            for (var mi = 0; mi < metaSelectors.length; mi++) {
+                var meta = document.querySelector(metaSelectors[mi]);
+                if (meta) {
+                    var mc = meta.getAttribute('content') || '';
+                    if (mc.indexOf('http') === 0) {
+                        if (streamTest.test(mc) || phpTest.test(mc)) { urls.push(mc); break; }
+                        else fallback.push(mc);
+                    }
+                }
+            }
+        } catch(e) {}
+    }
+
+    // 4. data-* attributes — data-src, data-source, data-file, data-url, data-hls, data-m3u8
+    if (urls.length === 0) {
+        try {
+            var dataAttrSel = [
+                '[data-src]','[data-source]','[data-file]','[data-url]',
+                '[data-hls]','[data-m3u8]','[data-stream]','[data-video]',
+                '[data-mp4]','[data-dash]','[data-mpd]'
+            ];
+            for (var di = 0; di < dataAttrSel.length; di++) {
+                var datEls = document.querySelectorAll(dataAttrSel[di]);
+                for (var dk = 0; dk < datEls.length; dk++) {
+                    var dv = datEls[dk].dataset.src || datEls[dk].dataset.source
+                           || datEls[dk].dataset.file || datEls[dk].dataset.url
+                           || datEls[dk].dataset.hls  || datEls[dk].dataset.m3u8
+                           || datEls[dk].dataset.stream || datEls[dk].dataset.video
+                           || datEls[dk].dataset.mp4 || datEls[dk].dataset.dash
+                           || datEls[dk].dataset.mpd || '';
+                    if (dv && dv.indexOf('http') === 0) {
+                        addIfStream(dv);
+                        if (urls.length > 0) break;
+                    }
+                }
+                if (urls.length > 0) break;
+            }
+        } catch(e) {}
+    }
+
+    // 5. JSON blobs — <script type="application/json"> and JSON.parse-able inline scripts
+    if (urls.length === 0) {
+        try {
+            function walkJson(obj, depth) {
+                if (!obj || depth > 6) return;
+                if (typeof obj === 'string') { addIfStream(obj); return; }
+                if (Array.isArray(obj)) {
+                    for (var ai = 0; ai < obj.length; ai++) walkJson(obj[ai], depth + 1);
+                } else if (typeof obj === 'object') {
+                    var watchKeys = ['src','source','sources','file','files','url','hls',
+                                     'dash','mpd','m3u8','stream','video','playback_url',
+                                     'contentUrl','embedUrl','mediaUrl'];
+                    for (var wk = 0; wk < watchKeys.length; wk++) {
+                        if (obj[watchKeys[wk]]) walkJson(obj[watchKeys[wk]], depth + 1);
+                    }
+                    // Also walk all keys shallowly for unknown schemas
+                    if (depth < 2) {
+                        for (var k in obj) walkJson(obj[k], depth + 1);
+                    }
+                }
+            }
+            var jsonScripts = document.querySelectorAll(
+                'script[type="application/json"], script[type="application/ld+json"]'
+            );
+            for (var ji = 0; ji < jsonScripts.length; ji++) {
+                try {
+                    walkJson(JSON.parse(jsonScripts[ji].textContent), 0);
+                } catch(je) {}
+                if (urls.length > 0) break;
+            }
+        } catch(e) {}
+    }
+
+    // 6. <iframe> / <embed> src — nested embed fallback
+    if (urls.length === 0) {
+        try {
+            var embeds = document.querySelectorAll('iframe[src], embed[src], frame[src]');
+            for (var ei = 0; ei < embeds.length; ei++) {
+                var esrc = embeds[ei].src || embeds[ei].getAttribute('src') || '';
+                if (esrc && esrc.indexOf('http') === 0
+                        && esrc.indexOf(window.location.hostname) === -1) {
+                    fallback.push(esrc); break;
+                }
+            }
+        } catch(e) {}
+    }
+
+    if (urls.length > 0) {
+        for (var ui = 0; ui < urls.length; ui++) {
+            if (manifestTest.test(urls[ui]) || phpTest.test(urls[ui])) return urls[ui];
+        }
+        return urls[0];
+    }
+    if (fallback.length > 0) return fallback[0];
+    return '';
+})()
+[classes.dex] (function() {
+    var urls = [];
+
+    // 1. HTML5 <video> / <source> — currentSrc is what is actually loaded/playing
+    try {
+        var els = document.querySelectorAll('video, source');
+        for (var i = 0; i < els.length; i++) {
+            var s = els[i].currentSrc || els[i].src || els[i].getAttribute('src') || '';
+            if (s && s.indexOf('http') === 0) urls.push(s);
+        }
+    } catch(e) {}
+
+    // 2. Regex scan of full page HTML — catches quoted stream URLs in any JS config
+    try {
+        var html = document.documentElement.innerHTML;
+        // Standard stream extensions
+        var re1 = /["'`](https?:\/\/[^"'`\s<>\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^"'`\s<>\\]*)?)/gi;
+        var m;
+        while ((m = re1.exec(html)) !== null) urls.push(m[1]);
+        // PHP URLs with stream extension in query string (e.g. stream.php?file=live.m3u8)
+        var re2 = /["'`](https?:\/\/[^"'`\s<>\\]+\.php\?[^"'`\s<>\\]*(?:m3u8|mpd)[^"'`\s<>\\]*)/gi;
+        while ((m = re2.exec(html)) !== null) urls.push(m[1]);
+        // .loadSource('url') / .load('url') call site patterns
+        var re3 = /\.(?:loadSource|load|setSource|setSrc)\s*\(\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;
+        while ((m = re3.exec(html)) !== null) urls.push(m[1]);
+        // JSON "file":"url" / "src":"url" / "source":"url" / "url":"url" / "hls":"url"
+        var re4 = /["'](?:file|src|source|hls|dash|url)["']\s*:\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;
+        while ((m = re4.exec(html)) !== null) urls.push(m[1]);
+    } catch(e) {}
+
+    // 3. JW Player API
+    try {
+        if (typeof jwplayer !== 'undefined') {
+            var jw = jwplayer();
+            if (jw && typeof jw.getPlaylistItem === 'function') {
+                var item = jw.getPlaylistItem();
+                if (item) {
+                    if (item.file) urls.push(item.file);
+                    var srcs = item.sources || [];
+                    for (var j = 0; j < srcs.length; j++) {
+                        if (srcs[j].file) urls.push(srcs[j].file);
+                    }
+                }
+            }
+        }
+    } catch(e) {}
+
+    // 4. Video.js API
+    try {
+        if (typeof videojs !== 'undefined') {
+            var vplayers = videojs.getPlayers() || {};
+            for (var k in vplayers) {
+                var vp = vplayers[k];
+                if (!vp) continue;
+                if (typeof vp.currentSrc === 'function') {
+                    var cs = vp.currentSrc();
+                    if (cs) urls.push(cs);
+                }
+                var optSrcs = (vp.options_ || {}).sources || [];
+                for (var l = 0; l < optSrcs.length; l++) {
+                    if (optSrcs[l].src) urls.push(optSrcs[l].src);
+                }
+            }
+        }
+    } catch(e) {}
+
+    // 5. HLS.js instance globals
+    try {
+        var hlsCandidates = ['_hls', 'hls', 'HLS', 'hlsInstance', 'hlsPlayer'];
+        for (var h = 0; h < hlsCandidates.length; h++) {
+            var hi = window[hlsCandidates[h]];
+            if (hi && hi.url) { urls.push(hi.url); break; }
+        }
+    } catch(e) {}
+
+    // 6. Clappr
+    try {
+        var cCandidates = ['_clapprPlayer', 'clapprPlayer', 'clappr'];
+        for (var c = 0; c < cCandidates.length; c++) {
+            var cp = window[cCandidates[c]];
+            if (!cp) continue;
+            var opts = cp.options || {};
+            var csrc = opts.source || (opts.sources && opts.sources[0]) || '';
+            if (csrc && typeof csrc === 'string') { urls.push(csrc); break; }
+        }
+    } catch(e) {}
+
+    // 7. DPlayer
+    try {
+        var dpCandidates = ['dp', 'dplayer', 'DPlayer', '_dplayer'];
+        for (var d = 0; d < dpCandidates.length; d++) {
+            var dp = window[dpCandidates[d]];
+            if (dp && dp.options && dp.options.video && dp.options.video.url) {
+                urls.push(dp.options.video.url); break;
+            }
+        }
+    } catch(e) {}
+
+    // 8. Shaka Player
+    try {
+        var shaka = window.shakaPlayer || window.player;
+        if (shaka && typeof shaka.getAssetUri === 'function') {
+            var uri = shaka.getAssetUri();
+            if (uri) urls.push(uri);
+        }
+    } catch(e) {}
+
+    // 9. Bitmovin
+    try {
+        var bCandidates = ['bitmovinplayer', 'bitmovin', 'bitmovinPlayer'];
+        for (var b = 0; b < bCandidates.length; b++) {
+            var bp = window[bCandidates[b]];
+            if (!bp) continue;
+            var bSrc = typeof bp.getSource === 'function' ? bp.getSource() : null;
+            if (bSrc) {
+                if (bSrc.hls) { urls.push(bSrc.hls); break; }
+                if (bSrc.dash) { urls.push(bSrc.dash); break; }
+            }
+        }
+    } catch(e) {}
+
+    // 10. Generic window.player / window.videoPlayer catch-all
+    try {
+        var generic = ['player', 'videoPlayer', 'Player', 'streamPlayer', 'myPlayer'];
+        for (var g = 0; g < generic.length; g++) {
+            var gp = window[generic[g]];
+            if (!gp) continue;
+            var gs = gp.source || gp.src
+                     || (typeof gp.currentSrc === 'function' && gp.currentSrc())
+                     || (typeof gp.getPlaybackURL === 'function' && gp.getPlaybackURL());
+            if (gs && typeof gs === 'string' && gs.indexOf('http') === 0) { urls.push(gs); break; }
+        }
+    } catch(e) {}
+
+    // Filter: first URL matching a recognised stream pattern
+    var manifestRe = /https?:\/\/.{4,}\.(?:m3u8|mpd)(\?|&|$|#)/i;
+    var directRe = /https?:\/\/.{4,}\.(?:mp4|webm|mkv)(\?|&|$|#)/i;
+    var phpRe    = /https?:\/\/.+\.php\?.*(?:m3u8|mpd)/i;
+    var direct = '';
+    for (var f = 0; f < urls.length; f++) {
+        var u = (urls[f] || '').trim().replace(/\\/g, '');
+        if (!u) continue;
+        if (manifestRe.test(u) || phpRe.test(u)) return u;
+        if (!direct && directRe.test(u)) direct = u;
+    }
+    return direct;
+})()
+[classes.dex] ) does not match buffer size: 
+[classes.dex] ) does not match the bytes left: 
+[classes.dex] ) found match in cache: 
+[classes.dex] ) to match declared fields [
+[classes.dex] ) which do not match declared field names (
+[classes.dex] , does not match actual size 
+[classes.dex] , encryptedBlob=
+[classes.dex] , experimentIdsEncrypted=
+[classes.dex] , experimentIdsEncryptedList=
+[classes.dex] , gmsCoreDirPath=
+[classes.dex] , origin=
+[classes.dex] , originator=
+[classes.dex] , productIdOrigin=
+[classes.dex] , remainingSamplesAtTimestampDelta 
+[classes.dex] , remainingTimestampDeltaChanges 
+[classes.dex] , secret=
+[classes.dex] , slug=
+[classes.dex] , updateLink=
+[classes.dex] , updateWeb=
+[classes.dex] . This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.
+[classes.dex] .cdn.hotstar.com
+[classes.dex] .m3u8
+[classes.dex] .mpd
+[classes.dex] /api/playlist-token
+[classes.dex] /api/playlist-token?slug=
+[classes.dex] /api/v1/sdk/consent?key=
+[classes.dex] /config.json
+[classes.dex] /index.m3u8
+[classes.dex] /mono.m3u8?
+[classes.dex] AD_REVENUE_ORIGIN_AUTOMATIC_COLLECTION
+[classes.dex] AES
+[classes.dex] AES-128
+[classes.dex] AES/CBC/PKCS5PADDING
+[classes.dex] AES/CBC/PKCS7Padding
+[classes.dex] AESSettingsCipherMode 
+[classes.dex] ALTER TABLE apps ADD COLUMN unmatched_first_open_without_ad_id INTEGER;
+[classes.dex] ALTER TABLE apps ADD COLUMN unmatched_pfo INTEGER;
+[classes.dex] ALTER TABLE apps ADD COLUMN unmatched_uwa INTEGER;
+[classes.dex] ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB
+[classes.dex] ALTER TABLE events ADD COLUMN experiment_ids_encrypted_list_blob BLOB
+[classes.dex] ALTER TABLE user_attributes ADD COLUMN origin TEXT;
+[classes.dex] API_KEY_RESOURCE_NAME
+[classes.dex] Access-Control-Allow-Origin
+[classes.dex] AndroidEmbeddableWebViewAdPlayer.kt
+[classes.dex] ApiKey must be set.
+[classes.dex] App version does not match; dropping event. appId
+[classes.dex] App version does not match; dropping. appId
+[classes.dex] Attempting to initialize multiple times
+[classes.dex] Audio sample size mismatch. stsd sample size: 
+[classes.dex] AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s
+[classes.dex] BT2020
+[classes.dex] COLORSPACE_BT2020
+[classes.dex] CREATE TABLE IF NOT EXISTS `favplaylist` (`name` TEXT, `groupTitle` TEXT, `logo` TEXT, `link` TEXT NOT NULL, `userAgent` TEXT, `referrer` TEXT, `origin` TEXT, `cookie` TEXT, `drmLicense` TEXT, `drmScheme` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT, `isFav` INTEGER NOT NULL)
+[classes.dex] CREATE TABLE IF NOT EXISTS `favplaylist` (`name` TEXT, `logo` TEXT, `link` TEXT NOT NULL, `userAgent` TEXT, `referrer` TEXT, `origin` TEXT, `cookie` TEXT, `drmLicense` TEXT, `drmScheme` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT, `isFav` INTEGER NOT NULL)
+[classes.dex] CREATE TABLE IF NOT EXISTS conditional_properties ( app_id TEXT NOT NULL, origin TEXT NOT NULL, name TEXT NOT NULL, value BLOB NOT NULL, creation_timestamp INTEGER NOT NULL, active INTEGER NOT NULL, trigger_event_name TEXT, trigger_timeout INTEGER NOT NULL, timed_out_event BLOB,triggered_event BLOB, triggered_timestamp INTEGER NOT NULL, time_to_live INTEGER NOT NULL, expired_event BLOB, PRIMARY KEY (app_id, name)) ;
+[classes.dex] Cannot find the original route Id. route=
+[classes.dex] Cannot have multiple identical services: 
+[classes.dex] Cannot set horizontal (original) offset for MODE_DIALOG, ignoring
+[classes.dex] Cast socket status code 
+[classes.dex] CharMatcher.and(
+[classes.dex] CharMatcher.any()
+[classes.dex] CharMatcher.anyOf("
+[classes.dex] CharMatcher.ascii()
+[classes.dex] CharMatcher.is('
+[classes.dex] CharMatcher.isNot('
+[classes.dex] CharMatcher.javaIsoControl()
+[classes.dex] CharMatcher.none()
+[classes.dex] CodedInputStream encountered an embedded string or message which claimed to have negative size.
+[classes.dex] Combining encryption and compression is not supported
+[classes.dex] Could not find the matching GroupRouteController. routeId=
+[classes.dex] Couldn't match 
+[classes.dex] Cricfy Crash Report
+===================
+
+[classes.dex] Cricfy Support
+[classes.dex] Cricfy crash report
+[classes.dex] Cricfy stopped unexpectedly. 
+[classes.dex] CricfyPlayerManager
+[classes.dex] DATABASE_URL_RESOURCE_NAME
+[classes.dex] DEFAULT_ENDPOINT
+[classes.dex] Data size mismatch between stream (
+[classes.dex] DateTimeOriginal
+[classes.dex] Dropping non-safelisted event. appId, event name, origin
+[classes.dex] Dropping non-safelisted event. event name, origin
+[classes.dex] EGL_EXT_gl_colorspace_bt2020_hlg
+[classes.dex] EGL_EXT_gl_colorspace_bt2020_pq
+[classes.dex] Encrypted Track found but ContentEncKeyID was not found
+[classes.dex] Endpoint switch status code 
+[classes.dex] Error resolution was canceled by the user, original error message: 
+[classes.dex] Expected at least one element matching the predicate
+[classes.dex] ExternalPRequestContext{originAssociatedProductId=
+[classes.dex] Failed to load IDynamiteLoader from GmsCore: 
+[classes.dex] GPSLatitude
+[classes.dex] GPSLatitudeRef
+[classes.dex] GPSLongitude
+[classes.dex] GPSLongitudeRef
+[classes.dex] Get multiple raw event metadata records, expected one. appId
+[classes.dex] Got multiple records for app config, expected one. appId
+[classes.dex] Got multiple records for app, expected one. appId
+[classes.dex] Got multiple records for conditional property, expected one
+[classes.dex] Got multiple records for event aggregates, expected one. appId
+[classes.dex] Got multiple records for user property, expected one. appId
+[classes.dex] INSERT OR REPLACE INTO `favplaylist` (`name`,`groupTitle`,`logo`,`link`,`userAgent`,`referrer`,`origin`,`cookie`,`drmLicense`,`drmScheme`,`id`,`isFav`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+[classes.dex] If-None-Match
+[classes.dex] Ignoring region with malformed origin: 
+[classes.dex] Ignoring region with unsupported origin: 
+[classes.dex] Invalid GmsCore APK, remote loading disabled.
+[classes.dex] LIVE_TV
+[classes.dex] Landroid/app/Notification$BubbleMetadata;
+[classes.dex] Landroid/net/ssl/SSLSockets;
+[classes.dex] Landroidx/media3/exoplayer/smoothstreaming/SsMediaSource$Factory;
+[classes.dex] Lcom/android/installreferrer/api/InstallReferrerClient$Builder;
+[classes.dex] Lcom/android/installreferrer/api/InstallReferrerClient;
+[classes.dex] Lcom/android/installreferrer/api/InstallReferrerStateListener;
+[classes.dex] Lcom/android/installreferrer/api/ReferrerDetails;
+[classes.dex] Lcom/android/vending/helpers/CricfyCastOptionsProvider;
+[classes.dex] Lcom/android/vending/player/CricfyPlayerView;
+[classes.dex] Lcom/cricfytv/sports/CircularProgressBar;
+[classes.dex] Lcom/cricfytv/sports/FuckOff;
+[classes.dex] Lcom/cricfytv/sports/PP;
+[classes.dex] Lcom/cricfytv/sports/Utf8SafeTextView;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivityCrashReportBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivityMainBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivityPlaylistBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/AdapterTrackBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/AlertActivityBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/BannerLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/CatChoseDialogBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/CatItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ChannelItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/CustomAdFullBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/DialogCopyrightBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/DialogMultiStreamBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/DialogMultiStreamItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/DialogQualityToggleBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/DialogTgJoinBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/EventCatItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/EventItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ExoPlayerViewBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ExoTrackSelectionDialogBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentChannelsNewBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentFavBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentRecyclerBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentRecyclerNewBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentRecyclerPlaylistsBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentUpdateBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/FragmentWebBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/HeaderLayoutBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/HorizontalScrollTxtBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/InputLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/ListItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/LiveAdBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/LiveAnimBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/MediaBtnBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/MenuSwitchBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/MessageLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/NotItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/PlayerQualityTrackPageBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/PlaylistDetailsLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/PlaylistItemBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/RelatedDialogLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/SponsorLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/StartAlertLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/SwitchLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/TrackSelectionDialogBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/TvTopLyBinding;
+[classes.dex] Lcom/cricfytv/sports/databinding/UnlockDilaogBinding;
+[classes.dex] Lcom/drake/net/exception/NetSocketTimeoutException;
+[classes.dex] Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+[classes.dex] Lcom/google/android/gms/common/api/GoogleApiActivity;
+[classes.dex] Lcom/google/android/gms/common/api/Scope;
+[classes.dex] Lcom/google/android/gms/common/api/Status;
+[classes.dex] Lcom/google/android/gms/common/api/internal/BasePendingResult;
+[classes.dex] Lcom/google/android/gms/measurement/api/AppMeasurementSdk;
+[classes.dex] Lcom/google/android/gms/net/GmsCoreCronetProvider;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$destroy$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$$inlined$doOnAttach$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$2$1$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$2$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$2$2$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$3;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer$show$lambda$2$$inlined$doOnDetach$1;
+[classes.dex] Lcom/unity3d/ads/adplayer/AndroidEmbeddableWebViewAdPlayer;
+[classes.dex] Lcom/unity3d/ads/adplayer/EmbeddableAdPlayer$DefaultImpls;
+[classes.dex] Lcom/unity3d/ads/adplayer/EmbeddableAdPlayer;
+[classes.dex] Lcom/unity3d/ads/core/data/model/AdRevenueOrigin;
+[classes.dex] Lcom/unity3d/services/core/api/Storage;
+[classes.dex] Lcom/unity3d/services/store/gpbl/BillingOriginalJsonResponse;
+[classes.dex] Lgatewayprotocol/v1/AdRevenueEventRequestOuterClass$AdRevenueOrigin;
+[classes.dex] Lgatewayprotocol/v1/TransactionEventRequestOuterClass$TransactionOrigin;
+[classes.dex] List contains no element matching the predicate.
+[classes.dex] Ljava/net/DatagramSocket;
+[classes.dex] Ljava/net/InetSocketAddress;
+[classes.dex] Ljava/net/MulticastSocket;
+[classes.dex] Ljava/net/Socket;
+[classes.dex] Ljava/net/SocketAddress;
+[classes.dex] Ljava/net/SocketException;
+[classes.dex] Ljava/net/SocketTimeoutException;
+[classes.dex] Ljava/util/regex/Matcher;
+[classes.dex] Ljavax/crypto/spec/SecretKeySpec;
+[classes.dex] Ljavax/net/SocketFactory;
+[classes.dex] Ljavax/net/ssl/SSLSocket;
+[classes.dex] Lokhttp3/internal/ws/RealWebSocket;
+[classes.dex] Lokhttp3/internal/ws/WebSocketWriter;
+[classes.dex] Lt20;
+[classes.dex] MATCH_CONSTRAINT
+[classes.dex] MATCH_PARENT
+[classes.dex] METHOD=(NONE|AES-128|SAMPLE-AES|SAMPLE-AES-CENC|SAMPLE-AES-CTR)\s*(?:,|$)
+[classes.dex] MPD
+[classes.dex] MSG_OPPORTUNITY_AND_PLACEMENT_NOT_MATCHING
+[classes.dex] MULTIPLY
+[classes.dex] Match Starting Soon
+[classes.dex] Matching against filter 
+[classes.dex] Mismatched calls to RecursionDepth (possible error in core library)
+[classes.dex] Mismatched number of dex files found in metadata
+[classes.dex] Missing endpoint in CCTDestination extras
+[classes.dex] MpdParser
+[classes.dex] Multiple Segment elements not supported
+[classes.dex] Multiple audio presentations or assets not supported
+[classes.dex] Multiple components provide 
+[classes.dex] Multiple entries with same key: 
+[classes.dex] Multiple identical TrackGroups added to one TrackGroupArray.
+[classes.dex] Multiple renderer media clocks enabled.
+[classes.dex] Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.
+[classes.dex] Multiplying infinite duration by zero yields an undefined result.
+[classes.dex] NO_MATCH_FLAGS
+[classes.dex] Name must consist of letters, digits or _ (underscores). Type, name
+[classes.dex] Name must start with a letter or _ (underscore). Type, name
+[classes.dex] Non-system-image GmsCore APK, forcing V1
+[classes.dex] Not supported by GmsCore
+[classes.dex] Offset to encryption data was negative.
+[classes.dex] OffsetTimeOriginal
+[classes.dex] Order of dexfiles in metadata did not match baseline
+[classes.dex] Origin
+[classes.dex] Overriding TrackEncryptionBox parameters is unsupported.
+[classes.dex] Problem while matching changed view holders with the newones. The pre-layout information for the change holder 
+[classes.dex] Protocol message end-group tag did not match expected tag.
+[classes.dex] Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit. If reading multiple messages, consider resetting the counter between each message using CodedInputStream.resetSizeCounter().
+[classes.dex] REASON_HOST_MISMATCH
+[classes.dex] REQUEST_STREAMING_FIELD_NUMBER
+[classes.dex] RESPONSE_STREAMING_FIELD_NUMBER
+[classes.dex] Read buffer content mismatch
+[classes.dex] Read buffer size mismatch
+[classes.dex] Referer
+[classes.dex] Rollout has multiple affected parameter keys.Only the first key will be included in RolloutsState. rolloutId: %s, affectedParameterKeys: %s
+[classes.dex] SAMPLE-AES-CENC
+[classes.dex] SAMPLE-AES-CTR
+[classes.dex] SCORE=([\d\.]+)\b
+[classes.dex] SHOW_ACTIVITY_MISMATCH
+[classes.dex] ST2084 PQ
+[classes.dex] Sequence contains no element matching the predicate.
+[classes.dex] Skipping unsupported compressed or encrypted frame
+[classes.dex] SmoothStreamingMedia
+[classes.dex] Sony
+[classes.dex] Spurious audio timestamp (frame position mismatch): 
+[classes.dex] Spurious audio timestamp (system clock mismatch): 
+[classes.dex] Starting bind to GmsCore
+[classes.dex] StreamFormatChunk
+[classes.dex] SubSecTimeOriginal
+[classes.dex] TRANSACTION_ORIGIN_HISTORICAL
+[classes.dex] TRANSACTION_ORIGIN_LIVE_UPDATE
+[classes.dex] Temp-detached state out of sync with reality. holder.isTmpDetached(): 
+[classes.dex] The analytics session doesn't match the application ID %s
+[classes.dex] The analytics session doesn't match the receiver session ID %s.
+[classes.dex] The analytics session is null when matching with application ID.
+[classes.dex] The bytes saved do not match expectation. actual=
+[classes.dex] The encryption IV attribute must be present when an initialization segment is encrypted with METHOD=AES-128.
+[classes.dex] There are multiple DataStores active for the same file: 
+[classes.dex] TrackEncryptionBox
+[classes.dex] Trying to overwrite the existing callback. Did you send one protection to multiple ProtectionLayouts?
+[classes.dex] Two different ViewHolders have the same change ID. This might happen due to inconsistent Adapter update events or if the LayoutManager lays out the same View multiple times.
+ ViewHolder 1:
+[classes.dex] Type array mismatch
+[classes.dex] Type mismatch, expected 
+[classes.dex] UNKNOWN_MATCH_TYPE
+[classes.dex] UPDATE OR REPLACE `favplaylist` SET `name` = ?,`groupTitle` = ?,`logo` = ?,`link` = ?,`userAgent` = ?,`referrer` = ?,`origin` = ?,`cookie` = ?,`drmLicense` = ?,`drmScheme` = ?,`id` = ?,`isFav` = ? WHERE `id` = ?
+[classes.dex] UUID mismatch. Expected: 
+[classes.dex] Unable to decrypt playlist
+[classes.dex] Unexpected Error: FID NOT matching!
+[classes.dex] Unity Ads SDK ad load failed: The placement ID doesn’t match the ad format or the placement type. Check your placement settings in the Monetization dashboard.
+[classes.dex] Unity Ads SDK initialization failed: Game ID mismatch. Use the correct Game ID for the target platform from your Unity Ads Monetization dashboard.
+[classes.dex] Unmatched track of type: 
+[classes.dex] Updating a conditional user property with different origin. name, origin, origin (from DB)
+[classes.dex] Uploading requested multiple times
+[classes.dex] VBBBBLI
+[classes.dex] VBBBLI
+[classes.dex] VBBLI
+[classes.dex] VBRI bytes and ToC mismatch (using max): 
+[classes.dex] VBRI data size mismatch: 
+[classes.dex] WAITING_FOR_AVAILABLE_SOCKET
+[classes.dex] WAITING_FOR_STALLED_SOCKET_POOL
+[classes.dex] While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.
+[classes.dex] Wrong unit for millisMultiplier: 
+[classes.dex] X-Accept-Response-Streaming
+[classes.dex] [Lcom/cricfytv/sports/PP;
+[classes.dex] [Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+[classes.dex] [Lcom/google/android/gms/common/api/Scope;
+[classes.dex] [Lcom/google/android/gms/common/api/Status;
+[classes.dex] [Lcom/unity3d/ads/core/data/model/AdRevenueOrigin;
+[classes.dex] [UnityAds] Object ID and Placement ID provided does not match previously loaded ad
+[classes.dex] [sgtm] Invalid format in sgtmRealtimeAppsList
+[classes.dex] [sgtm] Percentage out of range in sgtmRealtimeAppsList
+[classes.dex] ], but no trace was active. This is caused by mismatched or missing calls to beginSpan.
+[classes.dex] _originalMessage
+[classes.dex] android.hardware.type.embedded
+[classes.dex] android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT
+[classes.dex] android.settings.SETTINGS_EMBED_DEEP_LINK_ACTIVITY
+[classes.dex] android.software.live_tv
+[classes.dex] androidx.media3.datasource.rtmp.RtmpDataSource
+[classes.dex] androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID
+[classes.dex] apiKey
+[classes.dex] app_id,origin,name,value,active,trigger_event_name,trigger_timeout,creation_timestamp,timed_out_event,triggered_event,triggered_timestamp,time_to_live,expired_event
+[classes.dex] assignabilityScore
+[classes.dex] categories/live-events.txt
+[classes.dex] clearRequestStreaming
+[classes.dex] clearResponseStreaming
+[classes.dex] com.apple.streaming.transportStreamTimestamp
+[classes.dex] com.cricfytv.sports
+[classes.dex] com.google.android.gms.net.GmsCoreCronetProvider
+[classes.dex] com.sony.dtv.hardware.panel.qfhd
+[classes.dex] com.unity3d.ads.adplayer.AndroidEmbeddableWebViewAdPlayer
+[classes.dex] com.unity3d.ads.adplayer.AndroidEmbeddableWebViewAdPlayer$show$1
+[classes.dex] com.unity3d.ads.adplayer.AndroidEmbeddableWebViewAdPlayer$show$2$1
+[classes.dex] com.unity3d.ads.adplayer.AndroidEmbeddableWebViewAdPlayer$show$2$2$1
+[classes.dex] com.unity3d.ads.adplayer.AndroidEmbeddableWebViewAdPlayer$show$3
+[classes.dex] createSocket
+[classes.dex] cricfy_notification_channel
+[classes.dex] cricfytv
+[classes.dex] detectResourceMismatches
+[classes.dex] device-encrypted-storage-info.pb
+[classes.dex] embedded
+[classes.dex] encryptedBlob
+[classes.dex] experiment_ids_encrypted_blob
+[classes.dex] experiment_ids_encrypted_list_blob
+[classes.dex] firebase_database_url
+[classes.dex] firebase_event_origin
+[classes.dex] format=m3u8-aapl
+[classes.dex] format=mpd-time-csf
+[classes.dex] frameRateMultiplier
+[classes.dex] frameRateMultiplier doesn't have 2 parts
+[classes.dex] ga_event_origin
+[classes.dex] getApiKey
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/ActivityMainBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/CatChoseDialogBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentRecyclerBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentRecyclerNewBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentUpdateBinding;
+[classes.dex] getBinding()Lcom/cricfytv/sports/databinding/FragmentWebBinding;
+[classes.dex] getLineSpacingMultiplier
+[classes.dex] getLiveEventsAdapter()Lcom/android/vending/adapters/LiveEventsAdapter;
+[classes.dex] getMaintainOriginalImageBounds
+[classes.dex] getOriginalJson
+[classes.dex] getOriginalJsonMethodName
+[classes.dex] getRequestStreaming
+[classes.dex] getRequestedWithHeaderOriginAllowList
+[classes.dex] getResponseStreaming
+[classes.dex] getTempDir
+[classes.dex] google_api_key
+[classes.dex] hasMultipleSigners
+[classes.dex] hdr-st2094-50-info
+[classes.dex] host_mismatch
+[classes.dex] hotstar.com
+[classes.dex] http-origin=
+[classes.dex] https://developer.apple.com/streaming/emsg-id3
+[classes.dex] https://newembedplay.xyz
+[classes.dex] https://www.cricbuzz.com/
+[classes.dex] https://www.hotstar.com/
+[classes.dex] identifier must contain only ASCII letters, digits or underscore: 
+[classes.dex] inPremultiplied
+[classes.dex] indianred
+[classes.dex] isEmbedded
+[classes.dex] isEncrypted
+[classes.dex] isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for 
+[classes.dex] isSafeToMultiply
+[classes.dex] isSupportedSocket
+[classes.dex] itemprop="embedUrl"\s+href="([^"]+)"
+[classes.dex] java.io.tmpdir
+[classes.dex] jna.tmpdir
+[classes.dex] jumpDrawablesToCurrentState
+[classes.dex] keys must match regex [a-z0-9_-]{1,120}: "
+[classes.dex] kotlin.Triple
+[classes.dex] layout or scroll counter cannot go below zero.Some calls are not matching
+[classes.dex] m3u8
+[classes.dex] mOrigin
+[classes.dex] match
+[classes.dex] matchFramework
+[classes.dex] matchLibrary
+[classes.dex] matchSpecificity
+[classes.dex] match_as_float
+[classes.dex] match_type
+[classes.dex] matcher
+[classes.dex] matches
+[classes.dex] media3.exoplayer.smoothstreaming
+[classes.dex] mpd
+[classes.dex] multiply
+[classes.dex] multiplyMM
+[classes.dex] native_show_activity_mismatch
+[classes.dex] next()Lkotlin/text/MatchResult;
+[classes.dex] numBytesOfEncryptedData
+[classes.dex] onOutputFormatChanged
+[classes.dex] onStop: No matching routeController found. routingController=
+[classes.dex] origin
+[classes.dex] origin=
+[classes.dex] originAssociatedProductId
+[classes.dex] original
+[classes.dex] originalAirdate
+[classes.dex] parseOriginalJson
+[classes.dex] pipl
+[classes.dex] productIdOrigin
+[classes.dex] readPrimitiveField() cannot handle embedded messages.
+[classes.dex] referer
+[classes.dex] regionMatches
+[classes.dex] requestStreaming_
+[classes.dex] responseStreaming_
+[classes.dex] select count(1) from user_attributes where app_id=? and origin=? AND name like '!_%' escape '!'
+[classes.dex] service descriptor mismatch: 
+[classes.dex] setAdRevenueOrigin
+[classes.dex] setAllowMultipleOverrides
+[classes.dex] setApiKey
+[classes.dex] setApplyEmbeddedFontSizes
+[classes.dex] setApplyEmbeddedStyles
+[classes.dex] setBubbleMetadata
+[classes.dex] setDynamicRouteDescriptors: No matching routeController found. routingController=
+[classes.dex] setFixedLengthStreamingMode
+[classes.dex] setHasNonEmbeddedTabs
+[classes.dex] setMaintainOriginalImageBounds
+[classes.dex] setOrigin
+[classes.dex] setRequestStreaming
+[classes.dex] setRequestedWithHeaderOriginAllowList
+[classes.dex] setResponseStreaming
+[classes.dex] setSupportMultipleWindows
+[classes.dex] setUnpremultipliedRequired
+[classes.dex] stateSetMatches
+[classes.dex] tmpDetach 
+[classes.dex] unmatched_first_open_without_ad_id
+[classes.dex] unmatched_pfo
+[classes.dex] unmatched_uwa
+[classes.dex] updateLink
+[classes.dex] updateWeb
+[classes2.dex]  WebSocket 
+[classes2.dex] , original: 
+[classes2.dex] , sslSocketFactory is 
+[classes2.dex] -deprecated_socketAddress
+[classes2.dex] -deprecated_socketFactory
+[classes2.dex] -deprecated_sslSocketFactory
+[classes2.dex] .OpenSSLSocketFactoryImpl
+[classes2.dex] .OpenSSLSocketImpl
+[classes2.dex] AD_REVENUE_ORIGIN_AUTOMATIC_COLLECTION_VALUE
+[classes2.dex] AD_REVENUE_ORIGIN_FIELD_NUMBER
+[classes2.dex] AD_REVENUE_ORIGIN_MANUAL_COLLECTION
+[classes2.dex] AD_REVENUE_ORIGIN_MANUAL_COLLECTION_VALUE
+[classes2.dex] AD_REVENUE_ORIGIN_UNSPECIFIED
+[classes2.dex] AD_REVENUE_ORIGIN_UNSPECIFIED_VALUE
+[classes2.dex] AdRevenueOrigin
+[classes2.dex] DEVELOPER_CONSENT_TYPE_PIPL_CONSENT
+[classes2.dex] DEVELOPER_CONSENT_TYPE_PIPL_CONSENT_VALUE
+[classes2.dex] DOT_MATCHES_ALL
+[classes2.dex] ENCRYPTION_FAILED
+[classes2.dex] Encrypted Client Hello (ECH) rejected
+[classes2.dex] Expected 'Sec-WebSocket-Accept' header value '
+[classes2.dex] Expected 'Upgrade' header value 'websocket' but was '
+[classes2.dex] Failed to close timed out socket 
+[classes2.dex] HEADER_WEB_SOCKET_EXTENSION
+[classes2.dex] It's prohibited to register multiple handlers, tried to register 
+[classes2.dex] Landroid/net/ssl/EchConfigMismatchException;
+[classes2.dex] Ljava/net/ServerSocket;
+[classes2.dex] Ljavax/net/ServerSocketFactory;
+[classes2.dex] Ljavax/net/ssl/SSLSocketFactory;
+[classes2.dex] Lokhttp3/WebSocket$Factory;
+[classes2.dex] Lokhttp3/WebSocket;
+[classes2.dex] Lokhttp3/WebSocketListener;
+[classes2.dex] Lokhttp3/internal/connection/BufferedSocket;
+[classes2.dex] Lokhttp3/internal/connection/BufferedSocketKt$asBufferedSocket$1;
+[classes2.dex] Lokhttp3/internal/connection/BufferedSocketKt;
+[classes2.dex] Lokhttp3/internal/connection/Exchange$upgradeToSocket$1;
+[classes2.dex] Lokhttp3/internal/connection/RealConnection$Companion$newTestConnection$bufferedSocket$1;
+[classes2.dex] Lokhttp3/internal/platform/android/Android10SocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/Android10SocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/Android17SocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/Android17SocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/AndroidSocketAdapter$Companion$factory$1;
+[classes2.dex] Lokhttp3/internal/platform/android/AndroidSocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/AndroidSocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/BouncyCastleSocketAdapter$Companion$factory$1;
+[classes2.dex] Lokhttp3/internal/platform/android/BouncyCastleSocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/BouncyCastleSocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/ConscryptSocketAdapter$Companion$factory$1;
+[classes2.dex] Lokhttp3/internal/platform/android/ConscryptSocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/ConscryptSocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/DeferredSocketAdapter$Factory;
+[classes2.dex] Lokhttp3/internal/platform/android/DeferredSocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/SocketAdapter;
+[classes2.dex] Lokhttp3/internal/platform/android/StandardAndroidSocketAdapter$Companion;
+[classes2.dex] Lokhttp3/internal/platform/android/StandardAndroidSocketAdapter;
+[classes2.dex] Lokhttp3/internal/ws/RealWebSocket$Close;
+[classes2.dex] Lokhttp3/internal/ws/RealWebSocket$Companion;
+[classes2.dex] Lokhttp3/internal/ws/RealWebSocket$Message;
+[classes2.dex] Lokhttp3/internal/ws/RealWebSocket$WriterTask;
+[classes2.dex] Lokhttp3/internal/ws/RealWebSocket$connect$1;
+[classes2.dex] Lokhttp3/internal/ws/WebSocketExtensions$Companion;
+[classes2.dex] Lokhttp3/internal/ws/WebSocketExtensions;
+[classes2.dex] Lokhttp3/internal/ws/WebSocketProtocol;
+[classes2.dex] Lokhttp3/internal/ws/WebSocketReader$FrameCallback;
+[classes2.dex] Lokhttp3/internal/ws/WebSocketReader;
+[classes2.dex] Lorg/bouncycastle/jsse/BCSSLSocket;
+[classes2.dex] MatchGroup(value=
+[classes2.dex] No OpenSSLSocketImpl superclass of socket of type 
+[classes2.dex] ORIGIN_FIELD_NUMBER
+[classes2.dex] OpenSSLSocketImpl
+[classes2.dex] PUBLIC_ERROR_CODE_INIT_MISMATCHED_PLATFORM
+[classes2.dex] PUBLIC_ERROR_CODE_INIT_MISMATCHED_PLATFORM_VALUE
+[classes2.dex] Proxy.address() is not an InetSocketAddress: 
+[classes2.dex] Request header not permitted: 'Sec-WebSocket-Extensions'
+[classes2.dex] Sec-WebSocket-Accept
+[classes2.dex] Sec-WebSocket-Extensions
+[classes2.dex] Sec-WebSocket-Key
+[classes2.dex] Sec-WebSocket-Version
+[classes2.dex] TLS_AES_128_CCM_8_SHA256
+[classes2.dex] TLS_AES_128_CCM_SHA256
+[classes2.dex] TLS_AES_128_GCM_SHA256
+[classes2.dex] TLS_AES_256_GCM_SHA384
+[classes2.dex] TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_DHE_DSS_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+[classes2.dex] TLS_DHE_DSS_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+[classes2.dex] TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_DH_anon_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_DH_anon_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_DH_anon_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_DH_anon_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_DH_anon_WITH_AES_256_CBC_SHA256
+[classes2.dex] TLS_DH_anon_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+[classes2.dex] TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+[classes2.dex] TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384
+[classes2.dex] TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384
+[classes2.dex] TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TLS_ECDH_anon_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_ECDH_anon_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_PSK_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_PSK_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_RSA_WITH_AES_128_CBC_SHA
+[classes2.dex] TLS_RSA_WITH_AES_128_CBC_SHA256
+[classes2.dex] TLS_RSA_WITH_AES_128_GCM_SHA256
+[classes2.dex] TLS_RSA_WITH_AES_256_CBC_SHA
+[classes2.dex] TLS_RSA_WITH_AES_256_CBC_SHA256
+[classes2.dex] TLS_RSA_WITH_AES_256_GCM_SHA384
+[classes2.dex] TRANSACTION_ORIGIN_HISTORICAL_VALUE
+[classes2.dex] TRANSACTION_ORIGIN_IAP_PLUGIN
+[classes2.dex] TRANSACTION_ORIGIN_IAP_PLUGIN_VALUE
+[classes2.dex] TRANSACTION_ORIGIN_LIVE_UPDATE_VALUE
+[classes2.dex] TRANSACTION_ORIGIN_UNSPECIFIED
+[classes2.dex] TRANSACTION_ORIGIN_UNSPECIFIED_VALUE
+[classes2.dex] This cannot happen with fixed magic multiplier and grow-only hash array. Have object hashCodes changed?
+[classes2.dex] TransactionOrigin
+[classes2.dex] UniFFI API checksum mismatch: try cleaning and rebuilding your project
+[classes2.dex] UniFFI contract version mismatch: try cleaning and rebuilding your project
+[classes2.dex] Unreadable ResponseBody! These Response objects have bodies that are stripped:
+ * Response.cacheResponse
+ * Response.networkResponse
+ * Response.priorResponse
+ * EventSourceListener
+ * WebSocketListener
+(It is safe to call contentType() and contentLength() on these response bodies.)
+[classes2.dex] Web Socket socket missing: bad interceptor?
+[classes2.dex] WebSocketExtensions(perMessageDeflate=
+[classes2.dex] [Lgatewayprotocol/v1/AdRevenueEventRequestOuterClass$AdRevenueOrigin;
+[classes2.dex] [Lgatewayprotocol/v1/TransactionEventRequestOuterClass$TransactionOrigin;
+[classes2.dex] [Lokhttp3/internal/platform/android/SocketAdapter;
+[classes2.dex] access$domainMatch
+[classes2.dex] access$pathMatch
+[classes2.dex] access-control-allow-origin
+[classes2.dex] adRevenueOrigin_
+[classes2.dex] asBufferedSocket
+[classes2.dex] clearAdRevenueOrigin
+[classes2.dex] clearOrigin
+[classes2.dex] clientBuilder.sslSocketFactory(SSLSocketFactory) not supported on JDK 8 (>= 252) or JDK 9+
+[classes2.dex] connectSocket
+[classes2.dex] consentEndpoint
+[classes2.dex] domainMatch
+[classes2.dex] failWebSocket
+[classes2.dex] failWebSocket$default
+[classes2.dex] failWebSocket$lambda$0$0
+[classes2.dex] findMatchingPins
+[classes2.dex] findMatchingRule
+[classes2.dex] forWebSocket
+[classes2.dex] getAdRevenueOrigin
+[classes2.dex] getAdRevenueOriginValue
+[classes2.dex] getDomainEncryptionMode
+[classes2.dex] getForWebSocket
+[classes2.dex] getJavaNetSocket$okhttp
+[classes2.dex] getMinWebSocketMessageToCompress$okhttp
+[classes2.dex] getOrigin
+[classes2.dex] getOriginValue
+[classes2.dex] getOriginalRequest
+[classes2.dex] getServerSocketFactory
+[classes2.dex] getSocket
+[classes2.dex] getSocket$okhttp
+[classes2.dex] getSocketFactory
+[classes2.dex] getSocketFactory$okhttp
+[classes2.dex] getSocketHost
+[classes2.dex] getSocketReused
+[classes2.dex] getSslSocketFactoryOrNull
+[classes2.dex] getSslSocketFactoryOrNull$okhttp
+[classes2.dex] getWebSocketCloseTimeout$okhttp
+[classes2.dex] if-match
+[classes2.dex] if-none-match
+[classes2.dex] isMultiplexed$okhttp
+[classes2.dex] isSocket
+[classes2.dex] javaNetSocket
+[classes2.dex] matchesCertificate
+[classes2.dex] matchesHostname
+[classes2.dex] matchesSocket
+[classes2.dex] matchesSocketFactory
+[classes2.dex] minWebSocketMessageToCompress
+[classes2.dex] minWebSocketMessageToCompress must be positive: 
+[classes2.dex] newSslSocketFactory
+[classes2.dex] newWebSocket
+[classes2.dex] origin_
+[classes2.dex] originalRequest
+[classes2.dex] pathMatch
+[classes2.dex] pipl.consent
+[classes2.dex] rawSocket
+[classes2.dex] routeMatchesAny
+[classes2.dex] setAdRevenueOriginValue
+[classes2.dex] setJavaNetSocket$okhttp
+[classes2.dex] setMinWebSocketMessageToCompress$okhttp
+[classes2.dex] setOriginValue
+[classes2.dex] setSocket$okhttp
+[classes2.dex] setSocketFactory$okhttp
+[classes2.dex] setSslSocketFactoryOrNull$okhttp
+[classes2.dex] setWebSocketCloseTimeout$okhttp
+[classes2.dex] socket
+[classes2.dex] socketAdapterFactory
+[classes2.dex] socketAdapters
+[classes2.dex] socketAddress
+[classes2.dex] socketConnectTimeoutMillis
+[classes2.dex] socketFactory
+[classes2.dex] socketFactory can't be adjusted in a network interceptor
+[classes2.dex] socketFactory instanceof SSLSocketFactory
+[classes2.dex] socketReadTimeoutMillis
+[classes2.dex] socketSinkOpen
+[classes2.dex] socketSourceOpen
+[classes2.dex] sslSocketClass
+[classes2.dex] sslSocketFactory
+[classes2.dex] sslSocketFactory == null
+[classes2.dex] sslSocketFactory can't be adjusted in a network interceptor
+[classes2.dex] sslSocketFactoryClass
+[classes2.dex] sslSocketFactoryOrNull
+[classes2.dex] task is in multiple queues
+[classes2.dex] unable to load android socket classes
+[classes2.dex] unexpected Sec-WebSocket-Extensions in response header
+[classes2.dex] upgradeToSocket
+[classes2.dex] useAsSocket$okhttp
+[classes2.dex] varyMatches
+[classes2.dex] web socket
+[classes2.dex] webSocketCloseTimeout
+[classes2.dex] webSocketCloseTimeout-LRDsOJo
+[classes2.dex] websocket
+[classes2.dex] withSocketFactory
+[classes2.dex] withSslSocketFactory
