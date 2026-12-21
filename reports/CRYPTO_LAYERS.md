@@ -1,32 +1,49 @@
 # Cryptographic / Protection Layers (Cricify)
 
-> Status: TEMPLATE / TO BE COMPLETED BY EXTERNAL AGENT
+> Evidence: DEX disassembly (`re_artifacts/jadx/snippets/`), verified invoke graph
+> (`re_artifacts/meta/verified_xrefs.json`), annotated ARM64 disassembly
+> (`re_artifacts/ghidra/`), symbols/strings (`re_artifacts/meta/native_symbols*.txt`,
+> `native_strings*.txt`, `native_plt_map.txt`). Labels as in
+> `reports/STREAMING_SOURCE_FINDINGS.md`.
 
 ## Layer table
 | Layer | Component | Purpose | Algorithm/Mechanism | Key/secret source | Input -> Output | Evidence | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | OkHttp/HTTPS | Transport protection | TLS/HTTPS | Platform TLS stack | HTTP request/response over TLS | TBD | TBD |
-| 2 | Firebase Remote Config / config endpoints | Endpoint/control indirection | Remote config + HTTPS | Firebase/project config | Config values (`tokenApi`/update flags etc.) | TBD | TBD |
-| 3 | `PlaylistCipher` / `Baker` (native) | Tokenization + decrypt/verify/merge | AES-CBC/PKCS5Padding, AES-GCM/NoPadding, HMAC-SHA256 (observed strings) | TBD (reverse native) | token/playlist payload -> decrypted/validated payload | `re_artifacts/dex/class_dump.txt`, `re_artifacts/native/libnative-lib.so.arm64` | PARTIAL |
-| 4 | WebView embed resolution | Hide final media URL behind embed player | JS DOM/player scraping (non-crypto) | N/A | embed page/player config -> m3u8/mpd/mp4 URL | `re_artifacts/dex/interesting_strings.txt` | PARTIAL |
-| 5 | Media DRM (conditional) | Protect media stream (if enabled) | Media3 DRM / ClearKey or provider DRM (confirm) | License server / stream config | encrypted stream -> decoded playback | TBD | TBD |
+| 1 | TLS (OkHttp + WebView) | Transport confidentiality/integrity | HTTPS, platform-default TLS (`SSLContext` from default `TrustManagerFactory`) | Platform PKI; **no cert pinning observed** in `jf2.c` builder lambda `Lva;` | HTTP(S) req/resp | `va.smali.txt` (SSL factory, timeouts, specs; no pin/verifier); `Ls44;->onReceivedSslError`→`cancel()` | CONFIRMED (absence of pinning INFERRED) |
+| 2 | Remote-config control plane | Endpoint rotation / kill-switch indirection | Firebase Remote Config keys `cric_api1`, `cric_api2`, `r2_config_urls`, `userAgent`; encrypted config blob at R2 URLs decrypted by Layer 3b | Google Firebase project config (values fetched by SDK) | RC values -> base URLs / config URL list | `zy.smali.txt` (`Lzy;->a/b/c`), `App.onCreate` | CONFIRMED |
+| 3a | `PlaylistCipher.seal/open` (native `libnative-lib.so`, JCE callbacks) | Token envelope for playlist API (`CFP1.`) | Key: `k1=HMAC-SHA256(salt16, master32)`, `enc=HMAC-SHA256(k1, "cricfy-playlist-v1")`; AES-256-GCM/NoPadding, 12-byte nonce, 128-bit tag, AAD=`CFP1`; wire = `CFP1.`+Base64URL-no-pad(`salt16‖nonce12‖ct‖tag`) | `master32` = Base64-decoded 44-char embedded secret (assembled in native code from `.rodata` fragments + immediates); salt/nonce from `SecureRandom` | plaintext string -> `CFP1.…` token; token -> plaintext | `PlaylistCipher_seal/open.asm.txt`, helpers `sub_6b164` (HMAC), `sub_6c3a8` (SecureRandom), `sub_6aed0` (B64 decode) | CONFIRMED |
+| 3b | `Baker.merge` → `AesDecrypt_decrypt` (native) | Unwrap/decrypt DrakeNet API + RC config payloads | Dual-candidate AES-CBC/PKCS5Padding via JCE (`sub_694f4`); candidate keys via SHA-256 derivations and embedded 16-byte fragments (`sub_68d34` ID switch: `0x1a3f,0x2b4e,0x3c5c,0x3c5d,0x4d6c`) | Embedded fragments in `.rodata` (0x3ed70–0x3f100 region) + immediates | encrypted body string -> plaintext JSON/string | `Baker_merge.asm.txt`, `AesDecrypt_decrypt.asm.txt`, `sub_694f4/sub_692c8/sub_68d34.asm.txt` | CONFIRMED mechanism; exact candidate concatenation INFERRED |
+| 4 | Legacy playlist body format (Java fallback in `Lt14;`) | Older encrypted playlist documents | AES-CBC/PKCS5Padding (JCE, DECRYPT mode 2); blob layout `[ct0:10]‖IVb64(24)‖ct[10:-54]‖KEYb64(44)‖ct[-10:]`, ct b64 = head+mid+tail | **Key and IV are embedded in the blob itself** (Base64 segments at fixed offsets) | blob string -> plaintext JSON (`[` list or `{channels}`) | `t14.smali.txt` (`Base64.decode`×3, `Cipher AES/CBC/PKCS5PADDING`, `init(2,…)`); length>78 required | CONFIRMED |
+| 5 | `x-test` access token (Java→native) | Gate playlist/config fetches | `utcAccessToken(ctx)=seal(yyyy-MM-dd'T'HH:mm:ss.SSS'Z' @UTC)` — Layer 3a over a timestamp | Same master (Layer 3a) | current UTC time -> `CFP1.…` header value | `PlaylistCipher.smali.txt` (`utcAccessToken`), `w14.smali.txt` (`x-test` header) | CONFIRMED |
+| 6 | Anti-tamper suite (native) | Block Frida/repackaging/emulator runs | `isTampered` = APK-signature verify (`apk_sig::verify`, `MappedFile` reads signing block) OR Frida detectors (Port, Maps, NamedPipe, Threads, Modules, FdScan, MemPattern) OR PLT-hook check OR (non-LiveTV → suspicious-env check). `isLiveTvDevice` checks TV/Leanback features via JNI. All `seal/open/merge` entries gate on `isTampered` and fail CLOSED to throwing/null (merge returns input unchanged) | Embedded expected-signature/fragment constants | env/ctx -> bool | `sub_66098.asm.txt` (isTampered), `sub_65c3c.asm.txt` (isLiveTvDevice), symbol table | CONFIRMED composition; bypassability INFERRED (client-side only) |
+| 7 | WebView embed resolution (non-crypto indirection) | Hide final media URL behind embed players | HTTP BFS page fetch + JS-var extraction (`EDGE/CHANNEL/SRC`), iframe chase, hidden-WebView + 3 JS sniffers (DOM/script/meta/data-*/JSON/player APIs), network capture in `shouldInterceptRequest` | N/A | embed page -> manifest URL / `EdgePlayer` | `x44.smali.txt`, `s44.smali.txt`, `w44.smali.txt`, `embed_sniffer_js_classes.dex.txt` | CONFIRMED |
+| 8 | Per-item playback headers + optional DRM | Server-directed request shaping; conditional content DRM | Headers from `PlaylistItem`/`StreamUrl` (+ `link|k=v&…` blob, auto-Referer rules); Media3 DRM `widevine`/`playready`/`clearkey` only when item supplies `drmType`+`drmLicense` | Server-issued license URL (when present) | StreamUrl -> ExoPlayer source | `b80.smali.txt` (`b80.m/c/l`), `StreamUrl` fields | CONFIRMED (DRM conditional) |
 
 ## Native crypto details (must reverse)
 ### `PlaylistCipher`
-- `utcAccessToken(Context)`: `TBD`
-- `seal(String, Context)` (JNI): `TBD`
-- `open(String, Context)` (JNI): `TBD`
-- Fields: `ACCESS_HEADER`, `PREFIX`, `UTC_PATTERN` meanings: `TBD`
+- `utcAccessToken(Context)` (Java): `seal(format(now, "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US, TZ=UTC), ctx)`. Static fields (encoded-array decoded): `ACCESS_HEADER="x-test"`, `PREFIX="CFP1."`, `UTC_PATTERN="yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"`, `INSTANCE` set in `<clinit>` after `System.loadLibrary("native-lib")`. (CONFIRMED)
+- `seal(String, Context)` (JNI, `Java_…_PlaylistCipher_seal` @0x6b44c, 3932 B):
+  1. `AntiTamper::isTampered(env,ctx)` → throw on tamper.
+  2. Build embedded base64 master secret (thread-local init: 4×8 B from `.rodata` @0x3ef08/0x3ed38/0x3ed50/0x3ee98 + imm64 `0x596b5a57344e6e66` + imm32 `0x3d30316f` = 44 chars `N9xUSHvs/GJ8wR8Jewp3shBOqKoSiRlhfnN4WZkYo10=`), `Base64.decode` → 32-byte master (length-checked `cmp #0x20`).
+  3. `salt=SecureRandom(16)`, `nonce=SecureRandom(12)` (`sub_6c3a8`).
+  4. `k1=Mac-HmacSHA256(key=salt,msg=master)` (`sub_6b164`), `encKey=Mac-HmacSHA256(key=k1,msg="cricfy-playlist-v1")` (both 32 B, checked).
+  5. `Cipher=AES/GCM/NoPadding`, `init(ENCRYPT=1, SecretKeySpec(encKey,"AES"), GCMParameterSpec(128,nonce))`, `updateAAD("CFP1")`, `doFinal(plaintext.getBytes("UTF-8"))`.
+  6. `payload=salt‖nonce‖ciphertext+tag`; `token="CFP1."+Base64.encodeToString(payload, flags=11)` (11 = URL_SAFE|NO_WRAP|NO_PADDING). (CONFIRMED instruction-by-instruction; see `re_artifacts/ghidra/Java_…_seal.asm.txt`)
+- `open(String, Context)` (JNI @0x6a038, 3736 B): mirror — `isTampered` gate, `substring(5)` (strips `CFP1.`), `Base64.decode(flags=11)`, require ≥48 B, same master decode, `salt=payload[0:16]`, `nonce=payload[16:28]`, `ct=payload[28:]`, same two HMACs, `init(DECRYPT=2,…)`, `updateAAD("CFP1")`, `doFinal` → `new String(pt,"UTF-8")`. (CONFIRMED)
+- `cricfy-playlist-v1` meaning: the HMAC **info/label** in step 4 (domain separation) — the versioned KDF context string, present in `.rodata` @0x41158 and copied by both seal/open (`_Znwm(0x13)`). (CONFIRMED)
 
 ### `Baker`
-- `merge(String, Context)` (JNI): `TBD`
+- `merge(String, Context)` (JNI @0x68fe4, 580 B): if `isTampered` → return input unchanged; else `GetStringUTFChars` → `AesDecrypt_decrypt(string)` → `NewStringUTF`. Callers: `Le81;->a` (DrakeNet converter: HTTP 2xx body → merge → JSON `code=="200"` unwrap) and `Lzy;->b` (RC `r2_config_urls` bodies). (CONFIRMED)
 
 ### libnative-lib.so findings to complete
-- Confirm `Java_com_android_vending_networking_PlaylistCipher_seal` implementation
-- Confirm role of `_Z18AesDecrypt_decrypt`
-- Confirm HMAC-SHA256 message format and verification point
-- Confirm meaning of `cricfy-playlist-v1`
-- Confirm anti-tamper gate `AntiTamperSpace::isLiveTvDevice`
+- `Java_…_seal`/`…_open`: fully reversed above. Note crypto is **JCE-in-Java via JNI callbacks** (`javax/crypto/Cipher`, `Mac`, `SecretKeySpec`, `GCMParameterSpec`, `android/util/Base64`), not a bundled AES implementation — keys transit Java byte arrays. (CONFIRMED)
+- `AesDecrypt_decrypt` (@0x67f00): Base64-decode input (`sub_692c8`, throws `"Base64 decode failed"`); two SHA-256 key-derivation blocks (`MessageDigest SHA-256 update/digest`, 32 B checks); two CBC decrypt attempts via `sub_694f4` (`"AES decrypt failed"`); second attempt key material from `sub_68d34(id)` fragment selector (alloc 16 B, 2×8 B `.rodata` loads + immediate-byte transform loop). Exact concatenation order is **INFERRED** from call/segment structure; primitives and failure strings are CONFIRMED.
+- HMAC-SHA256: `sub_6b164(env,keyVec,msgVec)` = `Mac.getInstance("HmacSHA256")` + `SecretKeySpec(key,"HmacSHA256")` + `init` + `doFinal(msg)`. Used only in seal/open derivation (2 calls each). (CONFIRMED)
+- `cricfy-playlist-v1`: KDF label (above). `CFP1.`/`CFP1`: token prefix + GCM AAD. (CONFIRMED)
+- Anti-tamper gate: every JNI entry (`seal`, `open`, `merge`) begins with `isTampered`; `merge` fails open-as-identity, `seal/open` throw. `JNI_OnLoad` (@0x67ee8) only stores the `JavaVM*` and returns `0x10006` — no `RegisterNatives`, no integrity root. Symbols are exported GLOBAL (patch/hook friendly). (CONFIRMED)
 
 ## Final client-facing layer
-Describe the exact final object/URL/string handed to ExoPlayer/WebView after all protections are resolved: `TBD`
+After all resolution, the object handed to the player is a `StreamUrl(link, api, type, title, headers, drmType, drmLicense, geo)` (`Lij3;`). For normal items `link` is a direct/progressive/HLS/DASH URL played by ExoPlayer through `OkHttpDataSource` (`jf2.c`) with `headers` applied; for `type=4` (EDGE/tokenized) `link` is the `EDGE/CHANNEL/index.m3u8` template and `api` is `EDGE/api/playlist-token?slug=CHANNEL`, with `Lfn0;` fetching the signed manifest from `api` at open time. The plaintext JSON consumed by the UI (`List<PlaylistItem>`) emerges from `Lt14;` after Layer 3a/3b/4 unwrapping. (CONFIRMED)
+
+## Key-management verdict
+One static 32-byte master secret (Base64 text assembled from `.rodata` fragments + immediates) protects every `CFP1.` token the app ever mints, including the `x-test` timestamp tokens and (by symmetry) anything the server can `open`. Per-message salt/nonce give good token hygiene, but anyone who extracts the embedded secret — as done here purely statically — can mint valid tokens offline and decrypt any captured token. The CBC layers (3b/4) likewise rely on embedded fragments / in-blob keys. This is obfuscation-grade protection, not server-grade secrecy. (CONFIRMED extraction; impact assessment in `SECURITY_RATING.md`)
