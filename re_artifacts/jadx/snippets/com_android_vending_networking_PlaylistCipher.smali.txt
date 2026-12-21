@@ -1,0 +1,43 @@
+# class Lcom/android/vending/networking/PlaylistCipher; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lcom/android/vending/networking/PlaylistCipher;
+    invoke-direct            v0, Lcom/android/vending/networking/PlaylistCipher;-><init>()V
+    sput-object              v0, Lcom/android/vending/networking/PlaylistCipher;->INSTANCE Lcom/android/vending/networking/PlaylistCipher;
+    const-string             v0, "native-lib"
+    invoke-static            v0, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xea\xc7RR\xe5-\xab\x00' | \xea\xc7\x52\x52\xe5\x2d\xab\x00
+.end method
+
+.method <init>()V  access=0x10002
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    return-void              
+    fill-array-data-payload  b'e\xfd%j\xea\xcb\x1d\x1fXmys\x04w8\x06\xf0+\xf6J!O\xd0\xd2f8G\x14\x1f\x1d\x16\x17N\x02\xb9\xba2fN46\x11\x98\xecVe\xac\x08\\R\xea\xd5e\x8eE\xa9\x97\x9f<\x9c\xa5)#~{\xf7L?\xd6\x15\x90{|\xb8\xdcg\xcf\xe2\x83#j\x91\xb5n\xa5\x00' | \x65\xfd\x25\x6a\xea\xcb\x1d\x1f\x58\x6d\x79\x73\x04\x77\x38\x06\xf0\x2b\xf6\x4a\x21\x4f\xd0\xd2\x66\x38\x47\x14\x1f\x1d\x16\x17\x4e\x02\xb9\xba\x32\x66\x4e\x34\x36\x11\x98\xec\x56\x65\xac\x08\x5c\x52\xea\xd5\x65\x8e\x45\xa9\x97\x9f\x3c\x9c\xa5\x29\x23\x7e\x7b\xf7\x4c\x3f\xd6\x15\x90\x7b\x7c\xb8\xdc\x67\xcf\xe2\x83\x23\x6a\x91\xb5\x6e\xa5\x00
+.end method
+
+.method open(Ljava/lang/String; Landroid/content/Context;)Ljava/lang/String;  [native/abstract, no code]
+
+.method seal(Ljava/lang/String; Landroid/content/Context;)Ljava/lang/String;  [native/abstract, no code]
+
+.method utcAccessToken(Landroid/content/Context;)Ljava/lang/String;  access=0x11
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v0, Ljava/text/SimpleDateFormat;
+    const-string             v1, "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+    sget-object              v2, Ljava/util/Locale;->US Ljava/util/Locale;
+    invoke-direct            v0, v1, v2, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String; Ljava/util/Locale;)V
+    const-string             v1, "UTC"
+    invoke-static            v1, Ljava/util/TimeZone;->getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone;
+    move-result-object       v1
+    invoke-virtual           v0, v1, Ljava/text/DateFormat;->setTimeZone(Ljava/util/TimeZone;)V
+    new-instance             v1, Ljava/util/Date;
+    invoke-direct            v1, Ljava/util/Date;-><init>()V
+    invoke-virtual           v0, v1, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v3, v0, v4, Lcom/android/vending/networking/PlaylistCipher;->seal(Ljava/lang/String; Landroid/content/Context;)Ljava/lang/String;
+    move-result-object       v3
+    return-object            v3
+    fill-array-data-payload  b'\xcaL\xac{\x7f$\x19\x07\xe9\xe8\xce{6\xb0\x04z5\x00' | \xca\x4c\xac\x7b\x7f\x24\x19\x07\xe9\xe8\xce\x7b\x36\xb0\x04\x7a\x35\x00
+.end method

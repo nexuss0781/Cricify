@@ -1,0 +1,179 @@
+# class Lcom/android/vending/fragments/PlaylistFragment; extends Lj21;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lvt2;
+    const-string             v1, "binding"
+    const-string             v2, "getBinding()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;"
+    const-class              v3, Lcom/android/vending/fragments/PlaylistFragment;
+    invoke-direct            v0, v3, v1, v2, Lvt2;-><init>(Ljava/lang/Class; Ljava/lang/String; Ljava/lang/String;)V
+    const/4                  v1, 1
+    new-array                v1, v1, [Lal1;
+    const/4                  v2, 0
+    aput-object              v0, v1, v2
+    sput-object              v1, Lcom/android/vending/fragments/PlaylistFragment;->s0 [Lal1;
+    return-void              
+    fill-array-data-payload  b'\x7f}LC\xeb\xecTj\xd2=\x1ba}\xef%;7\xe02Vg^hU8\x15\xf7;m\x05B\x9b\xd6d\xf8\x9e\x83;@\x8f\xdc\x9e2A\xba\x86\x1fy1\x86\x11\xfd' | \x7f\x7d\x4c\x43\xeb\xec\x54\x6a\xd2\x3d\x1b\x61\x7d\xef\x25\x3b\x37\xe0\x32\x56\x67\x5e\x68\x55\x38\x15\xf7\x3b\x6d\x05\x42\x9b\xd6\x64\xf8\x9e\x83\x3b\x40\x8f\xdc\x9e\x32\x41\xba\x86\x1f\x79\x31\x86\x11\xfd
+.end method
+
+.method <init>()V  access=0x10001
+    const                    v0, 2131558488
+    invoke-direct            v3, v0, Lj21;-><init>(I)V
+    new-instance             v0, Lza;
+    const/4                  v1, 7
+    invoke-direct            v0, v3, v1, Lza;-><init>(Landroid/content/ComponentCallbacks; I)V
+    new-instance             v1, Lrv;
+    const/4                  v2, 4
+    invoke-direct            v1, v3, v0, v2, Lrv;-><init>(Lj21; Lp41; I)V
+    sget-object              v0, Lrm1;->r Lrm1;
+    invoke-static            v0, v1, Ljy3;->p(Lrm1; Lp41;)Ljm1;
+    move-result-object       v0
+    iput-object              v0, v3, Lcom/android/vending/fragments/PlaylistFragment;->p0 Ljm1;
+    const-class              v0, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+    invoke-static            v3, v0, Ldv3;->L(Lj21; Ljava/lang/Class;)Ls31;
+    move-result-object       v0
+    iput-object              v0, v3, Lcom/android/vending/fragments/PlaylistFragment;->q0 Ls31;
+    new-instance             v0, Lpp2;
+    const/4                  v1, 1
+    invoke-direct            v0, v3, v1, Lpp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    new-instance             v1, Ltm3;
+    invoke-direct            v1, v0, Ltm3;-><init>(Lp41;)V
+    iput-object              v1, v3, Lcom/android/vending/fragments/PlaylistFragment;->r0 Ltm3;
+    return-void              
+    fill-array-data-payload  b'\xea\xd8\x03k\x8b/\xe3(\xf6\xb0\xd9~\xcfh\xa6\xfe\x12\x9d\x19g:5\xbc\x10\x7f\xd6 \xbe5j;\xa1\x84He\x97\xf10\x9ez\x80`o5y\x182\x8b\x84{\x13\n' | \xea\xd8\x03\x6b\x8b\x2f\xe3\x28\xf6\xb0\xd9\x7e\xcf\x68\xa6\xfe\x12\x9d\x19\x67\x3a\x35\xbc\x10\x7f\xd6\x20\xbe\x35\x6a\x3b\xa1\x84\x48\x65\x97\xf1\x30\x9e\x7a\x80\x60\x6f\x35\x79\x18\x32\x8b\x84\x7b\x13\x0a
+.end method
+
+.method B(Landroid/view/View;)V  access=0x11
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v5, Lcom/android/vending/fragments/PlaylistFragment;->M()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+    move-result-object       v6
+    iget-object              v6, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->b Landroid/widget/TextView;
+    const-string             v0, "Channels"
+    filled-new-array         v0, [Ljava/lang/Object;
+    move-result-object       v1
+    const                    v2, 2132017335
+    invoke-virtual           v5, v2, v1, Lj21;->j(I [Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-virtual           v6, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual           v5, Lcom/android/vending/fragments/PlaylistFragment;->M()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+    move-result-object       v6
+    iget-object              v1, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->e Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;
+    new-instance             v3, Lba1;
+    const/16                 v4, 13
+    invoke-direct            v3, v5, v4, Lba1;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v1, v3, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->setOnRefreshListener(Lmm3;)V
+    iget-object              v1, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->c Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+    iget-object              v1, v1, Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;->c Lcom/google/android/material/button/MaterialButton;
+    new-instance             v3, Lop2;
+    const/4                  v4, 0
+    invoke-direct            v3, v5, v4, Lop2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    invoke-virtual           v1, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object              v1, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->b Landroid/widget/TextView;
+    filled-new-array         v0, [Ljava/lang/Object;
+    move-result-object       v0
+    invoke-virtual           v5, v2, v0, Lj21;->j(I [Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    iget-object              v0, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->f Lcom/google/android/material/tabs/TabLayout;
+    new-instance             v1, Lrp2;
+    invoke-direct            v1, v5, Lrp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment;)V
+    iget-object              v0, v0, Lcom/google/android/material/tabs/TabLayout;->d0 Ljava/util/ArrayList;
+    invoke-virtual           v0, v1, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+    move-result              v2
+    if-nez                   v2, +005h
+    invoke-virtual           v0, v1, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual           v5, Lcom/android/vending/fragments/PlaylistFragment;->M()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+    move-result-object       v0
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->d Landroidx/recyclerview/widget/RecyclerView;
+    iget-object              v1, v5, Lcom/android/vending/fragments/PlaylistFragment;->r0 Ltm3;
+    invoke-virtual           v1, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Lbn2;
+    invoke-static            v0, v1, Ll23;->W(Landroidx/recyclerview/widget/RecyclerView; Lgo1;)V
+    iget-object              v6, v6, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;->a Landroid/widget/ImageButton;
+    new-instance             v0, Lop2;
+    const/4                  v1, 1
+    invoke-direct            v0, v5, v1, Lop2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    invoke-virtual           v6, v0, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v5, Lj21;->F()Ldb;
+    move-result-object       v6
+    check-cast               v6, Lcom/android/vending/activities/MainActivity;
+    new-instance             v0, Lpp2;
+    invoke-direct            v0, v5, v4, Lpp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    iput-object              v0, v6, Lcom/android/vending/activities/MainActivity;->H Lp41;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'/\xc5\xb6gm\x8a\x85\x00' | \x2f\xc5\xb6\x67\x6d\x8a\x85\x00
+.end method
+
+.method M()Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;  access=0x11
+    sget-object              v0, Lcom/android/vending/fragments/PlaylistFragment;->s0 [Lal1;
+    const/4                  v1, 0
+    aget-object              v0, v0, v1
+    iget-object              v1, v2, Lcom/android/vending/fragments/PlaylistFragment;->q0 Ls31;
+    invoke-virtual           v1, v2, v0, Ls31;->d1(Ljava/lang/Object; Lal1;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lcom/cricfytv/sports/databinding/FragmentPlaylistBinding;
+    return-object            v2
+    fill-array-data-payload  b'\x91y\xd8T\xd1\xb4\xb18\xbc\xe5vR\xf5\xf9\x00\x109\xe3(H)r\xa9\x13I.,\xcd\x00j~z\x95PX9\x81h9\xfa\xba\xe8\x07\xd2\x1c\xad5\xe1\x11\xcec\xb2\xf4!"U1\xfd\xfb\x01&\x7f\xaer\xd2\x00' | \x91\x79\xd8\x54\xd1\xb4\xb1\x38\xbc\xe5\x76\x52\xf5\xf9\x00\x10\x39\xe3\x28\x48\x29\x72\xa9\x13\x49\x2e\x2c\xcd\x00\x6a\x7e\x7a\x95\x50\x58\x39\x81\x68\x39\xfa\xba\xe8\x07\xd2\x1c\xad\x35\xe1\x11\xce\x63\xb2\xf4\x21\x22\x55\x31\xfd\xfb\x01\x26\x7f\xae\x72\xd2\x00
+.end method
+
+.method N()Lw14;  access=0x11
+    iget-object              v0, v0, Lcom/android/vending/fragments/PlaylistFragment;->p0 Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lw14;
+    return-object            v0
+    nop                      
+    fill-array-data-payload  b'\x05\xff\xfc~\xf2\xda?\x15u/\x05\x12-hqfc\x83z\x9e+p\xd9\xc3\x86c\xb4\xebNe\x99\x96dRZ\xf9]h\xael\x1e\x94h\xfa\xdb\x03\xdb\x1f\xd4\xb7\rs>\r&\x00' | \x05\xff\xfc\x7e\xf2\xda\x3f\x15\x75\x2f\x05\x12\x2d\x68\x71\x66\x63\x83\x7a\x9e\x2b\x70\xd9\xc3\x86\x63\xb4\xeb\x4e\x65\x99\x96\x64\x52\x5a\xf9\x5d\x68\xae\x6c\x1e\x94\x68\xfa\xdb\x03\xdb\x1f\xd4\xb7\x0d\x73\x3e\x0d\x26\x00
+.end method
+
+.method a(Ljava/lang/String;)V  access=0x11
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v1, Lcom/android/vending/fragments/PlaylistFragment;->N()Lw14;
+    move-result-object       v1
+    iget-object              v1, v1, Lw14;->h Lki3;
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4                  v0, 0
+    invoke-virtual           v1, v0, v2, Lki3;->k(Ljava/lang/Object; Ljava/lang/Object;)Z
+    return-void              
+    nop                      
+    fill-array-data-payload  b"-\x85U`\xfe\x8cM^\xb5;P[\nE\x90v'jr\x11Qj\x98\xdbk_\x1a\xc0\xaa\x1a\x15k\xc1t:\xc7d{x\x9d\xea\xc0\x06/wC;?\xab\x86\x18.)\xee\xfec\x7f^\xb4A\xf5\xcf\xde \xf0\x00" | \x2d\x85\x55\x60\xfe\x8c\x4d\x5e\xb5\x3b\x50\x5b\x0a\x45\x90\x76\x27\x6a\x72\x11\x51\x6a\x98\xdb\x6b\x5f\x1a\xc0\xaa\x1a\x15\x6b\xc1\x74\x3a\xc7\x64\x7b\x78\x9d\xea\xc0\x06\x2f\x77\x43\x3b\x3f\xab\x86\x18\x2e\x29\xee\xfe\x63\x7f\x5e\xb4\x41\xf5\xcf\xde\x20\xf0\x00
+.end method
+
+.method s(Landroid/os/Bundle;)V  access=0x11
+    invoke-super             v3, v4, Lj21;->s(Landroid/os/Bundle;)V
+    invoke-virtual           v3, Lcom/android/vending/fragments/PlaylistFragment;->N()Lw14;
+    move-result-object       v4
+    iget-object              v4, v4, Lw14;->m Lb70;
+    new-instance             v0, Lqp2;
+    const/4                  v1, 0
+    invoke-direct            v0, v3, v1, Lqp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    new-instance             v1, Ljb1;
+    const/4                  v2, 2
+    invoke-direct            v1, v0, v2, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v4, v3, v1, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v3, Lcom/android/vending/fragments/PlaylistFragment;->N()Lw14;
+    move-result-object       v4
+    iget-object              v4, v4, Lw14;->i Lki3;
+    invoke-static            v4, Lgh1;->E(Lpy0;)Lb70;
+    move-result-object       v4
+    new-instance             v0, Lqp2;
+    const/4                  v1, 1
+    invoke-direct            v0, v3, v1, Lqp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    new-instance             v1, Ljb1;
+    invoke-direct            v1, v0, v2, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v4, v3, v1, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v3, Lcom/android/vending/fragments/PlaylistFragment;->N()Lw14;
+    move-result-object       v4
+    invoke-virtual           v4, Lw14;->g()Lfw2;
+    move-result-object       v4
+    invoke-static            v4, Lgh1;->E(Lpy0;)Lb70;
+    move-result-object       v4
+    new-instance             v0, Lqp2;
+    invoke-direct            v0, v3, v2, Lqp2;-><init>(Lcom/android/vending/fragments/PlaylistFragment; I)V
+    new-instance             v1, Ljb1;
+    invoke-direct            v1, v0, v2, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v4, v3, v1, Lrp1;->d(Lmn1; Lyi2;)V
+    return-void              
+    fill-array-data-payload  b"\xea\xc6`E'$\x06'\x0fB\x01v\xd9b\xba\x00" | \xea\xc6\x60\x45\x27\x24\x06\x27\x0f\x42\x01\x76\xd9\x62\xba\x00
+.end method

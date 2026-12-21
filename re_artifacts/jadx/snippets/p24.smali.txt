@@ -1,0 +1,199 @@
+# class Lp24; extends Lu04;  (dex=classes.dex)
+
+.method m(Ln60;)Ljava/lang/Object;  access=0x11
+    instance-of              v0, v8, Ll24;
+    if-eqz                   v0, +011h
+    move-object              v0, v8
+    check-cast               v0, Ll24;
+    iget                     v1, v0, Ll24;->t I
+    const/high16             v2, -2147483648
+    and-int                  v3, v1, v2
+    if-eqz                   v3, +006h
+    sub-int/2addr            v1, v2
+    iput                     v1, v0, Ll24;->t I
+    goto                     +6h
+    new-instance             v0, Ll24;
+    invoke-direct            v0, v7, v8, Ll24;-><init>(Lp24; Ln60;)V
+    iget-object              v8, v0, Ll24;->r Ljava/lang/Object;
+    iget                     v1, v0, Ll24;->t I
+    const/4                  v2, 1
+    const/4                  v3, 0
+    if-eqz                   v1, +016h
+    if-ne                    v1, v2, +00eh
+    iget-object              v1, v0, Ll24;->q Ljava/util/Iterator;
+    iget-object              v4, v0, Ll24;->p Ljava/lang/String;
+    invoke-static            v8, Luz;->I(Ljava/lang/Object;)V
+    goto/16                  +094h
+    move-exception           v8
+    goto/16                  +099h
+    const-string             v7, "call to 'resume' before 'invoke' with coroutine"
+    invoke-static            v7, Lc;->h(Ljava/lang/String;)V
+    return-object            v3
+    invoke-static            v8, Luz;->I(Ljava/lang/Object;)V
+    sget-object              v8, Ljf2;->b Ljava/lang/String;
+    iget-object              v1, v7, Lp24;->b Landroid/content/SharedPreferences;
+    invoke-static            v1, Lsg4;->n(Landroid/content/SharedPreferences;)Ljava/lang/String;
+    move-result-object       v4
+    invoke-static            v1, Lsg4;->d(Landroid/content/SharedPreferences;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-static            Lcom/google/firebase/FirebaseApp;->getInstance()Lcom/google/firebase/FirebaseApp;
+    move-result-object       v5
+    const-class              v6, Lsz2;
+    invoke-virtual           v5, v6, Lcom/google/firebase/FirebaseApp;->get(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v5
+    check-cast               v5, Lsz2;
+    invoke-virtual           v5, Lsz2;->c()Lix0;
+    move-result-object       v5
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v6, "cric_api2"
+    invoke-virtual           v5, v6, Lix0;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v5
+    invoke-static            v5, Lsg4;->p(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v5
+    filled-new-array         v8, v4, v1, v5, [Ljava/lang/String;
+    move-result-object       v1
+    invoke-static            v1, Lqe;->R([Ljava/lang/Object;)Ljava/util/ArrayList;
+    move-result-object       v1
+    invoke-static            v1, Ltz;->w0(Ljava/lang/Iterable;)Ljava/util/Set;
+    move-result-object       v1
+    invoke-static            v1, Ltz;->t0(Ljava/lang/Iterable;)Ljava/util/List;
+    move-result-object       v1
+    new-instance             v4, Ljava/util/ArrayList;
+    invoke-direct            v4, Ljava/util/ArrayList;-><init>()V
+    invoke-interface         v1, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v1
+    invoke-interface         v1, Ljava/util/Iterator;->hasNext()Z
+    move-result              v5
+    if-eqz                   v5, +013h
+    invoke-interface         v1, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v5
+    move-object              v6, v5
+    check-cast               v6, Ljava/lang/String;
+    invoke-static            v6, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v6
+    if-nez                   v6, -011h
+    invoke-virtual           v4, v5, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto                     -16h
+    invoke-virtual           v4, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    move-result-object       v1
+    move-object              v4, v8
+    invoke-interface         v1, Ljava/util/Iterator;->hasNext()Z
+    move-result              v8
+    if-eqz                   v8, +035h
+    invoke-interface         v1, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v8
+    check-cast               v8, Ljava/lang/String;
+    sget-object              v5, Ljf2;->a Landroid/content/Context;
+    invoke-virtual           v8, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sput-object              v8, Ljf2;->b Ljava/lang/String;
+    iput-object              v4, v0, Ll24;->p Ljava/lang/String;
+    iput-object              v1, v0, Ll24;->q Ljava/util/Iterator;
+    iput                     v2, v0, Ll24;->t I
+    new-instance             v8, Lj24;
+    const/4                  v5, 2
+    invoke-direct            v8, v5, v3, v2, Lj24;-><init>(I Lk60; I)V
+    invoke-static            v8, v0, Lxf2;->i(Lf51; Lk60;)Ljava/lang/Object;
+    move-result-object       v8
+    sget-object              v5, Lh70;->p Lh70;
+    if-ne                    v8, v5, +003h
+    return-object            v5
+    check-cast               v8, Lqd;
+    invoke-virtual           v7, v8, Lp24;->l(Lqd;)V
+    sget-object              v7, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+    return-object            v7
+    instance-of              v5, v8, Ljava/util/concurrent/CancellationException;
+    if-nez                   v5, +006h
+    invoke-virtual           v8, Ljava/lang/Throwable;->printStackTrace()V
+    goto                     -37h
+    throw                    v8
+    sget-object              v7, Ljf2;->a Landroid/content/Context;
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sput-object              v4, Ljf2;->b Ljava/lang/String;
+    sget-object              v7, Ljava/lang/Boolean;->FALSE Ljava/lang/Boolean;
+    return-object            v7
+    fill-array-data-payload  b'\xd9\x19J3_\xb8\'R\xef\xa1\xcb\x06x\xb2)E\xc2!UF\x16\xa67Z\x02J\xec\xccn\x1ax\xdaw\x1aC;-V\x84\x82\xbbS\xee\xd1\xcf:=Nh`\xacB\xd1;\x1d-\xe9SPN\xce\x0b4\x91494\xa7#\x84\xf2z\xd8t\xd5\x1av4\xc75\x1d\x15\xa3G\x907\xe7\xd0q_I\xbez\xba\xa3\xa9nei\xad"\xd0' | \xd9\x19\x4a\x33\x5f\xb8\x27\x52\xef\xa1\xcb\x06\x78\xb2\x29\x45\xc2\x21\x55\x46\x16\xa6\x37\x5a\x02\x4a\xec\xcc\x6e\x1a\x78\xda\x77\x1a\x43\x3b\x2d\x56\x84\x82\xbb\x53\xee\xd1\xcf\x3a\x3d\x4e\x68\x60\xac\x42\xd1\x3b\x1d\x2d\xe9\x53\x50\x4e\xce\x0b\x34\x91\x34\x39\x34\xa7\x23\x84\xf2\x7a\xd8\x74\xd5\x1a\x76\x34\xc7\x35\x1d\x15\xa3\x47\x90\x37\xe7\xd0\x71\x5f\x49\xbe\x7a\xba\xa3\xa9\x6e\x65\x69\xad\x22\xd0
+.end method
+
+.method p(Ln60;)Ljava/lang/Object;  access=0x11
+    instance-of              v0, v6, Lo24;
+    if-eqz                   v0, +011h
+    move-object              v0, v6
+    check-cast               v0, Lo24;
+    iget                     v1, v0, Lo24;->s I
+    const/high16             v2, -2147483648
+    and-int                  v3, v1, v2
+    if-eqz                   v3, +006h
+    sub-int/2addr            v1, v2
+    iput                     v1, v0, Lo24;->s I
+    goto                     +6h
+    new-instance             v0, Lo24;
+    invoke-direct            v0, v5, v6, Lo24;-><init>(Lp24; Ln60;)V
+    iget-object              v6, v0, Lo24;->q Ljava/lang/Object;
+    iget                     v1, v0, Lo24;->s I
+    const/4                  v2, 1
+    sget-object              v3, Liw3;->a Liw3;
+    if-eqz                   v1, +011h
+    if-ne                    v1, v2, +008h
+    iget-object              v0, v0, Lo24;->p Ljava/lang/String;
+    invoke-static            v6, Luz;->I(Ljava/lang/Object;)V
+    goto                     +48h
+    const-string             v5, "call to 'resume' before 'invoke' with coroutine"
+    invoke-static            v5, Lc;->h(Ljava/lang/String;)V
+    const/4                  v5, 0
+    return-object            v5
+    invoke-static            v6, Luz;->I(Ljava/lang/Object;)V
+    invoke-static            Lcom/google/firebase/FirebaseApp;->getInstance()Lcom/google/firebase/FirebaseApp;
+    move-result-object       v6
+    const-class              v1, Lsz2;
+    invoke-virtual           v6, v1, Lcom/google/firebase/FirebaseApp;->get(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v6
+    check-cast               v6, Lsz2;
+    invoke-virtual           v6, Lsz2;->c()Lix0;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "cric_api2"
+    invoke-virtual           v6, v1, Lix0;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v4
+    invoke-static            v4, Lsg4;->p(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v4
+    invoke-virtual           v6, v1, Lix0;->c(Ljava/lang/String;)Lcr1;
+    move-result-object       v6
+    iget                     v6, v6, Lcr1;->p I
+    const/4                  v1, 2
+    if-ne                    v6, v1, +00bh
+    invoke-static            v4, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v6
+    if-nez                   v6, +005h
+    sput-object              v4, Ljf2;->b Ljava/lang/String;
+    return-object            v3
+    iput-object              v4, v0, Lo24;->p Ljava/lang/String;
+    iput                     v2, v0, Lo24;->s I
+    invoke-virtual           v5, v0, Lp24;->f(Ln60;)Ljava/lang/Object;
+    move-result-object       v6
+    sget-object              v0, Lh70;->p Lh70;
+    if-ne                    v6, v0, +003h
+    return-object            v0
+    move-object              v0, v4
+    check-cast               v6, Ljava/lang/Boolean;
+    invoke-virtual           v6, Ljava/lang/Boolean;->booleanValue()Z
+    move-result              v6
+    if-eqz                   v6, +003h
+    return-object            v3
+    sget-object              v6, Ljf2;->a Landroid/content/Context;
+    iget-object              v5, v5, Lp24;->b Landroid/content/SharedPreferences;
+    invoke-static            v5, Lsg4;->n(Landroid/content/SharedPreferences;)Ljava/lang/String;
+    move-result-object       v6
+    if-nez                   v6, +00bh
+    invoke-static            v5, Lsg4;->d(Landroid/content/SharedPreferences;)Ljava/lang/String;
+    move-result-object       v5
+    if-nez                   v5, +003h
+    goto                     +4h
+    move-object              v0, v5
+    goto                     +2h
+    move-object              v0, v6
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sput-object              v0, Ljf2;->b Ljava/lang/String;
+    return-object            v3
+    nop                      
+    fill-array-data-payload  b'\xe8\xd4\x90\t\xd3p^7%oh69\xb1[\x0eR\xdbzX\x0b\nY\x14\xe3\xc2P\x81[-\xa1\xb6\xca[>\xe0H\t\x9a!\xe76\xb8"\x00\xf9\x0b<n\xf92\xc8;\xf5,\x89~K\x10\x02\xeev\xde8\xf3\xf2\xa0Z\xcf_\xb9!\xd1\x1e.\x00' | \xe8\xd4\x90\x09\xd3\x70\x5e\x37\x25\x6f\x68\x36\x39\xb1\x5b\x0e\x52\xdb\x7a\x58\x0b\x0a\x59\x14\xe3\xc2\x50\x81\x5b\x2d\xa1\xb6\xca\x5b\x3e\xe0\x48\x09\x9a\x21\xe7\x36\xb8\x22\x00\xf9\x0b\x3c\x6e\xf9\x32\xc8\x3b\xf5\x2c\x89\x7e\x4b\x10\x02\xee\x76\xde\x38\xf3\xf2\xa0\x5a\xcf\x5f\xb9\x21\xd1\x1e\x2e\x00
+.end method

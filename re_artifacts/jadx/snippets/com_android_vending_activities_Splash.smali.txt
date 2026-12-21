@@ -1,0 +1,146 @@
+# class Lcom/android/vending/activities/Splash; extends Ldb;  (dex=classes.dex)
+
+.method onCreate(Landroid/os/Bundle;)V  access=0x11
+    invoke-super             v8, v9, Ld20;->onCreate(Landroid/os/Bundle;)V
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v9
+    iget-object              v9, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->a Landroid/widget/RelativeLayout;
+    invoke-virtual           v8, v9, Ldb;->setContentView(Landroid/view/View;)V
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v9
+    iget-object              v9, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->a Landroid/widget/RelativeLayout;
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4                  v0, 0
+    const/4                  v1, 3
+    invoke-static            v8, v0, v1, Lkn0;->a(Ldb; Lzm3; I)V
+    new-instance             v2, Lhr0;
+    const/4                  v3, 6
+    invoke-direct            v2, v3, Lhr0;-><init>(I)V
+    sget-object              v3, Ln04;->a Ljava/util/WeakHashMap;
+    invoke-static            v9, v2, Le04;->c(Landroid/view/View; Lmj2;)V
+    new-instance             v9, Lz4;
+    const/4                  v2, 1
+    invoke-direct            v9, v2, Lz4;-><init>(I)V
+    new-instance             v3, Lba1;
+    const/16                 v4, 21
+    invoke-direct            v3, v8, v4, Lba1;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v8, v9, v3, Ld20;->registerForActivityResult(Ly4; Lx4;)La5;
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v9
+    iget-object              v9, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->c Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+    iget-object              v9, v9, Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;->c Lcom/google/android/material/button/MaterialButton;
+    new-instance             v3, Lfg3;
+    invoke-direct            v3, v8, v2, Lfg3;-><init>(Lcom/android/vending/activities/Splash; I)V
+    invoke-virtual           v9, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v9
+    iget-object              v2, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->j Lcom/google/android/material/button/MaterialButton;
+    new-instance             v3, Lfg3;
+    const/4                  v4, 2
+    invoke-direct            v3, v8, v4, Lfg3;-><init>(Lcom/android/vending/activities/Splash; I)V
+    invoke-virtual           v2, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object              v2, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->f Lcom/google/android/material/button/MaterialButton;
+    new-instance             v3, Lfg3;
+    invoke-direct            v3, v8, v1, Lfg3;-><init>(Lcom/android/vending/activities/Splash; I)V
+    invoke-virtual           v2, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object              v2, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->g Lcom/google/android/material/button/MaterialButton;
+    new-instance             v3, Lrs;
+    const/16                 v4, 17
+    invoke-direct            v3, v4, v9, v8, Lrs;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-virtual           v2, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Z()Lp24;
+    move-result-object       v9
+    iget-object              v9, v9, Lp24;->e Lkb2;
+    new-instance             v2, Lgg3;
+    const/4                  v3, 0
+    invoke-direct            v2, v8, v3, Lgg3;-><init>(Lcom/android/vending/activities/Splash; I)V
+    new-instance             v4, Lnt;
+    const/16                 v5, 8
+    invoke-direct            v4, v2, v5, Lnt;-><init>(Lr41; I)V
+    invoke-virtual           v9, v8, v4, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v9
+    iget-object              v9, v9, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->i Landroid/widget/TextView;
+    invoke-virtual           v8, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    move-result-object       v2
+    invoke-virtual           v8, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object       v4
+    invoke-virtual           v2, v4, v3, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;
+    move-result-object       v2
+    iget-object              v2, v2, Landroid/content/pm/PackageInfo;->versionName Ljava/lang/String;
+    if-nez                   v2, +004h
+    const-string             v2, ""
+    filled-new-array         v2, [Ljava/lang/Object;
+    move-result-object       v2
+    const                    v4, 2132017824
+    invoke-virtual           v8, v4, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v9, v2, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const-string             v9, "com.cricfytv.sports"
+    invoke-virtual           v8, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v9, v2, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v9
+    if-eqz                   v9, +049h
+    invoke-virtual           v8, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+    move-result-object       v9
+    invoke-virtual           v9, Ljava/io/File;->getPath()Ljava/lang/String;
+    move-result-object       v9
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v9, Ljava/lang/String;->length()I
+    move-result              v2
+    move                     v4, v3
+    move                     v5, v4
+    if-ge                    v4, v2, +012h
+    invoke-virtual           v9, v4, Ljava/lang/String;->charAt(I)C
+    move-result              v6
+    if-le                    v5, v1, +003h
+    goto                     +ah
+    const/16                 v7, 46
+    if-ne                    v6, v7, +004h
+    add-int/lit8             v5, v5, 1
+    add-int/lit8             v4, v4, 1
+    goto                     -11h
+    const-string             v2, "999"
+    invoke-static            v9, v2, v3, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v9
+    if-eqz                   v9, +003h
+    goto                     +1ch
+    if-gt                    v5, v1, +01bh
+    invoke-static            v8, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v9
+    if-nez                   v9, +00dh
+    invoke-static            v8, Ll23;->g(Ldb;)Z
+    move-result              v9
+    if-eqz                   v9, +003h
+    goto                     +5h
+    invoke-virtual           v8, Landroid/app/Activity;->finishAffinity()V
+    goto                     +ch
+    invoke-virtual           v8, Lcom/android/vending/activities/Splash;->Z()Lp24;
+    move-result-object       v9
+    invoke-virtual           v9, Lp24;->j()V
+    goto                     +4h
+    invoke-virtual           v8, Landroid/app/Activity;->finishAffinity()V
+    invoke-static            v8, Lzz4;->l(Lmn1;)Lfn1;
+    move-result-object       v9
+    new-instance             v2, Ljg3;
+    invoke-direct            v2, v8, v0, v3, Ljg3;-><init>(Lcom/android/vending/activities/Splash; Lk60; I)V
+    invoke-static            v9, v0, v2, v1, Lng1;->o(Lg70; Lu60; Lf51; I)Lzh3;
+    sget                     v9, Landroid/os/Build$VERSION;->SDK_INT I
+    const/16                 v0, 33
+    if-lt                    v9, v0, +014h
+    const-string             v9, "android.permission.POST_NOTIFICATIONS"
+    invoke-static            v8, v9, Ldh2;->b(Landroid/content/Context; Ljava/lang/String;)I
+    move-result              v0
+    if-eqz                   v0, +00ch
+    filled-new-array         v9, [Ljava/lang/String;
+    move-result-object       v9
+    const/16                 v0, 101
+    invoke-static            v8, v9, v0, Ldh2;->v(Landroid/app/Activity; [Ljava/lang/String; I)V
+    return-void              
+    iget-object              v8, v8, Lcom/android/vending/activities/Splash;->x Ld10;
+    sget-object              v9, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+    invoke-virtual           v8, v9, Lpi1;->K(Ljava/lang/Object;)Z
+    return-void              
+    fill-array-data-payload  b"e+-ib\x8b\x15%\x1a\xfe\xd2:\xfd\x1b\xe1\x14I\x8a\x1d\x81BlL\xa2\xf6\x08d\xa8\xbe\xf1\xc1\x1f\xd6\\\xc5\x07\xdb6\r\xbf\xfc'\x81\xb1\xcc\x17\x0b\xc2\x04\x95\xfb\x804\xe1_\x16V\x8f\x1e\xd0\x10{Q#;aM<\xbfW\xbf8\x00%\xb1\xdat*\x0e\x13\x8biy\x19L0\x07\xf3\x00\xe8" | \x65\x2b\x2d\x69\x62\x8b\x15\x25\x1a\xfe\xd2\x3a\xfd\x1b\xe1\x14\x49\x8a\x1d\x81\x42\x6c\x4c\xa2\xf6\x08\x64\xa8\xbe\xf1\xc1\x1f\xd6\x5c\xc5\x07\xdb\x36\x0d\xbf\xfc\x27\x81\xb1\xcc\x17\x0b\xc2\x04\x95\xfb\x80\x34\xe1\x5f\x16\x56\x8f\x1e\xd0\x10\x7b\x51\x23\x3b\x61\x4d\x3c\xbf\x57\xbf\x38\x00\x25\xb1\xda\x74\x2a\x0e\x13\x8b\x69\x79\x19\x4c\x30\x07\xf3\x00\xe8
+.end method

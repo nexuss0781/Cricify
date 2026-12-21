@@ -1,0 +1,208 @@
+callers_of_interest:
+  Lcom/android/vending/networking/PlaylistCipher;->seal  <-  ['Lcom/android/vending/networking/PlaylistCipher;->utcAccessToken(Landroid/content/Context;):Ljava/lang/String;', 'Lku;-><init>(Lmu;):V', 'Lx14;-><init>(Lws1;, Ly14;, Lk60;):V']
+  Lcom/android/vending/networking/Baker;->merge  <-  ['Le81;->a(Ljava/lang/reflect/Type;, Lokhttp3/Response;):Ljava/lang/Object;', 'Lzy;->b(Ln60;):Ljava/lang/Object;']
+  Lcom/android/vending/networking/PlaylistCipher;->open  <-  ['Lt14;->invokeSuspend(Ljava/lang/Object;):Ljava/lang/Object;']
+  Lcom/android/vending/networking/PlaylistCipher;->utcAccessToken  <-  ['Lw14;->h(Lg70;, Ln60;):Ljava/lang/Object;']
+
+method_string_refs (key needles):
+  Lae1;->a([B):Lve1; -> ['/index.m3u8']
+  Low1;->w([I, Z):V -> ['makeStreamRequest']
+  Lb80;->a(Lij3;):Liz1; -> ['m3u8']
+  Lb80;->c(Lij3;):Lnm; -> ['.m3u8', 'm3u8']
+  Lb80;->l(Lij3;, Ljava/lang/String;):Lbl2; -> ['.cdn.hotstar.com', 'hotstar.com', 'https://www.hotstar.com/']
+  Lb8;->invoke():Ljava/lang/Object; -> ['https://rtstv.xyz']
+  Lcom/android/vending/player/CricfyPlayerView;-><init>(Landroid/content/Context;, Landroid/util/AttributeSet;, I):V -> ['rtstv']
+  Lcom/unity3d/ads/adplayer/webviewpool/AndroidWebViewPool;->resetEntry$suspendImpl(Lcom/unity3d/ads/adplayer/webviewpool/AndroidWebViewPool;, Lcom/unity3d/ads/adplayer/webviewpool/PoolEntry;, Lk60;):Ljava/lang/Object; -> ['(function() {\n    var urls = [];\n\n    // 1. HTML5 <video> / <source> — currentSrc is what is actuall...<len=5873>']
+  Lcom/unity3d/ads/core/domain/AndroidGetAdViewerRequest;->invoke(Lcom/google/protobuf/ByteString;, Lcom/google/protobuf/ByteString;, Lk60;):Ljava/lang/Object; -> ['(function() {\n    var urls = [];\n\n    // 1. HTML5 <video> / <source> — currentSrc is what is actuall...<len=5873>']
+  Lcom/unity3d/services/core/properties/SdkProperties;->getDefaultConfigUrl(Ljava/lang/String;):Ljava/lang/String; -> ['/config.json']
+  Lfn0;->i(Lta0;):J -> ['.m3u8']
+  Lgd2;->invoke(Ljava/lang/Object;):Ljava/lang/Object; -> ['https://dokoplay.xyz']
+  Ll44;->onLoadResource(Landroid/webkit/WebView;, Ljava/lang/String;):V -> ['.m3u8']
+  Lp44;->toString():Ljava/lang/String; -> [', tokenApi=']
+  Lr82;->w(Lzv2;, Lxg2;, Lmo1;, Lrw3;, Lnt0;, Leu1;):Lr82; -> ['(function() {\n    var urls = [];\n\n    // 1. HTML5 <video> / <source> — currentSrc is what is actuall...<len=5873>']
+  Lud;->invoke(Ljava/lang/Object;, Ljava/lang/Object;):Ljava/lang/Object; -> ['rtstv']
+  Lx44;-><clinit>():V -> ['(function() {\n    function fireClick(el) {\n        if (!el) return;\n        try { el.dispatchEvent(n...<len=3886>', '(function() {\n    var streamRe = /https?:\\/\\/[^\\s"\'<>`\\\\]{6,}\\.(?:m3u8|mpd|mp4|webm|mkv)(?:\\?[^\\s"\'<...<len=6868>', '(function() {\n    var urls = [];\n\n    // 1. HTML5 <video> / <source> — currentSrc is what is actuall...<len=5873>']
+  Lx44;->h(Ljava/lang/String;):Z -> ['m3u8']
+  Lx44;->k(Ljava/lang/String;, Ljava/lang/String;):Lp44; -> ['/api/playlist-token', '/api/playlist-token?slug=', '/index.m3u8']
+  Lya;->intercept(Lokhttp3/Interceptor$Chain;):Lokhttp3/Response; -> ['rtstv']
+  Lzh4;->a(Ljava/lang/Class;):Lci4; -> ['/api/playlist-token?slug=']
+  Lzo2;->invokeSuspend(Ljava/lang/Object;):Ljava/lang/Object; -> ['/mono.m3u8?', '/premium']
+  Lzx3;->N(Landroid/net/Uri;, Ljava/lang/String;):I -> ['format=m3u8-aapl', 'm3u8']
+
+player/web launch-site type refs:
+  {'method': 'Landroid/support/v4/media/session/d;->onTransact(I, Landroid/os/Parcel;, Landroid/os/Parcel;, I):Z', 'types': ['Lcom/android/vending/networking/Baker;']}
+  {'method': 'Landroidx/drawerlayout/widget/DrawerLayout;-><init>(Landroid/content/Context;, Landroid/util/AttributeSet;):V', 'types': ['Lcom/android/vending/networking/Baker;']}
+  {'method': 'Lb8;->invoke():Ljava/lang/Object;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Lbb1;->run():V', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Lcom/android/vending/activities/MainActivity;->e0(Landroid/os/Bundle;, Ljava/lang/String;):V', 'types': ['Lcom/android/vending/player/PlayerActivity;']}
+  {'method': 'Lcom/android/vending/fragments/WebFragment;-><clinit>():V', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+  {'method': 'Lcom/android/vending/networking/Baker;-><clinit>():V', 'types': ['Lcom/android/vending/networking/Baker;']}
+  {'method': 'Lcom/android/vending/networking/PlaylistCipher;-><clinit>():V', 'types': ['Lcom/android/vending/networking/PlaylistCipher;']}
+  {'method': 'Lcom/android/vending/player/CricfyPlayerView;->u(Ljava/lang/String;):V', 'types': ['Lcom/android/vending/networking/Baker;']}
+  {'method': 'Lcom/android/vending/player/PlayerActivity;-><clinit>():V', 'types': ['Lcom/android/vending/player/PlayerActivity;']}
+  {'method': 'Ldz;->d(Ljava/lang/String;, [Ljava/lang/String;, Lc00;):Lcz;', 'types': ['Lcom/android/vending/player/PlayerActivity;']}
+  {'method': 'Lft0;->l(I):Lk3;', 'types': ['Lcom/android/vending/networking/Baker;']}
+  {'method': 'Lg7;->create(Ljava/lang/Object;, Lk60;):Lk60;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Lg7;->invokeSuspend(Ljava/lang/Object;):Ljava/lang/Object;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ljg3;->invokeSuspend(Ljava/lang/Object;):Ljava/lang/Object;', 'types': ['Lcom/android/vending/player/PlayerActivity;']}
+  {'method': 'Ll44;->onLoadResource(Landroid/webkit/WebView;, Ljava/lang/String;):V', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ll44;->onPageFinished(Landroid/webkit/WebView;, Ljava/lang/String;):V', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ll44;->onPageStarted(Landroid/webkit/WebView;, Ljava/lang/String;, Landroid/graphics/Bitmap;):V', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ll44;->onReceivedError(Landroid/webkit/WebView;, Landroid/webkit/WebResourceRequest;, Landroid/webkit/WebResourceError;):V', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Lli2;->invoke(Ljava/lang/Object;):Ljava/lang/Object;', 'types': ['Lcom/android/vending/player/PlayerActivity;']}
+  {'method': 'Lmw3;->invoke(Ljava/lang/Object;):Ljava/lang/Object;', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+  {'method': 'Lrm;->onClick(Landroid/view/View;):V', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+  {'method': 'Lt22;->k(I, Landroid/content/Context;, Ljava/lang/String;):Landroid/content/Intent;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ltu;->create(Ljava/lang/Object;, Lk60;):Lk60;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Ltu;->invokeSuspend(Ljava/lang/Object;):Ljava/lang/Object;', 'types': ['Lcom/android/vending/activities/WebActivity;']}
+  {'method': 'Lyw;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;):V', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+  {'method': 'Lz34;->e():V', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+  {'method': 'Lza;->invoke():Ljava/lang/Object;', 'types': ['Lcom/android/vending/fragments/WebFragment;']}
+
+field watch hits:
+  Lvg4;->i():Lvg4; ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;-><init>(Ljava/lang/String;, Ljava/lang/String;, Lcom/unity3d/ads/network/model/RequestType;, Lcom/unity3d/ads/network/model/HttpBody;, Ljava/util/Map;, Ljava/util/Map;, Ljava/lang/String;, Ljava/lang/Integer;, I, I, I, I):V ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;->copy$default(Lcom/unity3d/ads/network/model/HttpRequest;, Ljava/lang/String;, Ljava/lang/String;, Lcom/unity3d/ads/network/model/RequestType;, Lcom/unity3d/ads/network/model/HttpBody;, Ljava/util/Map;, Ljava/util/Map;, Ljava/lang/String;, Ljava/lang/Integer;, I, I, I, I, I, Ljava/lang/Object;):Lcom/unity3d/ads/network/model/HttpRequest; ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;->component5():Ljava/util/Map; ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;->getHeaders():Ljava/util/Map; ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;->hashCode():I ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpRequest;->toString():Ljava/lang/String; ['Lcom/unity3d/ads/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpResponse;-><init>(Ljava/lang/Object;, I, Ljava/util/Map;, Ljava/lang/String;):V ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->copy$default(Lcom/unity3d/ads/network/model/HttpResponse;, Ljava/lang/Object;, I, Ljava/util/Map;, Ljava/lang/String;, I, Ljava/lang/Object;):Lcom/unity3d/ads/network/model/HttpResponse; ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->component3():Ljava/util/Map; ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->component4():Ljava/lang/String; ['Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->getHeaders():Ljava/util/Map; ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->getUrlString():Ljava/lang/String; ['Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->hashCode():I ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/ads/network/model/HttpResponse;->toString():Ljava/lang/String; ['Lcom/unity3d/ads/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/ads/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;-><init>(Ljava/lang/String;, Ljava/lang/String;, Lcom/unity3d/services/core/network/model/RequestType;, Ljava/lang/Object;, Ljava/util/Map;, Ljava/util/Map;, Lcom/unity3d/services/core/network/model/BodyType;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/Integer;, I, I, I, I, Z, Lcom/unity3d/ads/core/data/model/OperationType;, Ljava/io/File;, I):V ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;->copy$default(Lcom/unity3d/services/core/network/model/HttpRequest;, Ljava/lang/String;, Ljava/lang/String;, Lcom/unity3d/services/core/network/model/RequestType;, Ljava/lang/Object;, Ljava/util/Map;, Ljava/util/Map;, Lcom/unity3d/services/core/network/model/BodyType;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/Integer;, I, I, I, I, Z, Lcom/unity3d/ads/core/data/model/OperationType;, Ljava/io/File;, I, I, Ljava/lang/Object;):Lcom/unity3d/services/core/network/model/HttpRequest; ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;->component5():Ljava/util/Map; ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;->getHeaders():Ljava/util/Map; ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;->hashCode():I ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpRequest;->toString():Ljava/lang/String; ['Lcom/unity3d/services/core/network/model/HttpRequest;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;-><init>(Ljava/lang/Object;, I, Ljava/util/Map;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J):V ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->copy$default(Lcom/unity3d/services/core/network/model/HttpResponse;, Ljava/lang/Object;, I, Ljava/util/Map;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/Object;):Lcom/unity3d/services/core/network/model/HttpResponse; ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->component3():Ljava/util/Map; ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->component4():Ljava/lang/String; ['Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->equals(Ljava/lang/Object;):Z ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->getHeaders():Ljava/util/Map; ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->getUrlString():Ljava/lang/String; ['Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->hashCode():I ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lcom/unity3d/services/core/network/model/HttpResponse;->toString():Ljava/lang/String; ['Lcom/unity3d/services/core/network/model/HttpResponse;.headers:Ljava/util/Map;', 'Lcom/unity3d/services/core/network/model/HttpResponse;.urlString:Ljava/lang/String;']
+  Lgatewayprotocol/v1/InitializationRequestOuterClass$InitializationRequest;->access$9500(Lgatewayprotocol/v1/InitializationRequestOuterClass$InitializationRequest;):V ['Lokhttp3/MultipartBody$Part;.headers:Lokhttp3/Headers;']
+  Lgatewayprotocol/v1/RewardedOffersResponseKt$Dsl$Companion;-><init>(Lhd0;):V ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/MultipartBody$Part;-><init>(Lokhttp3/Headers;, Lokhttp3/RequestBody;):V ['Lokhttp3/MultipartBody$Part;.headers:Lokhttp3/Headers;']
+  Lokhttp3/MultipartBody$Part;->-deprecated_headers():Lokhttp3/Headers; ['Lokhttp3/MultipartBody$Part;.headers:Lokhttp3/Headers;']
+  Lokhttp3/MultipartBody$Part;->headers():Lokhttp3/Headers; ['Lokhttp3/MultipartBody$Part;.headers:Lokhttp3/Headers;']
+  Lokhttp3/MultipartReader$Part;-><init>(Lokhttp3/Headers;, Lup;):V ['Lokhttp3/MultipartReader$Part;.headers:Lokhttp3/Headers;']
+  Lokhttp3/MultipartReader$Part;->headers():Lokhttp3/Headers; ['Lokhttp3/MultipartReader$Part;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request$Builder;-><init>():V ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;-><init>(Lokhttp3/Request;):V ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->addHeader(Ljava/lang/String;, Ljava/lang/String;):Lokhttp3/Request$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->getHeaders$okhttp():Lokhttp3/Headers$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->gzip():Lokhttp3/Request$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->header(Ljava/lang/String;, Ljava/lang/String;):Lokhttp3/Request$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->headers(Lokhttp3/Headers;):Lokhttp3/Request$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->removeHeader(Ljava/lang/String;):Lokhttp3/Request$Builder; ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request$Builder;->setHeaders$okhttp(Lokhttp3/Headers$Builder;):V ['Lokhttp3/Request$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Request;-><init>(Lokhttp3/Request$Builder;):V ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->-deprecated_headers():Lokhttp3/Headers; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->cacheControl():Lokhttp3/CacheControl; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->header(Ljava/lang/String;):Ljava/lang/String; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->headers(Ljava/lang/String;):Ljava/util/List; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->headers():Lokhttp3/Headers; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->toCurl(Z):Ljava/lang/String; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Request;->toString():Ljava/lang/String; ['Lokhttp3/Request;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response$Builder;-><init>():V ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;-><init>(Lokhttp3/Response;):V ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->addHeader(Ljava/lang/String;, Ljava/lang/String;):Lokhttp3/Response$Builder; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->build():Lokhttp3/Response; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->getHeaders$okhttp():Lokhttp3/Headers$Builder; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->header(Ljava/lang/String;, Ljava/lang/String;):Lokhttp3/Response$Builder; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->headers(Lokhttp3/Headers;):Lokhttp3/Response$Builder; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->removeHeader(Ljava/lang/String;):Lokhttp3/Response$Builder; ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response$Builder;->setHeaders$okhttp(Lokhttp3/Headers$Builder;):V ['Lokhttp3/Response$Builder;.headers:Lokhttp3/Headers$Builder;']
+  Lokhttp3/Response;-><init>(Lokhttp3/Request;, Lokhttp3/Protocol;, Ljava/lang/String;, I, Lokhttp3/Handshake;, Lokhttp3/Headers;, Lokhttp3/ResponseBody;, Ldf3;, Lokhttp3/Response;, Lokhttp3/Response;, Lokhttp3/Response;, J, J, Lokhttp3/internal/connection/Exchange;, Lokhttp3/TrailersSource;):V ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->-deprecated_headers():Lokhttp3/Headers; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->cacheControl():Lokhttp3/CacheControl; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->challenges():Ljava/util/List; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->header(Ljava/lang/String;, Ljava/lang/String;):Ljava/lang/String; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->headers(Ljava/lang/String;):Ljava/util/List; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+  Lokhttp3/Response;->headers():Lokhttp3/Headers; ['Lokhttp3/Response;.headers:Lokhttp3/Headers;']
+
+selected methods: 74
+  SEL ('classes.dex', 'Lae1;', 'a', 'Lve1;([B)')
+  SEL ('classes.dex', 'Landroid/support/v4/media/session/d;', 'onTransact', 'Z(I, Landroid/os/Parcel;, Landroid/os/Parcel;, I)')
+  SEL ('classes.dex', 'Landroidx/drawerlayout/widget/DrawerLayout;', '<init>', 'V(Landroid/content/Context;, Landroid/util/AttributeSet;)')
+  SEL ('classes.dex', 'Lb80;', 'a', 'Liz1;(Lij3;)')
+  SEL ('classes.dex', 'Lb80;', 'c', 'Lnm;(Lij3;)')
+  SEL ('classes.dex', 'Lb80;', 'l', 'Lbl2;(Lij3;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lb8;', '<init>', 'V(Lcom/android/vending/activities/AlertNew;, I)')
+  SEL ('classes.dex', 'Lb8;', 'invoke', 'Ljava/lang/Object;()')
+  SEL ('classes.dex', 'Lbb1;', 'run', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/activities/MainActivity;', 'e0', 'V(Landroid/os/Bundle;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lcom/android/vending/fragments/WebFragment;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/networking/Baker;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/networking/Baker;', '<init>', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/networking/PlaylistCipher;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/networking/PlaylistCipher;', '<init>', 'V()')
+  SEL ('classes.dex', 'Lcom/android/vending/networking/PlaylistCipher;', 'utcAccessToken', 'Ljava/lang/String;(Landroid/content/Context;)')
+  SEL ('classes.dex', 'Lcom/android/vending/player/CricfyPlayerView;', '<init>', 'V(Landroid/content/Context;, Landroid/util/AttributeSet;, I)')
+  SEL ('classes.dex', 'Lcom/android/vending/player/CricfyPlayerView;', 'u', 'V(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lcom/android/vending/player/PlayerActivity;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lcom/unity3d/ads/adplayer/webviewpool/AndroidWebViewPool;', 'resetEntry$suspendImpl', 'Ljava/lang/Object;(Lcom/unity3d/ads/adplayer/webviewpool/AndroidWebViewPool;, Lcom/unity3d/ads/adplayer/webviewpool/PoolEntry;, Lk60;)')
+  SEL ('classes.dex', 'Lcom/unity3d/ads/core/domain/AndroidGetAdViewerRequest;', 'invoke', 'Ljava/lang/Object;(Lcom/google/protobuf/ByteString;, Lcom/google/protobuf/ByteString;, Lk60;)')
+  SEL ('classes.dex', 'Lcom/unity3d/services/core/properties/SdkProperties;', 'getDefaultConfigUrl', 'Ljava/lang/String;(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Ldz;', 'd', 'Lcz;(Ljava/lang/String;, [Ljava/lang/String;, Lc00;)')
+  SEL ('classes.dex', 'Le81;', 'a', 'Ljava/lang/Object;(Ljava/lang/reflect/Type;, Lokhttp3/Response;)')
+  SEL ('classes.dex', 'Lfn0;', 'i', 'J(Lta0;)')
+  SEL ('classes.dex', 'Lft0;', 'l', 'Lk3;(I)')
+  SEL ('classes.dex', 'Lg7;', 'create', 'Lk60;(Ljava/lang/Object;, Lk60;)')
+  SEL ('classes.dex', 'Lg7;', 'invokeSuspend', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lgd2;', '<init>', 'V(I)')
+  SEL ('classes.dex', 'Lgd2;', '<init>', 'V(Ljava/lang/Object;, I)')
+  SEL ('classes.dex', 'Lgd2;', 'invoke', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Ljg3;', 'invokeSuspend', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lku;', '<init>', 'V(Lmu;)')
+  SEL ('classes.dex', 'Ll44;', 'onLoadResource', 'V(Landroid/webkit/WebView;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Ll44;', 'onPageFinished', 'V(Landroid/webkit/WebView;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Ll44;', 'onPageStarted', 'V(Landroid/webkit/WebView;, Ljava/lang/String;, Landroid/graphics/Bitmap;)')
+  SEL ('classes.dex', 'Ll44;', 'onReceivedError', 'V(Landroid/webkit/WebView;, Landroid/webkit/WebResourceRequest;, Landroid/webkit/WebResourceError;)')
+  SEL ('classes.dex', 'Lli2;', 'invoke', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lmw3;', 'invoke', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Low1;', 'w', 'V([I, Z)')
+  SEL ('classes.dex', 'Lp44;', 'toString', 'Ljava/lang/String;()')
+  SEL ('classes.dex', 'Lr82;', 'w', 'Lr82;(Lzv2;, Lxg2;, Lmo1;, Lrw3;, Lnt0;, Leu1;)')
+  SEL ('classes.dex', 'Lrm;', 'onClick', 'V(Landroid/view/View;)')
+  SEL ('classes.dex', 'Lt14;', 'invokeSuspend', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lt22;', 'k', 'Landroid/content/Intent;(I, Landroid/content/Context;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Ltu;', 'create', 'Lk60;(Ljava/lang/Object;, Lk60;)')
+  SEL ('classes.dex', 'Ltu;', 'invokeSuspend', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lud;', 'invoke', 'Ljava/lang/Object;(Ljava/lang/Object;, Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lw14;', 'h', 'Ljava/lang/Object;(Lg70;, Ln60;)')
+  SEL ('classes.dex', 'Lx14;', '<init>', 'V(Lws1;, Ly14;, Lk60;)')
+  SEL ('classes.dex', 'Lx44;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lx44;', 'a', 'V(Lcs;, Ljava/util/concurrent/atomic/AtomicBoolean;, Landroid/os/Handler;, Lij3;, Ljava/util/concurrent/atomic/AtomicBoolean;, Ldy2;, Ljava/lang/String;, Ljava/util/Map;)')
+  SEL ('classes.dex', 'Lx44;', 'b', 'V(Ljava/util/concurrent/atomic/AtomicBoolean;, Landroid/os/Handler;, Ldy2;)')
+  SEL ('classes.dex', 'Lx44;', 'c', 'V(Ljava/util/concurrent/atomic/AtomicReference;, Landroid/os/Handler;, Lt44;, Ljava/util/LinkedHashSet;, Lcs;, Ljava/util/concurrent/atomic/AtomicBoolean;, Lij3;, Ldy2;, Lwt1;, Ljava/util/concurrent/atomic/AtomicBoolean;, Ljava/lang/String;, Ljava/util/Map;)')
+  SEL ('classes.dex', 'Lx44;', 'd', 'Ljava/lang/Object;(Lokhttp3/Request;, Lw44;)')
+  SEL ('classes.dex', 'Lx44;', 'e', 'Ljava/util/List;(Ljava/lang/String;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'f', 'Z(Ljava/lang/String;, [Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'g', 'Z(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'h', 'Z(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'i', 'Z(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'j', 'Z(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'k', 'Lp44;(Ljava/lang/String;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'l', 'Ljava/lang/String;(Ljava/lang/String;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lx44;', 'm', 'Ljava/lang/String;(Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lya;', 'intercept', 'Lokhttp3/Response;(Lokhttp3/Interceptor$Chain;)')
+  SEL ('classes.dex', 'Lyw;', 'setCompoundDrawablesWithIntrinsicBounds', 'V(Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;, Landroid/graphics/drawable/Drawable;)')
+  SEL ('classes.dex', 'Lz34;', 'e', 'V()')
+  SEL ('classes.dex', 'Lza;', 'invoke', 'Ljava/lang/Object;()')
+  SEL ('classes.dex', 'Lzh4;', '<clinit>', 'V()')
+  SEL ('classes.dex', 'Lzh4;', '<init>', 'V()')
+  SEL ('classes.dex', 'Lzh4;', 'a', 'Lci4;(Ljava/lang/Class;)')
+  SEL ('classes.dex', 'Lzo2;', 'invokeSuspend', 'Ljava/lang/Object;(Ljava/lang/Object;)')
+  SEL ('classes.dex', 'Lzx3;', 'N', 'I(Landroid/net/Uri;, Ljava/lang/String;)')
+  SEL ('classes.dex', 'Lzy;', 'b', 'Ljava/lang/Object;(Ln60;)')

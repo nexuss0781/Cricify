@@ -1,0 +1,19 @@
+# class Lfj3; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method toString()Ljava/lang/String;  access=0x11
+    new-instance             v0, Ljava/lang/StringBuilder;
+    const-string             v1, "ParsedLink(url="
+    invoke-direct            v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    iget-object              v1, v2, Lfj3;->a Ljava/lang/String;
+    invoke-virtual           v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v1, ", headers="
+    invoke-virtual           v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object              v2, v2, Lfj3;->b Ljava/util/Map;
+    invoke-virtual           v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    const-string             v2, ")"
+    invoke-virtual           v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v2
+    return-object            v2
+    fill-array-data-payload  b'\xdc\xa7\xe2#\x8d\xe2\xcd\x17\xe0\t\xc0,\xfb\x92C\x00' | \xdc\xa7\xe2\x23\x8d\xe2\xcd\x17\xe0\x09\xc0\x2c\xfb\x92\x43\x00
+.end method

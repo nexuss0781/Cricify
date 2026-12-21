@@ -1,0 +1,176 @@
+# sub_66128_range  va=0x66128 size=700 fileoff=0x66128
+0x066128: stp      x29, x30, [sp, #-0x10]!                    
+0x06612c: mov      x29, sp                                    
+0x066130: bl       #0xd5240                                   -> PLT __cxa_begin_catch
+0x066134: bl       #0xd5250                                   -> PLT _ZSt9terminatev
+0x066138: sub      sp, sp, #0x120                             
+0x06613c: stp      x29, x30, [sp, #0x100]                     
+0x066140: stp      x28, x19, [sp, #0x110]                     
+0x066144: add      x29, sp, #0x100                            
+0x066148: stp      x3, x4, [x29, #-0x78]                      
+0x06614c: sub      x9, x29, #0x78                             
+0x066150: mov      x10, sp                                    
+0x066154: stp      x5, x6, [x29, #-0x68]                      
+0x066158: add      x10, x10, #0x80                            
+0x06615c: sub      x3, x29, #0x50                             
+0x066160: stur     x7, [x29, #-0x58]                          
+0x066164: stp      q0, q1, [sp]                               
+0x066168: stp      q2, q3, [sp, #0x20]                        
+0x06616c: stp      q4, q5, [sp, #0x40]                        
+0x066170: stp      q6, q7, [sp, #0x60]                        
+0x066174: mrs      x19, tpidr_el0                             
+0x066178: ldr      x8, [x19, #0x28]                           
+0x06617c: stur     x8, [x29, #-8]                             
+0x066180: add      x8, x9, #0x28                              
+0x066184: add      x9, x29, #0x20                             
+0x066188: stp      x9, x8, [x29, #-0x28]                      
+0x06618c: mov      x8, #-0x28                                 
+0x066190: sub      x9, x29, #0x28                             
+0x066194: movk     x8, #0xff80, lsl #32                       imm=0xff80 (65408)
+0x066198: stp      x10, x8, [x29, #-0x18]                     
+0x06619c: ldr      x8, [x0]                                   
+0x0661a0: ldp      q0, q1, [x9]                               
+0x0661a4: ldr      x8, [x8, #0x130]                           
+0x0661a8: stp      q0, q1, [x29, #-0x50]                      
+0x0661ac: blr      x8                                         
+0x0661b0: ldr      x8, [x19, #0x28]                           
+0x0661b4: ldur     x9, [x29, #-8]                             
+0x0661b8: cmp      x8, x9                                     
+0x0661bc: b.ne     #0x661d0                                   
+0x0661c0: ldp      x28, x19, [sp, #0x110]                     
+0x0661c4: ldp      x29, x30, [sp, #0x100]                     
+0x0661c8: add      sp, sp, #0x120                             
+0x0661cc: ret                                                 
+0x0661d0: bl       #0xd5000                                   -> PLT __stack_chk_fail
+0x0661d4: sub      sp, sp, #0x50                              
+0x0661d8: stp      x29, x30, [sp, #0x10]                      
+0x0661dc: stp      x24, x23, [sp, #0x20]                      
+0x0661e0: stp      x22, x21, [sp, #0x30]                      
+0x0661e4: stp      x20, x19, [sp, #0x40]                      
+0x0661e8: add      x29, sp, #0x10                             
+0x0661ec: mrs      x22, tpidr_el0                             
+0x0661f0: mov      x19, x0                                    
+0x0661f4: mov      w20, w2                                    
+0x0661f8: ldr      x8, [x22, #0x28]                           
+0x0661fc: mov      x21, x1                                    
+0x066200: add      x0, sp, #4                                 
+0x066204: mov      x1, x19                                    
+0x066208: mov      w2, #1                                     
+0x06620c: str      x8, [sp, #8]                               
+0x066210: bl       #0xd5260                                   -> PLT _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEE6sentryC1ERS3_b
+0x066214: ldrb     w8, [sp, #4]                               
+0x066218: cbz      w8, #0x662e4                               
+0x06621c: ldrb     w8, [x21]                                  
+0x066220: tbnz     w8, #0, #0x6622c                           
+0x066224: strh     wzr, [x21]                                 
+0x066228: b        #0x66238                                   
+0x06622c: ldr      x8, [x21, #0x10]                           
+0x066230: strb     wzr, [x8]                                  
+0x066234: str      xzr, [x21, #8]                             
+0x066238: mov      x23, xzr                                   
+0x06623c: add      x24, x19, #0x28                            
+0x066240: ldr      x8, [x19]                                  
+0x066244: ldur     x8, [x8, #-0x18]                           
+0x066248: ldr      x0, [x24, x8]                              
+0x06624c: ldp      x8, x9, [x0, #0x18]                        
+0x066250: cmp      x8, x9                                     
+0x066254: b.eq     #0x66268                                   
+0x066258: add      x9, x8, #1                                 
+0x06625c: str      x9, [x0, #0x18]                            
+0x066260: ldrb     w1, [x8]                                   
+0x066264: b        #0x66280                                   
+0x066268: ldr      x8, [x0]                                   
+0x06626c: ldr      x8, [x8, #0x50]                            
+0x066270: blr      x8                                         
+0x066274: mov      w1, w0                                     
+0x066278: cmn      w1, #1                                     
+0x06627c: b.eq     #0x662bc                                   
+0x066280: and      w8, w1, #0xff                              
+0x066284: cmp      w8, w20, uxtb                              
+0x066288: b.eq     #0x662b4                                   
+0x06628c: mov      x0, x21                                    
+0x066290: bl       #0xd5270                                   -> PLT _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
+0x066294: ldrb     w8, [x21]                                  
+0x066298: sub      x23, x23, #1                               
+0x06629c: tbz      w8, #0, #0x66240                           
+0x0662a0: ldr      x8, [x21, #8]                              
+0x0662a4: cmn      x8, #9                                     
+0x0662a8: b.ne     #0x66240                                   
+0x0662ac: mov      w8, #4                                     
+0x0662b0: b        #0x662cc                                   
+0x0662b4: mov      w8, wzr                                    
+0x0662b8: b        #0x662cc                                   
+0x0662bc: cmp      x23, #0                                    
+0x0662c0: mov      w8, #2                                     
+0x0662c4: mov      w9, #6                                     
+0x0662c8: csel     w8, w9, w8, eq                             
+0x0662cc: ldr      x9, [x19]                                  
+0x0662d0: ldur     x9, [x9, #-0x18]                           
+0x0662d4: add      x0, x19, x9                                
+0x0662d8: ldr      w9, [x0, #0x20]                            
+0x0662dc: orr      w1, w9, w8                                 
+0x0662e0: bl       #0xd5040                                   -> PLT _ZNSt6__ndk18ios_base5clearEj
+0x0662e4: ldr      x8, [x22, #0x28]                           
+0x0662e8: ldr      x9, [sp, #8]                               
+0x0662ec: cmp      x8, x9                                     
+0x0662f0: b.ne     #0x66380                                   
+0x0662f4: mov      x0, x19                                    
+0x0662f8: ldp      x20, x19, [sp, #0x40]                      
+0x0662fc: ldp      x22, x21, [sp, #0x30]                      
+0x066300: ldp      x24, x23, [sp, #0x20]                      
+0x066304: ldp      x29, x30, [sp, #0x10]                      
+0x066308: add      sp, sp, #0x50                              
+0x06630c: ret                                                 
+0x066310: b        #0x66314                                   
+0x066314: bl       #0xd5240                                   -> PLT __cxa_begin_catch
+0x066318: ldr      x8, [x19]                                  
+0x06631c: ldur     x9, [x8, #-0x18]                           
+0x066320: add      x9, x19, x9                                
+0x066324: ldr      w10, [x9, #0x20]                           
+0x066328: orr      w10, w10, #1                               
+0x06632c: str      w10, [x9, #0x20]                           
+0x066330: ldur     x8, [x8, #-0x18]                           
+0x066334: add      x8, x19, x8                                
+0x066338: ldrb     w8, [x8, #0x24]                            
+0x06633c: tbnz     w8, #0, #0x6634c                           
+0x066340: bl       #0xd5280                                   -> PLT __cxa_end_catch
+0x066344: mov      w8, #1                                     
+0x066348: b        #0x662cc                                   
+0x06634c: ldr      x8, [x22, #0x28]                           
+0x066350: ldr      x9, [sp, #8]                               
+0x066354: cmp      x8, x9                                     
+0x066358: b.ne     #0x66380                                   
+0x06635c: bl       #0xd5290                                   -> PLT __cxa_rethrow
+0x066360: mov      x19, x0                                    
+0x066364: bl       #0xd5280                                   -> PLT __cxa_end_catch
+0x066368: ldr      x8, [x22, #0x28]                           
+0x06636c: ldr      x9, [sp, #8]                               
+0x066370: cmp      x8, x9                                     
+0x066374: b.ne     #0x66380                                   
+0x066378: mov      x0, x19                                    
+0x06637c: bl       #0xd102c                                   -> sub_d102c
+0x066380: bl       #0xd5000                                   -> PLT __stack_chk_fail
+0x066384: bl       #0x66128                                   -> sub_66128
+0x066388: stp      x29, x30, [sp, #-0x10]!                    
+0x06638c: mov      x29, sp                                    
+0x066390: bl       #0xd52a0                                   -> PLT _ZNSt6__ndk16chrono12steady_clock3nowEv
+0x066394: nop                                                 
+0x066398: adr      x8, #0x66388                               
+0x06639c: eor      x0, x0, x8                                 
+0x0663a0: ldp      x29, x30, [sp], #0x10                      
+0x0663a4: ret                                                 
+0x0663a8: sub      sp, sp, #0x50                              
+0x0663ac: stp      x29, x30, [sp, #0x20]                      
+0x0663b0: str      x21, [sp, #0x30]                           
+0x0663b4: stp      x20, x19, [sp, #0x40]                      
+0x0663b8: add      x29, sp, #0x20                             
+0x0663bc: mrs      x19, tpidr_el0                             
+0x0663c0: mov      x9, #0x5678                                imm=0x5678 (22136)
+0x0663c4: nop                                                 
+0x0663c8: adr      x20, #0xe8038                              
+0x0663cc: ldr      x8, [x19, #0x28]                           
+0x0663d0: movk     x9, #0x1234, lsl #16                       imm=0x1234 (4660)
+0x0663d4: movk     x9, #0x5a5a, lsl #32                       imm=0x5a5a (23130)
+0x0663d8: stur     x8, [x29, #-8]                             
+0x0663dc: adrp     x8, #0xe8000                               
+0x0663e0: movk     x9, #0x5a5a, lsl #48                       imm=0x5a5a (23130)

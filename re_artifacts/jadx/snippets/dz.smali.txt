@@ -1,0 +1,351 @@
+# class Ldz; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method d(Ljava/lang/String; [Ljava/lang/String; Lc00;)Lcz;  access=0x9
+    array-length             v0, v13
+    const-string             v1, "Ignoring malformed HEVC codec string: "
+    const/4                  v2, 0
+    const-string             v3, "CodecSpecificDataUtil"
+    const/4                  v4, 4
+    if-ge                    v0, v4, +006h
+    invoke-static            v1, v12, v3, Lif3;->v(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v2
+    sget-object              v0, Ldz;->c Ljava/util/regex/Pattern;
+    const/4                  v5, 1
+    aget-object              v6, v13, v5
+    invoke-virtual           v0, v6, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/util/regex/Matcher;->matches()Z
+    move-result              v6
+    if-nez                   v6, +006h
+    invoke-static            v1, v12, v3, Lif3;->v(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v2
+    invoke-virtual           v0, v5, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    move-result-object       v12
+    const-string             v0, "1"
+    invoke-virtual           v0, v12, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v0
+    const/4                  v1, 6
+    sget-object              v6, Lcz;->d Lcz;
+    const/4                  v7, 2
+    const/16                 v8, 4096
+    if-eqz                   v0, +004h
+    move                     v12, v5
+    goto                     +12h
+    const-string             v0, "2"
+    invoke-virtual           v0, v12, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v0
+    if-eqz                   v0, +23dh
+    if-eqz                   v14, +008h
+    iget                     v12, v14, Lc00;->c I
+    if-ne                    v12, v1, +004h
+    move                     v12, v8
+    goto                     +2h
+    move                     v12, v7
+    const/4                  v14, 3
+    aget-object              v13, v13, v14
+    invoke-virtual           v13, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v13, Ljava/lang/String;->hashCode()I
+    move-result              v0
+    const/16                 v9, 16
+    const/16                 v10, 8
+    const/4                  v11, -1
+    sparse-switch            v0, +000022ah
+    move                     v1, v11
+    goto/16                  +150h
+    const-string             v14, "L186"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -bh
+    const/16                 v1, 25
+    goto/16                  +143h
+    const-string             v14, "L183"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -18h
+    const/16                 v1, 24
+    goto/16                  +136h
+    const-string             v14, "L180"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -25h
+    const/16                 v1, 23
+    goto/16                  +129h
+    const-string             v14, "L156"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -32h
+    const/16                 v1, 22
+    goto/16                  +11ch
+    const-string             v14, "L153"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -3fh
+    const/16                 v1, 21
+    goto/16                  +10fh
+    const-string             v14, "L150"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -4ch
+    const/16                 v1, 20
+    goto/16                  +102h
+    const-string             v14, "L123"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -59h
+    const/16                 v1, 19
+    goto/16                  +0f5h
+    const-string             v14, "L120"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -66h
+    const/16                 v1, 18
+    goto/16                  +0e8h
+    const-string             v14, "H186"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +003h
+    goto                     -73h
+    const/16                 v1, 17
+    goto/16                  +0dbh
+    const-string             v14, "H183"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -080h
+    move                     v1, v9
+    goto/16                  +0ceh
+    const-string             v14, "H180"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -08dh
+    const/16                 v1, 15
+    goto/16                  +0c0h
+    const-string             v14, "H156"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -09bh
+    const/16                 v1, 14
+    goto/16                  +0b2h
+    const-string             v14, "H153"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0a9h
+    const/16                 v1, 13
+    goto/16                  +0a4h
+    const-string             v14, "H150"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0b7h
+    const/16                 v1, 12
+    goto/16                  +096h
+    const-string             v14, "H123"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0c5h
+    const/16                 v1, 11
+    goto/16                  +088h
+    const-string             v14, "H120"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0d3h
+    const/16                 v1, 10
+    goto/16                  +07ah
+    const-string             v14, "L93"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0e1h
+    const/16                 v1, 9
+    goto/16                  +06ch
+    const-string             v14, "L90"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0efh
+    move                     v1, v10
+    goto/16                  +05fh
+    const-string             v14, "L63"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -0fch
+    const/4                  v1, 7
+    goto                     +52h
+    const-string             v14, "L60"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +04bh
+    goto/16                  -108h
+    const-string             v14, "L30"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -112h
+    const/4                  v1, 5
+    goto                     +3ch
+    const-string             v14, "H93"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -11eh
+    move                     v1, v4
+    goto                     +30h
+    const-string             v0, "H90"
+    invoke-virtual           v13, v0, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v0
+    if-nez                   v0, +004h
+    goto/16                  -12ah
+    move                     v1, v14
+    goto                     +24h
+    const-string             v14, "H63"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -136h
+    move                     v1, v7
+    goto                     +18h
+    const-string             v14, "H60"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -142h
+    move                     v1, v5
+    goto                     +ch
+    const-string             v14, "H30"
+    invoke-virtual           v13, v14, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result              v14
+    if-nez                   v14, +004h
+    goto/16                  -14eh
+    const/4                  v1, 0
+    packed-switch            v1, +0000140h
+    goto/16                  +0b6h
+    const/high16             v14, 16777216
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +0aeh
+    const/high16             v14, 4194304
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +0a6h
+    const/high16             v14, 1048576
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +09eh
+    const/high16             v14, 262144
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +096h
+    const/high16             v14, 65536
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +08eh
+    const/16                 v14, 16384
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +086h
+    invoke-static            v8, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +080h
+    const/16                 v14, 1024
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +078h
+    const/high16             v14, 33554432
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +070h
+    const/high16             v14, 8388608
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto/16                  +068h
+    const/high16             v14, 2097152
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +60h
+    const/high16             v14, 524288
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +59h
+    const/high16             v14, 131072
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +52h
+    const                    v14, 32768
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +4ah
+    const/16                 v14, 8192
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +43h
+    const/16                 v14, 2048
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +3ch
+    const/16                 v14, 256
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +35h
+    const/16                 v14, 64
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +2eh
+    invoke-static            v9, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +29h
+    invoke-static            v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +24h
+    invoke-static            v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +1fh
+    const/16                 v14, 512
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +18h
+    const/16                 v14, 128
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +11h
+    const/16                 v14, 32
+    invoke-static            v14, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +ah
+    invoke-static            v10, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    goto                     +5h
+    invoke-static            v7, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    if-nez                   v2, +00ch
+    const-string             v12, "Unknown HEVC level string: "
+    invoke-virtual           v12, v13, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v12
+    invoke-static            v3, v12, Ldl;->y(Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v6
+    new-instance             v13, Lcz;
+    invoke-virtual           v2, Ljava/lang/Integer;->intValue()I
+    move-result              v14
+    invoke-direct            v13, v12, v14, v5, Lcz;-><init>(I I Z)V
+    return-object            v13
+    const-string             v13, "Unknown HEVC profile string: "
+    invoke-static            v13, v12, v3, Lif3;->v(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v6
+    nop                      
+    sparse-switch-payload    114a5 11502 11505 1155f 11562 123a9 12406 12409 12463 12466 2178e7 2178ea 217944 217947 21794a 2179a1 2179a4 2179a7 234a63 234a66 234ac0 234ac3 234ac6 234b1d 234b20 234b23
+    packed-switch-payload    0 1 2 3 4 5 6 7 8 9 a b c d e f 10 11 12 13 14 15 16 17 18 19
+    fill-array-data-payload  b'X{I"\x92xXm\x01\xa7\xf9\xe5#\x14\x969\t\xdd:\x7f\x06.@Zye%VgU' | \x58\x7b\x49\x22\x92\x78\x58\x6d\x01\xa7\xf9\xe5\x23\x14\x96\x39\x09\xdd\x3a\x7f\x06\x2e\x40\x5a\x79\x65\x25\x56\x67\x55
+.end method

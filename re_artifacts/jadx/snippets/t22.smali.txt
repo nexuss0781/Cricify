@@ -1,0 +1,18 @@
+# class Lt22; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method k(I Landroid/content/Context; Ljava/lang/String;)Landroid/content/Intent;  access=0x9
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v0, Landroid/content/Intent;
+    const-class              v1, Lcom/android/vending/activities/WebActivity;
+    invoke-direct            v0, v3, v1, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V
+    const-string             v1, "link"
+    invoke-virtual           v0, v1, v4, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+    const-string             v4, "showTime"
+    invoke-virtual           v0, v4, v2, Landroid/content/Intent;->putExtra(Ljava/lang/String; I)Landroid/content/Intent;
+    instance-of              v2, v3, Landroid/app/Activity;
+    if-nez                   v2, +007h
+    const/high16             v2, 268435456
+    invoke-virtual           v0, v2, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    return-object            v0
+    fill-array-data-payload  b"Z\x9e\x93:a\xb7\x1a)\x10\x97\xb26\xad\xc2\xd9\xf8a\xe1\n0\x1cH\x1e)>\xce\x0b|\x1f\xa7x\xc1XUYv'\x08\n\x1a\xfbT{\x9er\xf1\xe8\xe3\\r\x07R\x15\xf7\xe2\xa8g\xfc\xbf\xdb" | \x5a\x9e\x93\x3a\x61\xb7\x1a\x29\x10\x97\xb2\x36\xad\xc2\xd9\xf8\x61\xe1\x0a\x30\x1c\x48\x1e\x29\x3e\xce\x0b\x7c\x1f\xa7\x78\xc1\x58\x55\x59\x76\x27\x08\x0a\x1a\xfb\x54\x7b\x9e\x72\xf1\xe8\xe3\x5c\x72\x07\x52\x15\xf7\xe2\xa8\x67\xfc\xbf\xdb
+.end method

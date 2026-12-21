@@ -1,0 +1,530 @@
+# class Lcom/android/vending/player/PlayerActivity; extends Lcom/android/vending/player/a;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lvt2;
+    const-string             v1, "binding"
+    const-string             v2, "getBinding()Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;"
+    const-class              v3, Lcom/android/vending/player/PlayerActivity;
+    invoke-direct            v0, v3, v1, v2, Lvt2;-><init>(Ljava/lang/Class; Ljava/lang/String; Ljava/lang/String;)V
+    const/4                  v1, 1
+    new-array                v1, v1, [Lal1;
+    const/4                  v2, 0
+    aput-object              v0, v1, v2
+    sput-object              v1, Lcom/android/vending/player/PlayerActivity;->G [Lal1;
+    return-void              
+    fill-array-data-payload  b',\x8dr6%\x00' | \x2c\x8d\x72\x36\x25\x00
+.end method
+
+.method <init>()V  access=0x10001
+    invoke-direct            v2, Lcom/android/vending/player/a;-><init>()V
+    new-instance             v0, Lza;
+    const/4                  v1, 6
+    invoke-direct            v0, v2, v1, Lza;-><init>(Landroid/content/ComponentCallbacks; I)V
+    sget-object              v1, Lrm1;->r Lrm1;
+    invoke-static            v1, v0, Ljy3;->p(Lrm1; Lp41;)Ljm1;
+    move-result-object       v0
+    iput-object              v0, v2, Lcom/android/vending/player/PlayerActivity;->C Ljm1;
+    const-class              v0, Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+    invoke-static            v2, v0, Lpu3;->n(Ldb; Ljava/lang/Class;)Lh5;
+    move-result-object       v0
+    iput-object              v0, v2, Lcom/android/vending/player/PlayerActivity;->D Lh5;
+    new-instance             v0, Lvn2;
+    const/4                  v1, 1
+    invoke-direct            v0, v2, v1, Lvn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    new-instance             v1, Ltm3;
+    invoke-direct            v1, v0, Ltm3;-><init>(Lp41;)V
+    iput-object              v1, v2, Lcom/android/vending/player/PlayerActivity;->F Ltm3;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'c\xc0P\xa7\xd4b\x08&\xf8\xcf\xab@' | \x63\xc0\x50\xa7\xd4\x62\x08\x26\xf8\xcf\xab\x40
+.end method
+
+.method Y()Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;  access=0x11
+    sget-object              v0, Lcom/android/vending/player/PlayerActivity;->G [Lal1;
+    const/4                  v1, 0
+    aget-object              v0, v0, v1
+    iget-object              v1, v2, Lcom/android/vending/player/PlayerActivity;->D Lh5;
+    invoke-virtual           v1, v2, v0, Lh5;->d1(Ljava/lang/Object; Lal1;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+    return-object            v2
+    fill-array-data-payload  b'\x8dV_G\xe4G\xc0`\x04\xcf\xaf\xf9\xec\xad\x1f\x12yi\x1e\x93~\x94\xd3\xda\xd0\x1f[\xa6?c\xdc\n\xfe\xdb*eY\x8b\xca J\r2\xef\x8b\x98$^\xdc)!7\x93J\x13\x1f:\xd6\x9b\xa5\x15T-\xb9\x07\x08' | \x8d\x56\x5f\x47\xe4\x47\xc0\x60\x04\xcf\xaf\xf9\xec\xad\x1f\x12\x79\x69\x1e\x93\x7e\x94\xd3\xda\xd0\x1f\x5b\xa6\x3f\x63\xdc\x0a\xfe\xdb\x2a\x65\x59\x8b\xca\x20\x4a\x0d\x32\xef\x8b\x98\x24\x5e\xdc\x29\x21\x37\x93\x4a\x13\x1f\x3a\xd6\x9b\xa5\x15\x54\x2d\xb9\x07\x08
+.end method
+
+.method Z()Lcom/android/vending/player/CricfyPlayerView;  access=0x11
+    iget-object              v0, v0, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    if-eqz                   v0, +005h
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    return-object            v0
+    const-string             v0, "playerBinding"
+    invoke-static            v0, Lgh1;->c0(Ljava/lang/String;)V
+    const/4                  v0, 0
+    throw                    v0
+    fill-array-data-payload  b'\x07J\x9bM\xdc \xc3R\xe8\x14\x19\xec}>\x08\xc8\xd28\x03\xc39n\x91\x83?A\x85B\xfb{\xf2M\x03K\xb2\xe8\x19\xa2\x1f \xad\x0e' | \x07\x4a\x9b\x4d\xdc\x20\xc3\x52\xe8\x14\x19\xec\x7d\x3e\x08\xc8\xd2\x38\x03\xc3\x39\x6e\x91\x83\x3f\x41\x85\x42\xfb\x7b\xf2\x4d\x03\x4b\xb2\xe8\x19\xa2\x1f\x20\xad\x0e
+.end method
+
+.method d0()Z  access=0x11
+    invoke-virtual           v0, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v0
+    iget-object              v0, v0, Lr14;->c Lgp2;
+    iget-object              v0, v0, Lgp2;->c Lxn2;
+    iget-boolean             v0, v0, Lxn2;->a Z
+    return                   v0
+    nop                      
+    fill-array-data-payload  b'\x8a\x8d\xf6Y\xefq\x00M\xfe\xbfu\x00' | \x8a\x8d\xf6\x59\xef\x71\x00\x4d\xfe\xbf\x75\x00
+.end method
+
+.method e0()Z  access=0x11
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v1
+    iget-object              v1, v1, Lr14;->b Lc63;
+    const-string             v0, "isFullScreen"
+    invoke-virtual           v1, v0, Lc63;->a(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Ljava/lang/Boolean;
+    if-eqz                   v1, +007h
+    invoke-virtual           v1, Ljava/lang/Boolean;->booleanValue()Z
+    move-result              v1
+    return                   v1
+    const/4                  v1, 0
+    return                   v1
+    nop                      
+    fill-array-data-payload  b'%bh%\xf0\x88b\xe0\xe4\x00' | \x25\x62\x68\x25\xf0\x88\x62\xe0\xe4\x00
+.end method
+
+.method g0(Lvp2;)V  access=0x11
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v1
+    iget-object              v1, v1, Lr14;->c Lgp2;
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v1, Lgp2;->c Lxn2;
+    iget-object              v0, v0, Lxn2;->f Lcom/cricfytv/sports/PP;
+    if-eqz                   v0, +00dh
+    invoke-virtual           v0, Lcom/cricfytv/sports/PP;->getItems()Ljava/util/List;
+    move-result-object       v0
+    if-eqz                   v0, +007h
+    invoke-static            v0, Ltz;->t0(Ljava/lang/Iterable;)Ljava/util/List;
+    move-result-object       v0
+    goto                     +2h
+    const/4                  v0, 0
+    if-eqz                   v0, +005h
+    invoke-virtual           v1, v2, v0, Lgp2;->c(Lvp2; Ljava/util/List;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\x0b\xcd\xa7\x0c \xd30}\xf6\xecEW\xad\xad\xdd(X"\xf4\x00' | \x0b\xcd\xa7\x0c\x20\xd3\x30\x7d\xf6\xec\x45\x57\xad\xad\xdd\x28\x58\x22\xf4\x00
+.end method
+
+.method h0(I Ljava/lang/String; Ljava/lang/String;)V  access=0x11
+    invoke-virtual           v0, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v0
+    iget-object              v0, v0, Lr14;->c Lgp2;
+    invoke-virtual           v0, v1, v2, v3, Lgp2;->i(I Ljava/lang/String; Ljava/lang/String;)V
+    return-void              
+    fill-array-data-payload  b'q\x9b\xa7a\xbd\t\x89LTDa\x12\xd7\x00' | \x71\x9b\xa7\x61\xbd\x09\x89\x4c\x54\x44\x61\x12\xd7\x00
+.end method
+
+.method j0(Z)V  access=0x11
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v1
+    iget-object              v1, v1, Lr14;->b Lc63;
+    const-string             v0, "isFullScreen"
+    invoke-static            v2, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object       v2
+    invoke-virtual           v1, v2, v0, Lc63;->b(Ljava/lang/Object; Ljava/lang/String;)V
+    return-void              
+    fill-array-data-payload  b"\xcb\x87\xf5;\x85dv\x1b\x8f\n\x06g\x92\xac1\x94\r\xe4Io>\x04\xbe\nf /6\x05N\xcd\xc8..\xf6\x0e\xaf\x1b)x.\xb6-.\xe0\xebB\xeb\xf4'&\x84" | \xcb\x87\xf5\x3b\x85\x64\x76\x1b\x8f\x0a\x06\x67\x92\xac\x31\x94\x0d\xe4\x49\x6f\x3e\x04\xbe\x0a\x66\x20\x2f\x36\x05\x4e\xcd\xc8\x2e\x2e\xf6\x0e\xaf\x1b\x29\x78\x2e\xb6\x2d\x2e\xe0\xeb\x42\xeb\xf4\x27\x26\x84
+.end method
+
+.method k0(Landroid/content/Intent;)V  access=0x11
+    invoke-virtual           v4, Landroid/content/Intent;->getData()Landroid/net/Uri;
+    move-result-object       v4
+    if-nez                   v4, +003h
+    return-void              
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v0
+    iget-object              v0, v0, Lr14;->c Lgp2;
+    new-instance             v1, Lxn2;
+    invoke-virtual           v4, Landroid/net/Uri;->toString()Ljava/lang/String;
+    move-result-object       v4
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const                    v2, 2132017717
+    invoke-virtual           v3, v2, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/16                 v2, 108
+    invoke-direct            v1, v2, v4, v3, Lxn2;-><init>(I Ljava/lang/String; Ljava/lang/String;)V
+    invoke-virtual           v0, v1, Lgp2;->h(Lxn2;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xf6%\xeez\x83a\x7f\xc2\xa9\x10+\xfb\x91\x16\x04m\x94kt\n7\x00' | \xf6\x25\xee\x7a\x83\x61\x7f\xc2\xa9\x10\x2b\xfb\x91\x16\x04\x6d\x94\x6b\x74\x0a\x37\x00
+.end method
+
+.method l0()V  access=0x11
+    new-instance             v0, Landroid/util/Rational;
+    const/16                 v1, 16
+    const/16                 v2, 9
+    invoke-direct            v0, v1, v2, Landroid/util/Rational;-><init>(I I)V
+    new-instance             v1, Landroid/app/PictureInPictureParams$Builder;
+    invoke-direct            v1, Landroid/app/PictureInPictureParams$Builder;-><init>()V
+    invoke-virtual           v1, v0, Landroid/app/PictureInPictureParams$Builder;->setAspectRatio(Landroid/util/Rational;)Landroid/app/PictureInPictureParams$Builder;
+    sget                     v0, Landroid/os/Build$VERSION;->SDK_INT I
+    const/16                 v2, 31
+    if-ne                    v0, v2, +005h
+    invoke-static            v1, Lf71;->i(Landroid/app/PictureInPictureParams$Builder;)V
+    invoke-virtual           v1, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;
+    move-result-object       v0
+    invoke-virtual           v3, v0, Landroid/app/Activity;->enterPictureInPictureMode(Landroid/app/PictureInPictureParams;)Z
+    return-void              
+    fill-array-data-payload  b'\xc4\xda\xc0<D\xbe\x9d[\x8f\xeb?W\xff\xa8\x87\x114\x00' | \xc4\xda\xc0\x3c\x44\xbe\x9d\x5b\x8f\xeb\x3f\x57\xff\xa8\x87\x11\x34\x00
+.end method
+
+.method m0()Lb80;  access=0x11
+    iget-object              v0, v0, Lcom/android/vending/player/PlayerActivity;->F Ltm3;
+    invoke-virtual           v0, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lb80;
+    return-object            v0
+    nop                      
+    fill-array-data-payload  b',S\x0bP\xc5\xd9\x8e\xf2\xac\xc3i\x1dzs\xa3\t\xe9\x12*\xbe\x0c2X\x9b4\xe4\xd27' | \x2c\x53\x0b\x50\xc5\xd9\x8e\xf2\xac\xc3\x69\x1d\x7a\x73\xa3\x09\xe9\x12\x2a\xbe\x0c\x32\x58\x9b\x34\xe4\xd2\x37
+.end method
+
+.method n0()Lr14;  access=0x11
+    iget-object              v0, v0, Lcom/android/vending/player/PlayerActivity;->C Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lr14;
+    return-object            v0
+    nop                      
+    fill-array-data-payload  b"5\xc9L2$\xe7\xddB\x17\xf8V\xa0\r@\xdd\xf6`'\xdb\x9a\xf3\xbb\xc4\x13t3\x99]\x15\x06]s\x17\x05\xd9\x00" | \x35\xc9\x4c\x32\x24\xe7\xdd\x42\x17\xf8\x56\xa0\x0d\x40\xdd\xf6\x60\x27\xdb\x9a\xf3\xbb\xc4\x13\x74\x33\x99\x5d\x15\x06\x5d\x73\x17\x05\xd9\x00
+.end method
+
+.method o0()Z  access=0x11
+    sget                     v0, Landroid/os/Build$VERSION;->SDK_INT I
+    const/16                 v1, 26
+    if-lt                    v0, v1, +016h
+    invoke-static            v2, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v0
+    if-nez                   v0, +010h
+    invoke-virtual           v2, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    move-result-object       v2
+    const-string             v0, "android.software.picture_in_picture"
+    invoke-virtual           v2, v0, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
+    move-result              v2
+    if-eqz                   v2, +004h
+    const/4                  v2, 1
+    return                   v2
+    const/4                  v2, 0
+    return                   v2
+    fill-array-data-payload  b'Tl8TP\xed\xe5(\xfe2fw5\xcb?x[\x14b\x84\xe3\x0f\x93\x04<\x9c\xe1\xa3' | \x54\x6c\x38\x54\x50\xed\xe5\x28\xfe\x32\x66\x77\x35\xcb\x3f\x78\x5b\x14\x62\x84\xe3\x0f\x93\x04\x3c\x9c\xe1\xa3
+.end method
+
+.method onConfigurationChanged(Landroid/content/res/Configuration;)V  access=0x11
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-super             v1, v2, Ldb;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+    iget                     v2, v2, Landroid/content/res/Configuration;->orientation I
+    const/4                  v0, 2
+    if-ne                    v2, v0, +004h
+    const/4                  v2, 1
+    goto                     +2h
+    const/4                  v2, 0
+    invoke-virtual           v1, v2, Lcom/android/vending/player/PlayerActivity;->j0(Z)V
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->e0()Z
+    move-result              v2
+    invoke-virtual           v1, v2, Lcom/android/vending/player/a;->a0(Z)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xe7\x88c\x17\x12\xc5\t@(\xa4z\xab\xf8\xec8\x19\x18\x07\x0c\x03,\xf9\x12}\x08\x15' | \xe7\x88\x63\x17\x12\xc5\x09\x40\x28\xa4\x7a\xab\xf8\xec\x38\x19\x18\x07\x0c\x03\x2c\xf9\x12\x7d\x08\x15
+.end method
+
+.method onCreate(Landroid/os/Bundle;)V  access=0x11
+    invoke-static            v10, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v0
+    invoke-static            Lob;->k()V
+    if-eqz                   v0, +006h
+    const/4                  v1, 6
+    invoke-virtual           v10, v1, Landroid/app/Activity;->setRequestedOrientation(I)V
+    invoke-super             v10, v11, Ld20;->onCreate(Landroid/os/Bundle;)V
+    invoke-virtual           v10, Landroid/app/Activity;->getLayoutInflater()Landroid/view/LayoutInflater;
+    move-result-object       v11
+    const/4                  v1, 0
+    const/4                  v2, 0
+    invoke-static            v11, v1, v2, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->inflate(Landroid/view/LayoutInflater; Landroid/view/ViewGroup; Z)Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    move-result-object       v11
+    iput-object              v11, v10, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->Y()Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+    move-result-object       v11
+    iget-object              v11, v11, Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;->f Landroid/widget/FrameLayout;
+    iget-object              v3, v10, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    const-string             v4, "playerBinding"
+    if-eqz                   v3, +102h
+    iget-object              v3, v3, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v11, v3, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+    iget-object              v11, v10, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    if-eqz                   v11, +0f5h
+    iget-object              v11, v11, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    new-instance             v3, Lvn2;
+    const/4                  v5, 2
+    invoke-direct            v3, v10, v5, Lvn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v11, v3, Lcom/android/vending/player/CricfyPlayerView;->setOnRetry(Lp41;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v11
+    iget-object              v11, v11, Lr14;->c Lgp2;
+    iget-object              v11, v11, Lgp2;->k Lb70;
+    new-instance             v3, Lwn2;
+    invoke-direct            v3, v10, v5, Lwn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    new-instance             v6, Ljb1;
+    const/4                  v7, 1
+    invoke-direct            v6, v3, v7, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v11, v10, v6, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v11
+    iget-object              v11, v11, Lr14;->c Lgp2;
+    iget-object              v11, v11, Lgp2;->j Lb70;
+    new-instance             v3, Lwn2;
+    const/4                  v6, 3
+    invoke-direct            v3, v10, v6, Lwn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    new-instance             v8, Ljb1;
+    invoke-direct            v8, v3, v7, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v11, v10, v8, Lrp1;->d(Lmn1; Lyi2;)V
+    iget-object              v11, v10, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    if-eqz                   v11, +0b6h
+    iget-object              v11, v11, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v11, Lcom/android/vending/player/CricfyPlayerView;->getControllerBinding()Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;
+    move-result-object       v11
+    iget-object              v3, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->m Landroid/widget/ImageButton;
+    iget-object              v4, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->g Landroid/widget/ImageButton;
+    iget-object              v8, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->k Landroid/widget/ImageButton;
+    invoke-virtual           v3, v2, Landroid/view/View;->setVisibility(I)V
+    iget-object              v3, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->e Landroid/widget/ImageButton;
+    new-instance             v9, Lun2;
+    invoke-direct            v9, v10, v6, Lun2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v3, v9, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object              v3, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->m Landroid/widget/ImageButton;
+    new-instance             v6, Lun2;
+    const/4                  v9, 4
+    invoke-direct            v6, v10, v9, Lun2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v3, v6, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->o0()Z
+    move-result              v3
+    if-eqz                   v3, +00ah
+    invoke-static            v10, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v3
+    if-nez                   v3, +004h
+    move                     v3, v2
+    goto                     +3h
+    const/16                 v3, 8
+    invoke-virtual           v8, v3, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual           v8, Landroid/view/View;->getVisibility()I
+    move-result              v3
+    if-nez                   v3, +00ah
+    new-instance             v3, Lun2;
+    invoke-direct            v3, v10, v2, Lun2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v8, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v4, v2, Landroid/view/View;->setVisibility(I)V
+    new-instance             v3, Lun2;
+    invoke-direct            v3, v10, v7, Lun2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v4, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    iget-object              v11, v11, Lcom/cricfytv/sports/databinding/ExoPlayerControlViewBinding;->d Landroid/widget/ImageButton;
+    new-instance             v3, Lun2;
+    invoke-direct            v3, v10, v5, Lun2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    invoke-virtual           v11, v3, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->Y()Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;
+    move-result-object       v11
+    iget-object              v11, v11, Lcom/cricfytv/sports/databinding/ActivityPlayerBinding;->d Lcom/cricfytv/sports/databinding/MessageLyBinding;
+    invoke-static            v11, Ll23;->h0(Lcom/cricfytv/sports/databinding/MessageLyBinding;)V
+    invoke-virtual           v10, Lcom/android/vending/player/a;->b0()V
+    if-nez                   v0, +015h
+    invoke-static            v10, Luh2;->k(Landroid/content/ComponentCallbacks;)Le73;
+    move-result-object       v11
+    const-class              v0, Lj7;
+    invoke-static            v0, Lfy2;->a(Ljava/lang/Class;)Lwx;
+    move-result-object       v0
+    invoke-virtual           v11, v0, v1, Le73;->d(Lwx; Lil2;)Ljava/lang/Object;
+    move-result-object       v11
+    check-cast               v11, Lj7;
+    invoke-virtual           v11, v10, Lj7;->d(Landroid/app/Activity;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v11
+    iget-object              v11, v11, Lr14;->c Lgp2;
+    iget-object              v11, v11, Lgp2;->f Lki3;
+    invoke-static            v11, Lgh1;->E(Lpy0;)Lb70;
+    move-result-object       v11
+    new-instance             v0, Lwn2;
+    invoke-direct            v0, v10, v2, Lwn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    new-instance             v1, Ljb1;
+    invoke-direct            v1, v0, v7, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v11, v10, v1, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v10, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v11
+    iget-object              v11, v11, Lr14;->c Lgp2;
+    iget-object              v11, v11, Lgp2;->h Lb70;
+    new-instance             v0, Lwn2;
+    invoke-direct            v0, v10, v7, Lwn2;-><init>(Lcom/android/vending/player/PlayerActivity; I)V
+    new-instance             v1, Ljb1;
+    invoke-direct            v1, v0, v7, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v11, v10, v1, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v10, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+    move-result-object       v11
+    invoke-virtual           v11, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v10, v11, Lcom/android/vending/player/PlayerActivity;->k0(Landroid/content/Intent;)V
+    return-void              
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v1
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v1
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v1
+    fill-array-data-payload  b"\xc7\xecI\t\x12F\x85f\x9f8\xe5\xd8D\x15F\x80,\xf5\xf1)\x8cs\xe7\x14i\x03\xe7rvd:\xfc0k'\xdb\\X\r&\xf6\xf1\xf6$\xf4\x00" | \xc7\xec\x49\x09\x12\x46\x85\x66\x9f\x38\xe5\xd8\x44\x15\x46\x80\x2c\xf5\xf1\x29\x8c\x73\xe7\x14\x69\x03\xe7\x72\x76\x64\x3a\xfc\x30\x6b\x27\xdb\x5c\x58\x0d\x26\xf6\xf1\xf6\x24\xf4\x00
+.end method
+
+.method onDestroy()V  access=0x11
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->m0()Lb80;
+    move-result-object       v0
+    iget-object              v1, v0, Lb80;->f Lpz2;
+    if-eqz                   v1, +005h
+    const/4                  v2, 0
+    iput-object              v2, v1, Lpz2;->E Lgg2;
+    invoke-virtual           v0, Lb80;->j()V
+    invoke-super             v3, Ldb;->onDestroy()V
+    return-void              
+    fill-array-data-payload  b'\xa0\xf6\xdfhJo\xe0\x06"G\x86(\xe9\xa7L\xdf\xa1\x1279C\xd0\xba|4K\x9e\xf3\xa7J\xa9;\xa2\x00' | \xa0\xf6\xdf\x68\x4a\x6f\xe0\x06\x22\x47\x86\x28\xe9\xa7\x4c\xdf\xa1\x12\x37\x39\x43\xd0\xba\x7c\x34\x4b\x9e\xf3\xa7\x4a\xa9\x3b\xa2\x00
+.end method
+
+.method onNewIntent(Landroid/content/Intent;)V  access=0x11
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v3, Landroid/content/Intent;->getData()Landroid/net/Uri;
+    move-result-object       v0
+    if-nez                   v0, +016h
+    invoke-virtual           v3, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
+    move-result-object       v0
+    if-eqz                   v0, +013h
+    invoke-static            v0, Lyo;->v(Landroid/os/Bundle;)Lxn2;
+    move-result-object       v0
+    invoke-virtual           v2, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v1
+    iget-object              v1, v1, Lr14;->c Lgp2;
+    invoke-virtual           v1, v0, Lgp2;->h(Lxn2;)V
+    goto                     +4h
+    invoke-virtual           v2, v3, Lcom/android/vending/player/PlayerActivity;->k0(Landroid/content/Intent;)V
+    invoke-virtual           v2, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v0
+    iget-object              v0, v0, Lr14;->c Lgp2;
+    iget-object              v0, v0, Lgp2;->c Lxn2;
+    iget-boolean             v0, v0, Lxn2;->a Z
+    invoke-virtual           v2, v0, Lcom/android/vending/player/a;->i0(Z)V
+    invoke-super             v2, v3, Ld20;->onNewIntent(Landroid/content/Intent;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xd9\xd0\x12.T\xb3<m*\xbd\xd4Z{\x15\x14\x84\x1e\xfdX\x15\xd0\x19[\x89\xd3\x150\xa9>\x8e' | \xd9\xd0\x12\x2e\x54\xb3\x3c\x6d\x2a\xbd\xd4\x5a\x7b\x15\x14\x84\x1e\xfd\x58\x15\xd0\x19\x5b\x89\xd3\x15\x30\xa9\x3e\x8e
+.end method
+
+.method onPause()V  access=0x11
+    invoke-virtual           v2, Lcom/android/vending/player/PlayerActivity;->o0()Z
+    move-result              v0
+    if-eqz                   v0, +008h
+    invoke-virtual           v2, Landroid/app/Activity;->isInPictureInPictureMode()Z
+    move-result              v0
+    if-nez                   v0, +00eh
+    invoke-virtual           v2, Lcom/android/vending/player/PlayerActivity;->m0()Lb80;
+    move-result-object       v0
+    iget-object              v0, v0, Lb80;->e Lqs0;
+    if-eqz                   v0, +006h
+    const/4                  v1, 0
+    invoke-interface         v0, v1, Ltn2;->V(Z)V
+    invoke-super             v2, Ld20;->onPause()V
+    return-void              
+    fill-array-data-payload  b'A\t\niE\x1b\xaa\xb4+(\x80\x8e!\x1fC\xee\xe0.)4K\xc4\x1c\x19\xc9\x00' | \x41\x09\x0a\x69\x45\x1b\xaa\xb4\x2b\x28\x80\x8e\x21\x1f\x43\xee\xe0\x2e\x29\x34\x4b\xc4\x1c\x19\xc9\x00
+.end method
+
+.method onPictureInPictureModeChanged(Z Landroid/content/res/Configuration;)V  access=0x11
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v3, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    if-eqz                   v0, +042h
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    const/4                  v1, 1
+    const/4                  v2, 0
+    if-eqz                   v4, +009h
+    invoke-virtual           v0, v2, Landroidx/media3/ui/PlayerView;->setUseController(Z)V
+    invoke-virtual           v3, v1, Lcom/android/vending/player/a;->i0(Z)V
+    goto                     +ah
+    invoke-virtual           v3, v2, Lcom/android/vending/player/a;->i0(Z)V
+    invoke-virtual           v0, v1, Landroidx/media3/ui/PlayerView;->setUseController(Z)V
+    invoke-virtual           v0, Landroidx/media3/ui/PlayerView;->i()V
+    if-nez                   v4, +026h
+    sget-object              v0, Ldn1;->t Ldn1;
+    sget-object              v1, Ldn1;->s Ldn1;
+    filled-new-array         v0, v1, [Ldn1;
+    move-result-object       v0
+    invoke-static            v0, Luz;->v([Ljava/lang/Object;)Ljava/util/List;
+    move-result-object       v0
+    invoke-virtual           v3, Ld20;->getLifecycle()Len1;
+    move-result-object       v1
+    invoke-virtual           v1, Len1;->b()Ldn1;
+    move-result-object       v1
+    invoke-interface         v0, v1, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result              v0
+    if-nez                   v0, +00ch
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->m0()Lb80;
+    move-result-object       v0
+    invoke-virtual           v0, Lb80;->j()V
+    invoke-virtual           v3, Landroid/app/Activity;->finish()V
+    invoke-super             v3, v4, v5, Ld20;->onPictureInPictureModeChanged(Z Landroid/content/res/Configuration;)V
+    return-void              
+    const-string             v3, "playerBinding"
+    invoke-static            v3, Lgh1;->c0(Ljava/lang/String;)V
+    const/4                  v3, 0
+    throw                    v3
+    fill-array-data-payload  b'\xf4\\a\x15\xbasarY\xcf\xfa;g\xa8\xd1Cb\xe0\x8c)x2\xd4\xccmk' | \xf4\x5c\x61\x15\xba\x73\x61\x72\x59\xcf\xfa\x3b\x67\xa8\xd1\x43\x62\xe0\x8c\x29\x78\x32\xd4\xcc\x6d\x6b
+.end method
+
+.method onResume()V  access=0x11
+    invoke-super             v3, Ld20;->onResume()V
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->e0()Z
+    move-result              v0
+    invoke-virtual           v3, v0, Lcom/android/vending/player/a;->a0(Z)V
+    iget-object              v0, v3, Lcom/android/vending/player/PlayerActivity;->E Lcom/cricfytv/sports/databinding/PlayerViewBinding;
+    if-eqz                   v0, +02eh
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/PlayerViewBinding;->b Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->n0()Lr14;
+    move-result-object       v1
+    iget-object              v1, v1, Lr14;->b Lc63;
+    const-string             v2, "locked"
+    invoke-virtual           v1, v2, Lc63;->a(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Ljava/lang/Boolean;
+    if-eqz                   v1, +007h
+    invoke-virtual           v1, Ljava/lang/Boolean;->booleanValue()Z
+    move-result              v1
+    goto                     +2h
+    const/4                  v1, 0
+    invoke-virtual           v0, v1, Lcom/android/vending/player/CricfyPlayerView;->setLock(Z)V
+    invoke-virtual           v3, Lcom/android/vending/player/PlayerActivity;->m0()Lb80;
+    move-result-object       v3
+    iget-object              v0, v3, Lb80;->e Lqs0;
+    if-eqz                   v0, +007h
+    const/4                  v3, 1
+    invoke-interface         v0, v3, Ltn2;->V(Z)V
+    return-void              
+    invoke-static            v3, Lb80;->h(Lb80;)V
+    return-void              
+    const-string             v3, "playerBinding"
+    invoke-static            v3, Lgh1;->c0(Ljava/lang/String;)V
+    const/4                  v3, 0
+    throw                    v3
+    nop                      
+    fill-array-data-payload  b'7\x05\x8fC7\x90qz\x88\xdbw!\xce\x0e$\xc2,\x02\x04p$D\xd7k\x03\xe5\xb1\x9d<gJV\x83M/\x9b\x82V\x81\xd7s y\x8c\x02XW\xb6\xb5\xdc9D' | \x37\x05\x8f\x43\x37\x90\x71\x7a\x88\xdb\x77\x21\xce\x0e\x24\xc2\x2c\x02\x04\x70\x24\x44\xd7\x6b\x03\xe5\xb1\x9d\x3c\x67\x4a\x56\x83\x4d\x2f\x9b\x82\x56\x81\xd7\x73\x20\x79\x8c\x02\x58\x57\xb6\xb5\xdc\x39\x44
+.end method
+
+.method onUserLeaveHint()V  access=0x11
+    invoke-static            v1, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v0
+    if-nez                   v0, +00bh
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->o0()Z
+    move-result              v0
+    if-eqz                   v0, +005h
+    invoke-virtual           v1, Lcom/android/vending/player/PlayerActivity;->l0()V
+    invoke-super             v1, Ld20;->onUserLeaveHint()V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'1\xe9\x162\xd1~<jP\xaeh\x9e8QmBBX\xe3\xf1\xf1s\xd0H\x8cN\xb6\xbf_N7\x1e\xf1\xad4F\x9d\x0f\xedzn\xceMpwP\\<\x0f\xb7\x08\xab\x03\xb7' | \x31\xe9\x16\x32\xd1\x7e\x3c\x6a\x50\xae\x68\x9e\x38\x51\x6d\x42\x42\x58\xe3\xf1\xf1\x73\xd0\x48\x8c\x4e\xb6\xbf\x5f\x4e\x37\x1e\xf1\xad\x34\x46\x9d\x0f\xed\x7a\x6e\xce\x4d\x70\x77\x50\x5c\x3c\x0f\xb7\x08\xab\x03\xb7
+.end method

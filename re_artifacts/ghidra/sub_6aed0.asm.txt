@@ -1,0 +1,65 @@
+# sub_6aed0 va=0x6aed0 size=256
+0x06aed0: stp      x29, x30, [sp, #-0x40]!                    
+0x06aed4: str      x23, [sp, #0x10]                           
+0x06aed8: stp      x22, x21, [sp, #0x20]                      
+0x06aedc: stp      x20, x19, [sp, #0x30]                      
+0x06aee0: mov      x29, sp                                    
+0x06aee4: ldr      x8, [x0]                                   
+0x06aee8: mov      x21, x1                                    
+0x06aeec: adrp     x1, #0x40000                               
+0x06aef0: add      x1, x1, #0xab0                             -> str@0x40ab0 'android/util/Base64'
+0x06aef4: mov      w20, w2                                    
+0x06aef8: mov      x19, x0                                    
+0x06aefc: ldr      x8, [x8, #0x30]                            
+0x06af00: blr      x8                                         
+0x06af04: ldr      x8, [x19]                                  
+0x06af08: mov      x22, x0                                    
+0x06af0c: mov      x0, x19                                    
+0x06af10: ldr      x8, [x8, #0x720]                           
+0x06af14: blr      x8                                         
+0x06af18: tst      w0, #0xff                                  
+0x06af1c: b.ne     #0x6afb8                                   
+0x06af20: cbz      x22, #0x6afb8                              
+0x06af24: ldr      x8, [x19]                                  
+0x06af28: adrp     x2, #0x3f000                               
+0x06af2c: add      x2, x2, #0x542                             -> str@0x3f542 'decode'
+0x06af30: adrp     x3, #0x40000                               
+0x06af34: add      x3, x3, #0xb9e                             -> str@0x40b9e '(Ljava/lang/String;I)[B'
+0x06af38: mov      x0, x19                                    
+0x06af3c: ldr      x8, [x8, #0x388]                           
+0x06af40: mov      x1, x22                                    
+0x06af44: blr      x8                                         
+0x06af48: ldr      x8, [x19]                                  
+0x06af4c: mov      x23, x0                                    
+0x06af50: mov      x0, x19                                    
+0x06af54: ldr      x8, [x8, #0x720]                           
+0x06af58: blr      x8                                         
+0x06af5c: tst      w0, #0xff                                  
+0x06af60: b.ne     #0x6afb8                                   
+0x06af64: cbz      x23, #0x6afb8                              
+0x06af68: mov      x0, x19                                    
+0x06af6c: mov      x1, x22                                    
+0x06af70: mov      x2, x23                                    
+0x06af74: mov      x3, x21                                    
+0x06af78: mov      w4, w20                                    
+0x06af7c: bl       #0xd53b0                                   -> PLT _ZN7_JNIEnv22CallStaticObjectMethodEP7_jclassP10_jmethodIDz
+0x06af80: ldr      x8, [x19]                                  
+0x06af84: mov      x20, x0                                    
+0x06af88: mov      x0, x19                                    
+0x06af8c: ldr      x8, [x8, #0x720]                           
+0x06af90: blr      x8                                         
+0x06af94: tst      w0, #0xff                                  
+0x06af98: b.ne     #0x6afb8                                   
+0x06af9c: cbz      x20, #0x6afb8                              
+0x06afa0: mov      x0, x20                                    
+0x06afa4: ldp      x20, x19, [sp, #0x30]                      
+0x06afa8: ldr      x23, [sp, #0x10]                           
+0x06afac: ldp      x22, x21, [sp, #0x20]                      
+0x06afb0: ldp      x29, x30, [sp], #0x40                      
+0x06afb4: ret                                                 
+0x06afb8: mov      w0, #1                                     
+0x06afbc: bl       #0xd5330                                   -> PLT __cxa_allocate_exception
+0x06afc0: nop                                                 
+0x06afc4: adr      x1, #0xda798                               
+0x06afc8: mov      x2, xzr                                    
+0x06afcc: bl       #0xd5350                                   -> PLT __cxa_throw

@@ -1,0 +1,86 @@
+# class Lya; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <init>(Lcom/android/vending/App;)V  access=0x10001
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    iput-object              v1, v0, Lya;->a Lcom/android/vending/App;
+    return-void              
+    fill-array-data-payload  b'\xe1$9\xda"\x02\x08%2\x99\xec d\xa9\xca:`+\xf65O\x1a\xae4/}\x1d\xfb7\xb5|\xae\xfe\xa1c?\xb1\xe3\x7f%\xe1&?R\xfa\x00' | \xe1\x24\x39\xda\x22\x02\x08\x25\x32\x99\xec\x20\x64\xa9\xca\x3a\x60\x2b\xf6\x35\x4f\x1a\xae\x34\x2f\x7d\x1d\xfb\x37\xb5\x7c\xae\xfe\xa1\x63\x3f\xb1\xe3\x7f\x25\xe1\x26\x3f\x52\xfa\x00
+.end method
+
+.method intercept(Lokhttp3/Interceptor$Chain;)Lokhttp3/Response;  access=0x11
+    invoke-virtual           v7, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v7, Lokhttp3/Interceptor$Chain;->request()Lokhttp3/Request;
+    move-result-object       v0
+    sget                     v1, Lcom/android/vending/App;->s I
+    const-string             v1, "User-Agent"
+    invoke-virtual           v0, v1, Lokhttp3/Request;->header(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    if-nez                   v2, +00fh
+    sget-object              v2, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v1, v2, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, v2, Lokhttp3/Request;->header(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    const/4                  v3, 0
+    if-eqz                   v2, +01ah
+    invoke-virtual           v2, Ljava/lang/String;->length()I
+    move-result              v4
+    if-nez                   v4, +003h
+    goto                     +12h
+    sget-object              v4, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v2, v4, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v4, "okhttp"
+    invoke-static            v2, v4, v3, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v2
+    if-eqz                   v2, +054h
+    invoke-virtual           v0, Lokhttp3/Request;->newBuilder()Lokhttp3/Request$Builder;
+    move-result-object       v0
+    invoke-static            Lcom/google/firebase/FirebaseApp;->getInstance()Lcom/google/firebase/FirebaseApp;
+    move-result-object       v2
+    const-class              v4, Lsz2;
+    invoke-virtual           v2, v4, Lcom/google/firebase/FirebaseApp;->get(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lsz2;
+    invoke-virtual           v2, Lsz2;->c()Lix0;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v4, "rtstv"
+    iget-object              v6, v6, Lya;->a Lcom/android/vending/App;
+    invoke-virtual           v6, v4, v3, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String; I)Landroid/content/SharedPreferences;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v3, "userAgent"
+    invoke-virtual           v2, v3, Lix0;->c(Ljava/lang/String;)Lcr1;
+    move-result-object       v4
+    iget                     v4, v4, Lcr1;->p I
+    const/4                  v5, 2
+    if-ne                    v4, v5, +007h
+    invoke-virtual           v2, v3, Lix0;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    goto                     +19h
+    const-string             v4, "fallback_user_agent"
+    const/4                  v5, 0
+    invoke-interface         v6, v4, v5, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    if-eqz                   v6, +00dh
+    invoke-static            v6, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v4
+    if-nez                   v4, +003h
+    goto                     +2h
+    move-object              v6, v5
+    if-eqz                   v6, +003h
+    goto                     +5h
+    invoke-virtual           v2, v3, Lix0;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-virtual           v0, v1, v6, Lokhttp3/Request$Builder;->header(Ljava/lang/String; Ljava/lang/String;)Lokhttp3/Request$Builder;
+    move-result-object       v6
+    invoke-virtual           v6, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-interface         v7, v0, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v6
+    return-object            v6
+    fill-array-data-payload  b'\xfc\x08\x9bU@\xef\x7f\x01^\x19\x8b\x95\x1eUP[tS\x96\x87\x92\x17\x84W\xb84a\xd2\xa1\x9ct$\x92\xb4\x15q\xa2\x13C\x17\x1db\xa6#^\x9fMZKl\xec\xd5P\xf5' | \xfc\x08\x9b\x55\x40\xef\x7f\x01\x5e\x19\x8b\x95\x1e\x55\x50\x5b\x74\x53\x96\x87\x92\x17\x84\x57\xb8\x34\x61\xd2\xa1\x9c\x74\x24\x92\xb4\x15\x71\xa2\x13\x43\x17\x1d\x62\xa6\x23\x5e\x9f\x4d\x5a\x4b\x6c\xec\xd5\x50\xf5
+.end method

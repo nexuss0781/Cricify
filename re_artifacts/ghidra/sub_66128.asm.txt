@@ -1,0 +1,5 @@
+# sub_66128 va=0x66128 size=16
+0x066128: stp      x29, x30, [sp, #-0x10]!                    
+0x06612c: mov      x29, sp                                    
+0x066130: bl       #0xd5240                                   -> PLT __cxa_begin_catch
+0x066134: bl       #0xd5250                                   -> PLT _ZSt9terminatev

@@ -1,0 +1,1824 @@
+# class Lb80; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <init>(Lcom/android/vending/player/CricfyPlayerView; Landroid/content/SharedPreferences; Lgp2;)V  access=0x10001
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-direct            v1, Ljava/lang/Object;-><init>()V
+    iput-object              v2, v1, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    iput-object              v3, v1, Lb80;->b Landroid/content/SharedPreferences;
+    iput-object              v4, v1, Lb80;->c Lgp2;
+    const/4                  v3, 1
+    iput-boolean             v3, v1, Lb80;->d Z
+    new-instance             v3, Ljava/util/LinkedHashSet;
+    invoke-direct            v3, Ljava/util/LinkedHashSet;-><init>()V
+    iput-object              v3, v1, Lb80;->k Ljava/util/LinkedHashSet;
+    new-instance             v3, Lt6;
+    const/16                 v0, 24
+    invoke-direct            v3, v1, v0, Lt6;-><init>(Ljava/lang/Object; I)V
+    sget-object              v0, Lrm1;->r Lrm1;
+    invoke-static            v0, v3, Ljy3;->p(Lrm1; Lp41;)Ljm1;
+    move-result-object       v3
+    iput-object              v3, v1, Lb80;->l Ljm1;
+    invoke-virtual           v2, v4, Lcom/android/vending/player/CricfyPlayerView;->setPlayerRepository(Lgp2;)V
+    invoke-virtual           v2, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v2, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v2
+    if-nez                   v2, +005h
+    invoke-virtual           v1, Lb80;->f()V
+    return-void              
+    fill-array-data-payload  b'\xb0\xf7\x9e"\xdd2y`7\xa9yt\xc6\x00' | \xb0\xf7\x9e\x22\xdd\x32\x79\x60\x37\xa9\x79\x74\xc6\x00
+.end method
+
+.method d()V  access=0x9
+    sget-object              v0, Ljf2;->c Lokhttp3/OkHttpClient;
+    invoke-virtual           v0, Lokhttp3/OkHttpClient;->cookieJar()Lokhttp3/CookieJar;
+    move-result-object       v0
+    instance-of              v1, v0, Lmb1;
+    if-eqz                   v1, +005h
+    check-cast               v0, Lmb1;
+    goto                     +2h
+    const/4                  v0, 0
+    if-eqz                   v0, +007h
+    iget-object              v0, v0, Lmb1;->a Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-virtual           v0, Ljava/util/concurrent/ConcurrentHashMap;->clear()V
+    return-void              
+    fill-array-data-payload  b'\xa5G\x89\x0f\x17\x18\xa6\xedf\x1fk\xdd\x97\x04\xeb7\xe2g%C\x7fY\x8eZ\xa0\xbd\x1d\xa43i' | \xa5\x47\x89\x0f\x17\x18\xa6\xed\x66\x1f\x6b\xdd\x97\x04\xeb\x37\xe2\x67\x25\x43\x7f\x59\x8e\x5a\xa0\xbd\x1d\xa4\x33\x69
+.end method
+
+.method e(Ljava/lang/String;)Ljava/lang/String;  access=0x9
+    invoke-virtual           v8, Ljava/lang/String;->length()I
+    move-result              v0
+    div-int/lit8             v0, v0, 2
+    new-array                v1, v0, [B
+    const/4                  v2, 0
+    move                     v3, v2
+    const/4                  v4, 1
+    if-ge                    v3, v0, +020h
+    mul-int/lit8             v5, v3, 2
+    invoke-virtual           v8, v5, Ljava/lang/String;->charAt(I)C
+    move-result              v6
+    const/16                 v7, 16
+    invoke-static            v6, v7, Ljava/lang/Character;->digit(C I)I
+    move-result              v6
+    shl-int/lit8             v6, v6, 4
+    add-int/2addr            v5, v4
+    invoke-virtual           v8, v5, Ljava/lang/String;->charAt(I)C
+    move-result              v4
+    invoke-static            v4, v7, Ljava/lang/Character;->digit(C I)I
+    move-result              v4
+    add-int/2addr            v4, v6
+    int-to-byte              v4, v4
+    aput-byte                v4, v1, v3
+    add-int/lit8             v3, v3, 1
+    goto                     -20h
+    invoke-static            v1, v2, Landroid/util/Base64;->encodeToString([B I)Ljava/lang/String;
+    move-result-object       v8
+    invoke-virtual           v8, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v0, "
+"
+    const-string             v1, ""
+    invoke-static            v8, v0, v1, Lxj3;->I(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v8
+    new-array                v0, v4, [C
+    const/16                 v1, 61
+    aput-char                v1, v0, v2
+    invoke-static            v8, v0, Lqj3;->v0(Ljava/lang/String; [C)Ljava/lang/String;
+    move-result-object       v8
+    return-object            v8
+    nop                      
+    fill-array-data-payload  b'y\x93\xc4tP\xe6\xebn%\xbe\x16\\\x0f\x06' | \x79\x93\xc4\x74\x50\xe6\xeb\x6e\x25\xbe\x16\x5c\x0f\x06
+.end method
+
+.method h(Lb80;)V  access=0x9
+    iget-object              v0, v4, Lb80;->c Lgp2;
+    iget-object              v0, v0, Lgp2;->k Lb70;
+    iget-object              v1, v0, Lrp1;->e Ljava/lang/Object;
+    sget-object              v2, Lrp1;->k Ljava/lang/Object;
+    const/4                  v3, 0
+    if-eq                    v1, v2, +003h
+    goto                     +2h
+    move-object              v1, v3
+    instance-of              v1, v1, Lk13;
+    if-eqz                   v1, +011h
+    iget-object              v0, v0, Lrp1;->e Ljava/lang/Object;
+    if-eq                    v0, v2, +003h
+    move-object              v3, v0
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    check-cast               v3, Lk13;
+    iget-object              v0, v3, Lk13;->a Ljava/lang/Object;
+    move-object              v3, v0
+    check-cast               v3, Lij3;
+    invoke-virtual           v4, v3, Lb80;->g(Lij3;)V
+    return-void              
+    fill-array-data-payload  b'\xd6\xfb`8\xa0\\T*\xca\xcb|SD\xda\x98UJ_' | \xd6\xfb\x60\x38\xa0\x5c\x54\x2a\xca\xcb\x7c\x53\x44\xda\x98\x55\x4a\x5f
+.end method
+
+.method m(Lij3;)Ly70;  access=0x9
+    const-string             v0, "widevine"
+    const-string             v1, "playready"
+    const-string             v2, "clearkey"
+    filled-new-array         v2, v0, v1, [Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v0, Lqe;->c0([Ljava/lang/Object;)Ljava/util/Set;
+    move-result-object       v0
+    iget-object              v1, v10, Lij3;->f Ljava/lang/String;
+    iget                     v3, v10, Lij3;->c I
+    iget-object              v4, v10, Lij3;->a Ljava/lang/String;
+    iget-object              v5, v10, Lij3;->b Ljava/lang/String;
+    const/4                  v6, 0
+    const/4                  v7, 0
+    if-eqz                   v1, +037h
+    invoke-virtual           v5, Ljava/lang/String;->length()I
+    move-result              v1
+    if-lez                   v1, +031h
+    iget-object              v10, v10, Lij3;->f Ljava/lang/String;
+    sget-object              v1, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v10, v1, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v10
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v1
+    if-eqz                   v1, +010h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v1
+    move-object              v3, v1
+    check-cast               v3, Ljava/lang/String;
+    invoke-static            v10, v3, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v3
+    if-eqz                   v3, -011h
+    move-object              v7, v1
+    check-cast               v7, Ljava/lang/String;
+    if-nez                   v7, +003h
+    goto                     +2h
+    move-object              v2, v7
+    new-instance             v10, Ly70;
+    invoke-direct            v10, v4, v2, v5, Ly70;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v10
+    const/4                  v10, 7
+    if-ne                    v3, v10, +044h
+    const-string             v1, "*"
+    invoke-static            v5, v1, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v8
+    if-eqz                   v8, +03ch
+    invoke-static            v5, v1, Lqj3;->m0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v10
+    sget-object              v3, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v10, v3, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v10
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v0, Ljava/util/Collection;->isEmpty()Z
+    move-result              v3
+    if-eqz                   v3, +003h
+    goto                     +21h
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v3
+    if-eqz                   v3, +018h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Ljava/lang/String;
+    invoke-static            v10, v3, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v3
+    if-eqz                   v3, -010h
+    new-instance             v0, Ly70;
+    invoke-static            v5, v1, Lqj3;->q0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-direct            v0, v4, v10, v1, Ly70;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v0
+    new-instance             v10, Ly70;
+    invoke-direct            v10, v4, v2, v5, Ly70;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v10
+    const-string             v1, ""
+    if-eqz                   v3, +00bh
+    if-ne                    v3, v10, +003h
+    goto                     +7h
+    new-instance             v10, Ly70;
+    invoke-direct            v10, v4, v1, v1, Ly70;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v10
+    const-string             v10, "|"
+    invoke-static            v4, v10, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v2
+    if-nez                   v2, +008h
+    new-instance             v10, Lzt3;
+    invoke-direct            v10, v4, v1, v1, Lzt3;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)V
+    goto                     +38h
+    invoke-static            v4, v10, Lqj3;->m0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    const-string             v3, "drmScheme="
+    invoke-static            v2, v3, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v8
+    if-eqz                   v8, +028h
+    const-string             v8, "drmLicense="
+    invoke-static            v2, v8, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v9
+    if-nez                   v9, +003h
+    goto                     +1eh
+    invoke-static            v2, v3, v2, Lqj3;->k0(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v3
+    const-string             v9, "&"
+    invoke-static            v3, v9, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v3
+    invoke-static            v2, v8, v2, Lqj3;->k0(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-static            v2, v9, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    new-instance             v8, Lzt3;
+    invoke-static            v4, v10, Lqj3;->q0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v10
+    invoke-direct            v8, v10, v3, v2, Lzt3;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)V
+    move-object              v10, v8
+    goto                     +6h
+    new-instance             v10, Lzt3;
+    invoke-direct            v10, v4, v1, v1, Lzt3;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)V
+    iget-object              v2, v10, Lzt3;->p Ljava/lang/Object;
+    check-cast               v2, Ljava/lang/String;
+    iget-object              v3, v10, Lzt3;->q Ljava/lang/Object;
+    check-cast               v3, Ljava/lang/String;
+    iget-object              v10, v10, Lzt3;->r Ljava/lang/Object;
+    check-cast               v10, Ljava/lang/String;
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v4
+    if-eqz                   v4, +010h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v4
+    move-object              v8, v4
+    check-cast               v8, Ljava/lang/String;
+    invoke-static            v3, v8, v6, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v8
+    if-eqz                   v8, -011h
+    move-object              v7, v4
+    check-cast               v7, Ljava/lang/String;
+    if-eqz                   v7, +00bh
+    sget-object              v0, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v7, v0, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v10, Ljava/lang/String;->length()I
+    move-result              v0
+    if-nez                   v0, +003h
+    goto                     +2h
+    move-object              v5, v10
+    new-instance             v10, Ly70;
+    invoke-direct            v10, v2, v1, v5, Ly70;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v10
+    nop                      
+    fill-array-data-payload  b'\xad\x81\x0eW\xe5\xc2\x824\xd2\xb2\xac\xab|\xfc@V\xd8\xd3d\x9e\xbdP\x87\x0ffp\x02\xc9\xdf=\x7fN\x94\x00' | \xad\x81\x0e\x57\xe5\xc2\x82\x34\xd2\xb2\xac\xab\x7c\xfc\x40\x56\xd8\xd3\x64\x9e\xbd\x50\x87\x0f\x66\x70\x02\xc9\xdf\x3d\x7f\x4e\x94\x00
+.end method
+
+.method n(Lb80; Z)V  access=0x9
+    iget-object              v0, v11, Lb80;->h Lij3;
+    iget-object              v1, v11, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    if-nez                   v0, +004h
+    goto/16                  +0a0h
+    if-eqz                   v12, +005h
+    iget-object              v2, v11, Lb80;->e Lqs0;
+    goto                     +3h
+    iget-object              v2, v11, Lb80;->f Lpz2;
+    if-eqz                   v2, +008h
+    invoke-interface         v2, Ltn2;->W0()J
+    move-result-wide         v3
+    move-wide                v8, v3
+    goto                     +4h
+    const-wide/16            v3, 0
+    goto                     -4h
+    const/4                  v7, 0
+    if-eqz                   v2, +007h
+    invoke-virtual           v2, Log4;->i0()Z
+    move-result              v2
+    goto                     +2h
+    move                     v2, v7
+    iget-object              v3, v1, Lcom/android/vending/player/CricfyPlayerView;->b0 Lcom/cricfytv/sports/databinding/ExoPlayerViewBinding;
+    const/4                  v4, 1
+    const/16                 v5, 8
+    if-eqz                   v12, +046h
+    iget-object              v12, v3, Lcom/cricfytv/sports/databinding/ExoPlayerViewBinding;->e Landroid/widget/TextView;
+    invoke-virtual           v12, v5, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual           v1, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v12
+    invoke-virtual           v1, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v3
+    invoke-static            v3, Ldh2;->n(Landroid/content/Context;)Ljava/util/concurrent/Executor;
+    move-result-object       v3
+    invoke-static            v12, v3, Lxs;->c(Landroid/content/Context; Ljava/util/concurrent/Executor;)Li85;
+    move-result-object       v12
+    new-instance             v3, Lx;
+    const/4                  v5, 7
+    invoke-direct            v3, v1, v5, Lx;-><init>(Ljava/lang/Object; I)V
+    new-instance             v5, Lr8;
+    const/16                 v6, 11
+    invoke-direct            v5, v3, v6, Lr8;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v12, v5, Li85;->c(Ldk2;)Li85;
+    iget-object              v12, v11, Lb80;->e Lqs0;
+    if-eqz                   v12, +005h
+    invoke-interface         v12, v7, Ltn2;->V(Z)V
+    iget-object              v12, v11, Lb80;->f Lpz2;
+    if-nez                   v12, +003h
+    goto                     +4ch
+    invoke-virtual           v1, v12, Landroidx/media3/ui/PlayerView;->setPlayer(Ltn2;)V
+    invoke-virtual           v11, v12, Lb80;->i(Ltn2;)V
+    invoke-virtual           v11, v0, Lb80;->a(Lij3;)Liz1;
+    move-result-object       v11
+    invoke-virtual           v12, v11, v8, v9, Log4;->o(Liz1; J)V
+    if-eqz                   v2, +03eh
+    invoke-virtual           v12, v4, Lpz2;->V(Z)V
+    return-void              
+    iget-object              v12, v3, Lcom/cricfytv/sports/databinding/ExoPlayerViewBinding;->e Landroid/widget/TextView;
+    invoke-virtual           v12, v5, Landroid/view/View;->setVisibility(I)V
+    iget-object              v12, v11, Lb80;->f Lpz2;
+    if-eqz                   v12, +005h
+    invoke-virtual           v12, Lpz2;->stop()V
+    iget-object              v5, v11, Lb80;->e Lqs0;
+    if-nez                   v5, +003h
+    goto                     +28h
+    invoke-virtual           v1, v5, Landroidx/media3/ui/PlayerView;->setPlayer(Ltn2;)V
+    invoke-virtual           v11, v5, Lb80;->i(Ltn2;)V
+    invoke-virtual           v11, v0, Lb80;->c(Lij3;)Lnm;
+    move-result-object       v11
+    if-nez                   v11, +003h
+    goto                     +1bh
+    invoke-virtual           v5, Lqs0;->k2()V
+    invoke-static            v11, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+    move-result-object       v6
+    invoke-virtual           v5, Lqs0;->k2()V
+    const/4                  v10, 0
+    invoke-virtual/range     v5 ... v10, Lqs0;->c2(Ljava/util/List; I J Z)V
+    const/4                  v11, 2
+    invoke-virtual           v5, v11, Lqs0;->q0(I)V
+    invoke-virtual           v5, Lqs0;->a()V
+    if-eqz                   v2, +005h
+    invoke-interface         v5, v4, Ltn2;->V(Z)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xba\xd7\xccF\xdc1h!&m.\xd9\xa9[5@\x91\xe492\xd1\xe9\x93U\x12\x00' | \xba\xd7\xcc\x46\xdc\x31\x68\x21\x26\x6d\x2e\xd9\xa9\x5b\x35\x40\x91\xe4\x39\x32\xd1\xe9\x93\x55\x12\x00
+.end method
+
+.method a(Lij3;)Liz1;  access=0x11
+    invoke-static            v10, Lb80;->m(Lij3;)Ly70;
+    move-result-object       v0
+    iget-object              v1, v0, Ly70;->a Ljava/lang/String;
+    iget-object              v2, v0, Ly70;->b Ljava/lang/String;
+    iget-object              v0, v0, Ly70;->c Ljava/lang/String;
+    invoke-virtual           v9, v10, v1, Lb80;->l(Lij3; Ljava/lang/String;)Lbl2;
+    move-result-object       v1
+    iget-object              v3, v1, Lbl2;->p Ljava/lang/Object;
+    check-cast               v3, Ljava/lang/String;
+    iget-object              v1, v1, Lbl2;->q Ljava/lang/Object;
+    check-cast               v1, Ljava/util/Map;
+    new-instance             v4, Lvy1;
+    invoke-direct            v4, Lvy1;-><init>()V
+    const/4                  v5, 0
+    if-nez                   v3, +004h
+    move-object              v6, v5
+    goto                     +5h
+    invoke-static            v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v6
+    iput-object              v6, v4, Lvy1;->b Landroid/net/Uri;
+    invoke-static            v3, Landroid/webkit/MimeTypeMap;->getFileExtensionFromUrl(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v3
+    if-eqz                   v3, +00ch
+    sget-object              v6, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v3, v6, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    goto                     +2h
+    move-object              v3, v5
+    iget                     v10, v10, Lij3;->c I
+    const/4                  v6, 7
+    const-string             v7, "application/dash+xml"
+    if-ne                    v10, v6, +004h
+    goto/16                  +273h
+    const-string             v10, "mpd"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +269h
+    const-string             v10, "m3u8"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    const-string             v7, "application/x-mpegURL"
+    if-eqz                   v10, +004h
+    goto/16                  +25dh
+    const-string             v10, "ism"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +253h
+    const-string             v10, "isml"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +249h
+    const-string             v10, "mp4"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    const-string             v6, "video/mp4"
+    if-nez                   v10, +237h
+    const-string             v10, "m4v"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +22dh
+    const-string             v10, "mkv"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "video/x-matroska"
+    goto/16                  +22bh
+    const-string             v10, "webm"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "video/webm"
+    goto/16                  +21fh
+    const-string             v10, "ts"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    const-string             v8, "video/mp2t"
+    if-nez                   v10, +0a2h
+    const-string             v10, "m2ts"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +09ah
+    const-string             v10, "mts"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +090h
+    const-string             v10, "3gp"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +1f6h
+    const-string             v10, "3gpp"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +1ech
+    const-string             v10, "avi"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "video/x-msvideo"
+    goto/16                  +1e5h
+    const-string             v10, "flv"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "video/x-flv"
+    goto/16                  +1d9h
+    const-string             v10, "mov"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +1c7h
+    const-string             v10, "qt"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +1bdh
+    const-string             v10, "ogv"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +1b7h
+    const-string             v10, "ogg"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +1adh
+    const-string             v10, "divx"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +1a3h
+    const-string             v10, "xvid"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +199h
+    const-string             v10, "m2v"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +18eh
+    const-string             v10, "mpg"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +186h
+    const-string             v10, "mpeg"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +17ch
+    const-string             v10, "ps"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "video/mp2p"
+    goto/16                  +17dh
+    const-string             v10, "mp2t"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +005h
+    move-object              v7, v8
+    goto/16                  +172h
+    const-string             v10, "mp3"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/mpeg"
+    goto/16                  +166h
+    const-string             v10, "mp4a"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +14eh
+    const-string             v10, "m4a"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +144h
+    const-string             v10, "aac"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/mp4a-latm"
+    goto/16                  +148h
+    const-string             v10, "flac"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/flac"
+    goto/16                  +13ch
+    const-string             v10, "wav"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/wav"
+    goto/16                  +130h
+    const-string             v10, "opus"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/opus"
+    goto/16                  +124h
+    const-string             v10, "oga"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/ogg"
+    goto/16                  +118h
+    const-string             v10, "mka"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/x-matroska"
+    goto/16                  +10ch
+    const-string             v10, "ac3"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/ac3"
+    goto/16                  +100h
+    const-string             v10, "eac3"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +0e5h
+    const-string             v10, "ec3"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +0dbh
+    const-string             v10, "dts"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/vnd.dts"
+    goto/16                  +0e2h
+    const-string             v10, "dtshd"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/vnd.dts.hd"
+    goto/16                  +0d6h
+    const-string             v10, "truehd"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/true-hd"
+    goto/16                  +0cah
+    const-string             v10, "amr"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/amr"
+    goto/16                  +0beh
+    const-string             v10, "amrnb"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/3gpp"
+    goto/16                  +0b2h
+    const-string             v10, "amrwb"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "audio/amr-wb"
+    goto/16                  +0a6h
+    const-string             v10, "midi"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +088h
+    const-string             v10, "mid"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +07eh
+    const-string             v10, "aiff"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +073h
+    const-string             v10, "aif"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +004h
+    goto/16                  +069h
+    const-string             v10, "vtt"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +05eh
+    const-string             v10, "webvtt"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +003h
+    goto                     +54h
+    const-string             v10, "srt"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +006h
+    const-string             v7, "application/x-subrip"
+    goto/16                  +065h
+    const-string             v10, "ttml"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +03eh
+    const-string             v10, "xml"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +036h
+    const-string             v10, "dfxp"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +003h
+    goto                     +2ch
+    const-string             v10, "ssa"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +022h
+    const-string             v10, "ass"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +003h
+    goto                     +18h
+    const-string             v10, "php"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +033h
+    const-string             v10, "txt"
+    invoke-static            v3, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +02bh
+    if-eqz                   v3, +029h
+    invoke-virtual           v3, Ljava/lang/String;->length()I
+    move-result              v10
+    goto                     +23h
+    const-string             v7, "text/x-ssa"
+    goto                     +20h
+    const-string             v7, "application/ttml+xml"
+    goto                     +1dh
+    const-string             v7, "text/vtt"
+    goto                     +1ah
+    const-string             v7, "video/aif"
+    goto                     +17h
+    const-string             v7, "audio/midi"
+    goto                     +14h
+    const-string             v7, "audio/eac3"
+    goto                     +11h
+    const-string             v7, "audio/mp4"
+    goto                     +eh
+    const-string             v7, "video/mpeg"
+    goto                     +bh
+    move-object              v7, v6
+    goto                     +9h
+    const-string             v7, "video/ogg"
+    goto                     +6h
+    const-string             v7, "video/3gp"
+    goto                     +3h
+    const-string             v7, "application/vnd.ms-sstr+xml"
+    iput-object              v7, v4, Lvy1;->c Ljava/lang/String;
+    invoke-virtual           v2, Ljava/lang/String;->length()I
+    move-result              v10
+    if-lez                   v10, +0abh
+    invoke-virtual           v0, Ljava/lang/String;->length()I
+    move-result              v10
+    if-lez                   v10, +0a5h
+    const-string             v10, "widevine"
+    invoke-virtual           v2, v10, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +005h
+    sget-object              v10, Lxq;->e Ljava/util/UUID;
+    goto                     +eh
+    const-string             v10, "playready"
+    invoke-virtual           v2, v10, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v10
+    if-eqz                   v10, +005h
+    sget-object              v10, Lxq;->f Ljava/util/UUID;
+    goto                     +3h
+    sget-object              v10, Lxq;->d Ljava/util/UUID;
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v2, "http"
+    const/4                  v3, 0
+    invoke-static            v0, v2, v3, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v6
+    if-eqz                   v6, +022h
+    new-instance             v9, Lzy1;
+    invoke-direct            v9, v10, Lzy1;-><init>(Ljava/util/UUID;)V
+    invoke-static            v0, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v10
+    iput-object              v10, v9, Lzy1;->e Ljava/lang/Object;
+    if-eqz                   v1, +00fh
+    invoke-interface         v1, Ljava/util/Map;->isEmpty()Z
+    move-result              v10
+    if-eqz                   v10, +003h
+    goto                     +7h
+    invoke-static            v1, Lze1;->b(Ljava/util/Map;)Lze1;
+    move-result-object       v10
+    iput-object              v10, v9, Lzy1;->f Ljava/lang/Object;
+    new-instance             v5, Laz1;
+    invoke-direct            v5, v9, Laz1;-><init>(Lzy1;)V
+    goto                     +5bh
+    invoke-static            v0, Lqj3;->t0(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+    move-result-object       v10
+    invoke-virtual           v10, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v10
+    const-string             v1, "{"
+    invoke-static            v10, v1, v3, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v1
+    if-eqz                   v1, +00bh
+    const-string             v1, "}"
+    invoke-static            v10, v1, v3, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v10
+    if-eqz                   v10, +003h
+    goto                     +fh
+    const-string             v10, ":"
+    invoke-static            v0, v10, v3, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v10
+    if-eqz                   v10, +03bh
+    invoke-static            v0, v2, v3, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v10
+    if-nez                   v10, +035h
+    invoke-virtual           v9, v0, Lb80;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v9
+    sget-object              v10, Lkw;->a Ljava/nio/charset/Charset;
+    invoke-virtual           v9, v10, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    move-result-object       v9
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/16                 v10, 10
+    invoke-static            v9, v10, Landroid/util/Base64;->encodeToString([B I)Ljava/lang/String;
+    move-result-object       v9
+    new-instance             v10, Lzy1;
+    sget-object              v0, Lxq;->d Ljava/util/UUID;
+    invoke-direct            v10, v0, Lzy1;-><init>(Ljava/util/UUID;)V
+    new-instance             v0, Ljava/lang/StringBuilder;
+    const-string             v1, "data:application/json;base64,"
+    invoke-direct            v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v0, v9, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v9
+    invoke-static            v9, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v9
+    iput-object              v9, v10, Lzy1;->e Ljava/lang/Object;
+    new-instance             v5, Laz1;
+    invoke-direct            v5, v10, Laz1;-><init>(Lzy1;)V
+    if-eqz                   v5, +005h
+    invoke-virtual           v4, v5, Lvy1;->b(Laz1;)V
+    invoke-virtual           v4, Lvy1;->a()Liz1;
+    move-result-object       v9
+    return-object            v9
+    nop                      
+    fill-array-data-payload  b'\\*k!\x03g\x9e.\xd9\xae\xc3\x1fq3m \xe9\xb2\x06\x89\xbcM\xda\x17\xc0\x19\xc6\xa4=\\y\xce\xe1\xa4\xb6\xa2\x08)\xdd\xc6\nmf<' | \x5c\x2a\x6b\x21\x03\x67\x9e\x2e\xd9\xae\xc3\x1f\x71\x33\x6d\x20\xe9\xb2\x06\x89\xbc\x4d\xda\x17\xc0\x19\xc6\xa4\x3d\x5c\x79\xce\xe1\xa4\xb6\xa2\x08\x29\xdd\xc6\x0a\x6d\x66\x3c
+.end method
+
+.method b(Ljava/lang/String;)Ljava/lang/String;  access=0x11
+    invoke-static            v10, Lqj3;->t0(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v0
+    const-string             v1, "{"
+    const/4                  v2, 0
+    invoke-static            v0, v1, v2, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v1
+    if-eqz                   v1, +00bh
+    const-string             v1, "}"
+    invoke-static            v0, v1, v2, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v1
+    if-eqz                   v1, +003h
+    return-object            v0
+    const-string             v1, "[,;|\s]+"
+    invoke-static            v1, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v2, Lqj3;->f0(I)V
+    invoke-virtual           v1, v0, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/util/regex/Matcher;->find()Z
+    move-result              v3
+    if-nez                   v3, +00bh
+    invoke-virtual           v0, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v0, Luz;->u(Ljava/lang/Object;)Ljava/util/List;
+    move-result-object       v0
+    goto                     +32h
+    new-instance             v3, Ljava/util/ArrayList;
+    const/16                 v4, 10
+    invoke-direct            v3, v4, Ljava/util/ArrayList;-><init>(I)V
+    move                     v4, v2
+    invoke-virtual           v1, Ljava/util/regex/Matcher;->start()I
+    move-result              v5
+    invoke-interface         v0, v4, v5, Ljava/lang/CharSequence;->subSequence(I I)Ljava/lang/CharSequence;
+    move-result-object       v4
+    invoke-virtual           v4, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v4
+    invoke-virtual           v3, v4, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual           v1, Ljava/util/regex/Matcher;->end()I
+    move-result              v4
+    invoke-virtual           v1, Ljava/util/regex/Matcher;->find()Z
+    move-result              v5
+    if-nez                   v5, -017h
+    invoke-interface         v0, Ljava/lang/CharSequence;->length()I
+    move-result              v1
+    invoke-interface         v0, v4, v1, Ljava/lang/CharSequence;->subSequence(I I)Ljava/lang/CharSequence;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v3, v0, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    move-object              v0, v3
+    new-instance             v3, Ljava/util/ArrayList;
+    invoke-direct            v3, Ljava/util/ArrayList;-><init>()V
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v1
+    if-eqz                   v1, +015h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v1
+    move-object              v4, v1
+    check-cast               v4, Ljava/lang/String;
+    const-string             v5, ":"
+    invoke-static            v4, v5, v2, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v4
+    if-eqz                   v4, -013h
+    invoke-virtual           v3, v1, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto                     -18h
+    const-string             v4, ","
+    new-instance             v7, Lr4;
+    const/4                  v0, 7
+    invoke-direct            v7, v9, v0, Lr4;-><init>(Ljava/lang/Object; I)V
+    const/16                 v8, 30
+    const/4                  v5, 0
+    const/4                  v6, 0
+    invoke-static/range      v3 ... v8, Ltz;->b0(Ljava/lang/Iterable; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lr41; I)Ljava/lang/String;
+    move-result-object       v9
+    new-instance             v0, Ljava/lang/StringBuilder;
+    invoke-direct            v0, Ljava/lang/StringBuilder;-><init>()V
+    const-string             v1, "{"keys":["
+    invoke-virtual           v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, v9, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v9, "],"type":"temporary"}"
+    invoke-virtual           v0, v9, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v9
+    return-object            v9
+    return-object            v10
+    fill-array-data-payload  b"\ne\x954\xaa\xef\xa89&A\t\x10\xa1w\x11.(\x87\xfaLi-\xe5b}\x89@Se\x11\xf7r\xdca\xf5+'l\x89L\x8d1M\xf3\x85\xfe\x06!t\x92h\x04\xfd\xa9\xa6G6H\xfa\x1f\xaar\x94\x058\x00" | \x0a\x65\x95\x34\xaa\xef\xa8\x39\x26\x41\x09\x10\xa1\x77\x11\x2e\x28\x87\xfa\x4c\x69\x2d\xe5\x62\x7d\x89\x40\x53\x65\x11\xf7\x72\xdc\x61\xf5\x2b\x27\x6c\x89\x4c\x8d\x31\x4d\xf3\x85\xfe\x06\x21\x74\x92\x68\x04\xfd\xa9\xa6\x47\x36\x48\xfa\x1f\xaa\x72\x94\x05\x38\x00
+.end method
+
+.method c(Lij3;)Lnm;  access=0x11
+    invoke-static            v11, Lb80;->m(Lij3;)Ly70;
+    move-result-object       v0
+    iget-object              v1, v0, Ly70;->a Ljava/lang/String;
+    iget-object              v2, v0, Ly70;->b Ljava/lang/String;
+    iget-object              v0, v0, Ly70;->c Ljava/lang/String;
+    invoke-virtual           v10, v11, v1, Lb80;->l(Lij3; Ljava/lang/String;)Lbl2;
+    move-result-object       v1
+    iget-object              v3, v1, Lbl2;->p Ljava/lang/Object;
+    check-cast               v3, Ljava/lang/String;
+    iget-object              v1, v1, Lbl2;->q Ljava/lang/Object;
+    check-cast               v1, Ljava/util/Map;
+    new-instance             v4, Lkj2;
+    sget-object              v5, Ljf2;->c Lokhttp3/OkHttpClient;
+    invoke-direct            v4, v5, Lkj2;-><init>(Lokhttp3/OkHttpClient;)V
+    const/4                  v5, 1
+    const/4                  v6, 0
+    if-eqz                   v1, +04ah
+    iget-object              v7, v4, Lkj2;->p Liu1;
+    monitor-enter            v7
+    iput-object              v6, v7, Liu1;->r Ljava/lang/Object;
+    iget-object              v8, v7, Liu1;->q Ljava/lang/Object;
+    check-cast               v8, Ljava/util/HashMap;
+    invoke-virtual           v8, Ljava/util/HashMap;->clear()V
+    iget-object              v8, v7, Liu1;->q Ljava/lang/Object;
+    check-cast               v8, Ljava/util/HashMap;
+    invoke-virtual           v8, v1, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V
+    monitor-exit             v7
+    invoke-interface         v1, Ljava/util/Map;->keySet()Ljava/util/Set;
+    move-result-object       v7
+    if-eqz                   v7, +009h
+    invoke-interface         v7, Ljava/util/Collection;->isEmpty()Z
+    move-result              v8
+    if-eqz                   v8, +003h
+    goto                     +1ah
+    invoke-interface         v7, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v7
+    invoke-interface         v7, Ljava/util/Iterator;->hasNext()Z
+    move-result              v8
+    if-eqz                   v8, +011h
+    invoke-interface         v7, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v8
+    check-cast               v8, Ljava/lang/String;
+    const-string             v9, "user-agent"
+    invoke-static            v8, v9, v5, Lxj3;->D(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v8
+    if-eqz                   v8, -012h
+    goto                     +19h
+    iget-object              v7, v10, Lb80;->l Ljm1;
+    invoke-interface         v7, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v7
+    check-cast               v7, Ljava/lang/String;
+    iput-object              v7, v4, Lkj2;->r Ljava/lang/String;
+    goto                     +eh
+    move-exception           v10
+    monitor-exit             v7
+    throw                    v10
+    iget-object              v7, v10, Lb80;->l Ljm1;
+    invoke-interface         v7, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v7
+    check-cast               v7, Ljava/lang/String;
+    iput-object              v7, v4, Lkj2;->r Ljava/lang/String;
+    iget                     v7, v11, Lij3;->c I
+    const/4                  v8, 4
+    if-ne                    v7, v8, +02dh
+    iget-object              v8, v11, Lij3;->b Ljava/lang/String;
+    invoke-static            v8, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v8
+    if-nez                   v8, +025h
+    iget-object              v8, v11, Lij3;->a Ljava/lang/String;
+    const/16                 v9, 63
+    invoke-static            v8, v9, Lqj3;->n0(Ljava/lang/String; C)Ljava/lang/String;
+    move-result-object       v8
+    const/16                 v9, 35
+    invoke-static            v8, v9, Lqj3;->n0(Ljava/lang/String; C)Ljava/lang/String;
+    move-result-object       v8
+    const-string             v9, ".m3u8"
+    invoke-static            v8, v9, v5, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v5
+    if-eqz                   v5, +00fh
+    new-instance             v5, Liu1;
+    iget-object              v7, v11, Lij3;->b Ljava/lang/String;
+    if-nez                   v1, +004h
+    sget-object              v1, Lcp0;->p Lcp0;
+    invoke-direct            v5, v4, v7, v1, Liu1;-><init>(Lkj2; Ljava/lang/String; Ljava/util/Map;)V
+    move-object              v4, v5
+    goto                     +25h
+    const/16                 v1, 8
+    if-ne                    v7, v1, +022h
+    iget-object              v1, v11, Lij3;->b Ljava/lang/String;
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v5, Lbl2;
+    const-string             v7, "*"
+    invoke-static            v1, v7, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v8
+    invoke-static            v1, v7, Lqj3;->m0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-direct            v5, v8, v1, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    new-instance             v1, Lqy1;
+    new-instance             v7, Li9;
+    const/4                  v8, 3
+    invoke-direct            v7, v8, v10, v5, Li9;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-direct            v1, v8, v4, v7, Lqy1;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    move-object              v4, v1
+    invoke-static            v3, Landroid/webkit/MimeTypeMap;->getFileExtensionFromUrl(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v1
+    iget                     v11, v11, Lij3;->c I
+    const/4                  v5, 7
+    if-eq                    v11, v5, +059h
+    const-string             v11, "mpd"
+    invoke-static            v1, v11, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v11
+    if-eqz                   v11, +00fh
+    invoke-static            v0, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v11
+    if-nez                   v11, +009h
+    invoke-static            v2, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v11
+    if-nez                   v11, +003h
+    goto                     +43h
+    const-string             v10, "m3u8"
+    invoke-static            v1, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +02eh
+    const-string             v10, "php"
+    invoke-static            v1, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +026h
+    const-string             v10, "txt"
+    invoke-static            v1, v10, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +01eh
+    if-eqz                   v1, +01ch
+    invoke-virtual           v1, Ljava/lang/String;->length()I
+    move-result              v10
+    if-nez                   v10, +003h
+    goto                     +14h
+    new-instance             v10, Lef0;
+    new-instance             v11, Lyd0;
+    invoke-direct            v11, Lyd0;-><init>()V
+    invoke-direct            v10, v4, v11, Lef0;-><init>(Lla0; Lyd0;)V
+    invoke-static            v3, Liz1;->b(Ljava/lang/String;)Liz1;
+    move-result-object       v11
+    invoke-virtual           v10, v11, Lef0;->d(Liz1;)Lnm;
+    move-result-object       v10
+    return-object            v10
+    new-instance             v10, Landroidx/media3/exoplayer/hls/HlsMediaSource$Factory;
+    invoke-direct            v10, v4, Landroidx/media3/exoplayer/hls/HlsMediaSource$Factory;-><init>(Lla0;)V
+    invoke-static            v3, Liz1;->b(Ljava/lang/String;)Liz1;
+    move-result-object       v11
+    invoke-virtual           v10, v11, Landroidx/media3/exoplayer/hls/HlsMediaSource$Factory;->e(Liz1;)Loa1;
+    move-result-object       v10
+    return-object            v10
+    new-instance             v11, Liu1;
+    invoke-direct            v11, v4, Liu1;-><init>(Lla0;)V
+    const-string             v1, "http"
+    const/4                  v5, 0
+    invoke-static            v0, v1, v5, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v1
+    if-eqz                   v1, +04dh
+    new-instance             v10, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;
+    invoke-direct            v10, v11, v4, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;-><init>(Liu1; Lla0;)V
+    new-instance             v11, Lvy1;
+    invoke-direct            v11, Lvy1;-><init>()V
+    invoke-static            v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iput-object              v1, v11, Lvy1;->b Landroid/net/Uri;
+    new-instance             v1, Lzy1;
+    const-string             v3, "widevine"
+    invoke-virtual           v2, v3, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v3
+    if-eqz                   v3, +005h
+    sget-object              v2, Lxq;->e Ljava/util/UUID;
+    goto                     +eh
+    const-string             v3, "playready"
+    invoke-virtual           v2, v3, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v2
+    if-eqz                   v2, +005h
+    sget-object              v2, Lxq;->f Ljava/util/UUID;
+    goto                     +3h
+    sget-object              v2, Lxq;->d Ljava/util/UUID;
+    invoke-direct            v1, v2, Lzy1;-><init>(Ljava/util/UUID;)V
+    invoke-static            v0, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v0
+    iput-object              v0, v1, Lzy1;->e Ljava/lang/Object;
+    new-instance             v0, Laz1;
+    invoke-direct            v0, v1, Laz1;-><init>(Lzy1;)V
+    invoke-virtual           v11, v0, Lvy1;->b(Laz1;)V
+    const-string             v0, "application/dash+xml"
+    iput-object              v0, v11, Lvy1;->c Ljava/lang/String;
+    invoke-virtual           v11, Lvy1;->a()Liz1;
+    move-result-object       v11
+    invoke-virtual           v10, v11, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;->e(Liz1;)Laa0;
+    move-result-object       v10
+    return-object            v10
+    invoke-static            v0, Lqj3;->t0(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+    move-result-object       v11
+    invoke-virtual           v11, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v11
+    const-string             v1, "{"
+    invoke-static            v11, v1, v5, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v1
+    if-eqz                   v1, +00bh
+    const-string             v1, "}"
+    invoke-static            v11, v1, v5, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v11
+    if-eqz                   v11, +003h
+    goto                     +9h
+    const-string             v11, ":"
+    invoke-static            v0, v11, v5, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v11
+    if-eqz                   v11, +057h
+    invoke-virtual           v10, v0, Lb80;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v10
+    new-instance             v11, Ltn4;
+    sget-object              v0, Lkw;->a Ljava/nio/charset/Charset;
+    invoke-virtual           v10, v0, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    move-result-object       v10
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-direct            v11, v10, Ltn4;-><init>([B)V
+    new-instance             v10, Lvy1;
+    invoke-direct            v10, Lvy1;-><init>()V
+    new-instance             v0, Lzy1;
+    sget-object              v1, Lxq;->d Ljava/util/UUID;
+    invoke-direct            v0, v1, Lzy1;-><init>(Ljava/util/UUID;)V
+    new-instance             v1, Laz1;
+    invoke-direct            v1, v0, Laz1;-><init>(Lzy1;)V
+    invoke-virtual           v10, v1, Lvy1;->b(Laz1;)V
+    if-nez                   v3, +003h
+    goto                     +5h
+    invoke-static            v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v6
+    iput-object              v6, v10, Lvy1;->b Landroid/net/Uri;
+    new-instance             v0, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;
+    invoke-direct            v0, v4, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;-><init>(Lla0;)V
+    new-instance             v1, Lr8;
+    const/16                 v2, 10
+    invoke-direct            v1, v11, v2, Lr8;-><init>(Ljava/lang/Object; I)V
+    iput-object              v1, v0, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;->c Ltl0;
+    new-instance             v11, Lzb2;
+    invoke-static            Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/util/UUID;->toString()Ljava/lang/String;
+    move-result-object       v1
+    invoke-direct            v11, v1, Lzb2;-><init>(Ljava/lang/String;)V
+    iput-object              v11, v0, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;->h Lzb2;
+    invoke-virtual           v10, Lvy1;->a()Liz1;
+    move-result-object       v10
+    invoke-virtual           v0, v10, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;->e(Liz1;)Laa0;
+    move-result-object       v10
+    return-object            v10
+    new-instance             v10, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;
+    invoke-direct            v10, v4, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;-><init>(Lla0;)V
+    invoke-static            v3, Liz1;->b(Ljava/lang/String;)Liz1;
+    move-result-object       v11
+    invoke-virtual           v10, v11, Landroidx/media3/exoplayer/dash/DashMediaSource$Factory;->e(Liz1;)Laa0;
+    move-result-object       v10
+    return-object            v10
+    fill-array-data-payload  b'3m\xe9\x0b#\xc4\x80.fi\xbcq\xebz\x87\x83\x1b\x122\xb7^u\x8c\x1do\xd9\xea5\xdeD\xc7t\xb8f\x7f|\x13\x0f\xd6N\x07%>F\x19\x1cmep\n4\x1f\xa1\x1788<m=qqs\xec\x1e.\x01\x9e\xab\x04\r[\xaaI\x92\x11>c\xd0' | \x33\x6d\xe9\x0b\x23\xc4\x80\x2e\x66\x69\xbc\x71\xeb\x7a\x87\x83\x1b\x12\x32\xb7\x5e\x75\x8c\x1d\x6f\xd9\xea\x35\xde\x44\xc7\x74\xb8\x66\x7f\x7c\x13\x0f\xd6\x4e\x07\x25\x3e\x46\x19\x1c\x6d\x65\x70\x0a\x34\x1f\xa1\x17\x38\x38\x3c\x6d\x3d\x71\x71\x73\xec\x1e\x2e\x01\x9e\xab\x04\x0d\x5b\xaa\x49\x92\x11\x3e\x63\xd0
+.end method
+
+.method f()V  access=0x11
+    new-instance             v0, Ls95;
+    iget-object              v1, v4, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v1, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v1
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    iput-object              v1, v0, Ls95;->q Ljava/lang/Object;
+    new-instance             v1, Lh15;
+    const/16                 v2, 20
+    invoke-direct            v1, v2, Lh15;-><init>(I)V
+    iput-object              v1, v0, Ls95;->r Ljava/lang/Object;
+    new-instance             v1, Lh15;
+    invoke-direct            v1, v2, Lh15;-><init>(I)V
+    iget-boolean             v2, v0, Ls95;->p Z
+    const/4                  v3, 1
+    xor-int/2addr            v2, v3
+    invoke-static            v2, Lwf2;->q(Z)V
+    iput-object              v1, v0, Ls95;->r Ljava/lang/Object;
+    iget-boolean             v1, v0, Ls95;->p Z
+    xor-int/2addr            v1, v3
+    invoke-static            v1, Lwf2;->q(Z)V
+    iput-boolean             v3, v0, Ls95;->p Z
+    new-instance             v1, Lpz2;
+    invoke-direct            v1, v0, Lpz2;-><init>(Ls95;)V
+    new-instance             v0, Lgg2;
+    const/16                 v2, 10
+    invoke-direct            v0, v4, v2, Lgg2;-><init>(Ljava/lang/Object; I)V
+    iput-object              v0, v1, Lpz2;->E Lgg2;
+    iput-object              v1, v4, Lb80;->f Lpz2;
+    return-void              
+    move-exception           v4
+    const-string             v0, "CricfyPlayerManager"
+    const-string             v1, "Cast initialization failed"
+    invoke-static            v0, v1, v4, Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I
+    return-void              
+    fill-array-data-payload  b'\xc4EJ\n\xe5\x0f\x8cJ\x9d2\xd0+\xe9\x00' | \xc4\x45\x4a\x0a\xe5\x0f\x8c\x4a\x9d\x32\xd0\x2b\xe9\x00
+.end method
+
+.method g(Lij3;)V  access=0x11
+    move-object/from16       v0, v20
+    move-object/from16       v1, v21
+    if-eqz                   v1, +195h
+    iget-boolean             v2, v0, Lb80;->d Z
+    if-nez                   v2, +004h
+    goto/16                  +18fh
+    iget-object              v2, v0, Lb80;->c Lgp2;
+    iget-object              v3, v2, Lgp2;->f Lki3;
+    invoke-virtual           v3, Lki3;->getValue()Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Ll13;
+    instance-of              v4, v3, Lk13;
+    const/4                  v5, 0
+    if-eqz                   v4, +009h
+    check-cast               v3, Lk13;
+    iget-object              v3, v3, Lk13;->a Ljava/lang/Object;
+    check-cast               v3, Lev;
+    goto                     +2h
+    move-object              v3, v5
+    if-eqz                   v3, +017h
+    iget-object              v6, v3, Lev;->d Ljava/util/List;
+    if-eqz                   v6, +013h
+    new-instance             v10, Lr4;
+    const/4                  v2, 6
+    invoke-direct            v10, v2, Lr4;-><init>(I)V
+    const/16                 v11, 30
+    const-string             v7, "|"
+    const/4                  v8, 0
+    const/4                  v9, 0
+    invoke-static/range      v6 ... v11, Ltz;->b0(Ljava/lang/Iterable; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Lr41; I)Ljava/lang/String;
+    move-result-object       v2
+    goto                     +5h
+    iget-object              v2, v2, Lgp2;->c Lxn2;
+    iget-object              v2, v2, Lxn2;->b Ljava/lang/String;
+    iget-object              v3, v0, Lb80;->i Ljava/lang/String;
+    invoke-static            v2, v3, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v3
+    const/4                  v4, 0
+    if-nez                   v3, +00bh
+    iput-object              v2, v0, Lb80;->i Ljava/lang/String;
+    iget-object              v2, v0, Lb80;->k Ljava/util/LinkedHashSet;
+    invoke-interface         v2, Ljava/util/Set;->clear()V
+    iput                     v4, v0, Lb80;->j I
+    iget-object              v2, v0, Lb80;->g La32;
+    if-eqz                   v2, +005h
+    invoke-virtual           v2, La32;->a()V
+    iput-object              v5, v0, Lb80;->g La32;
+    iget-object              v2, v0, Lb80;->e Lqs0;
+    if-eqz                   v2, +005h
+    invoke-virtual           v2, Lqs0;->Y1()V
+    iput-object              v5, v0, Lb80;->e Lqs0;
+    iput-object              v1, v0, Lb80;->h Lij3;
+    iget-object              v2, v0, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v2, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v3
+    iget-object              v5, v0, Lb80;->f Lpz2;
+    if-nez                   v5, +00eh
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v3, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v5
+    if-nez                   v5, +005h
+    invoke-virtual           v0, Lb80;->f()V
+    new-instance             v5, Ljf0;
+    invoke-direct            v5, v3, Ljf0;-><init>(Landroid/content/Context;)V
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v3, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v6
+    const/4                  v7, 2
+    const/4                  v13, 1
+    if-eqz                   v6, +004h
+    move                     v6, v13
+    goto                     +2h
+    move                     v6, v7
+    iput                     v6, v5, Ljf0;->c I
+    iput-boolean             v13, v5, Ljf0;->d Z
+    new-instance             v6, Ljava/util/HashMap;
+    invoke-direct            v6, Ljava/util/HashMap;-><init>()V
+    sget-object              v8, Lso2;->c Lso2;
+    iget-object              v8, v8, Lso2;->a Ljava/lang/String;
+    const/high16             v9, 144179200
+    invoke-static            v9, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v9
+    invoke-virtual           v6, v8, v9, Ljava/util/HashMap;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    new-instance             v15, Liz;
+    invoke-direct            v15, Liz;-><init>()V
+    new-instance             v14, Lye0;
+    const                    v16, 50000
+    const/16                 v17, 2000
+    const/16                 v18, 1
+    move-object/from16       v19, v6
+    invoke-direct/range      v14 ... v19, Lye0;-><init>(Liz; I I Z Ljava/util/Map;)V
+    new-instance             v6, Las0;
+    invoke-direct            v6, v3, Las0;-><init>(Landroid/content/Context;)V
+    iget-boolean             v3, v6, Las0;->n Z
+    xor-int/2addr            v3, v13
+    invoke-static            v3, Lwf2;->q(Z)V
+    new-instance             v3, Ldf0;
+    const/4                  v8, 3
+    invoke-direct            v3, v5, v8, Ldf0;-><init>(Ljava/lang/Object; I)V
+    iput-object              v3, v6, Las0;->b Lml3;
+    new-instance             v3, Lqg0;
+    invoke-virtual           v2, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v5
+    invoke-direct            v3, v5, Lqg0;-><init>(Landroid/content/Context;)V
+    iget-object              v5, v3, Lqg0;->e Llg0;
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v8, Lkg0;
+    invoke-direct            v8, v5, Lkg0;-><init>(Llg0;)V
+    invoke-virtual           v8, Lkg0;->n()V
+    iget-object              v5, v0, Lb80;->b Landroid/content/SharedPreferences;
+    const-string             v9, "forceLow"
+    invoke-interface         v5, v9, v4, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z
+    move-result              v5
+    if-eqz                   v5, +012h
+    iput-boolean             v13, v8, Lcs3;->F Z
+    const/16                 v4, 1279
+    iput                     v4, v8, Lcs3;->a I
+    const/16                 v4, 719
+    iput                     v4, v8, Lcs3;->b I
+    const                    v4, 800000
+    iput                     v4, v8, Lcs3;->d I
+    goto                     +ah
+    iput-boolean             v4, v8, Lcs3;->F Z
+    const                    v4, 2147483647
+    iput                     v4, v8, Lcs3;->a I
+    iput                     v4, v8, Lcs3;->b I
+    new-instance             v4, Llg0;
+    invoke-direct            v4, v8, Llg0;-><init>(Lkg0;)V
+    invoke-virtual           v3, v4, Lqg0;->m(Lds3;)V
+    iget-boolean             v4, v6, Las0;->n Z
+    xor-int/2addr            v4, v13
+    invoke-static            v4, Lwf2;->q(Z)V
+    new-instance             v4, Ldf0;
+    invoke-direct            v4, v3, v7, Ldf0;-><init>(Ljava/lang/Object; I)V
+    iput-object              v4, v6, Las0;->d Lml3;
+    iget-boolean             v3, v6, Las0;->n Z
+    xor-int/2addr            v3, v13
+    invoke-static            v3, Lwf2;->q(Z)V
+    new-instance             v3, Ldf0;
+    const/4                  v4, 1
+    invoke-direct            v3, v14, v4, Ldf0;-><init>(Ljava/lang/Object; I)V
+    iput-object              v3, v6, Las0;->e Lml3;
+    iget-boolean             v3, v6, Las0;->n Z
+    xor-int/2addr            v3, v13
+    invoke-static            v3, Lwf2;->q(Z)V
+    iput-boolean             v13, v6, Las0;->h Z
+    iget-boolean             v3, v6, Las0;->n Z
+    xor-int/2addr            v3, v4
+    invoke-static            v3, Lwf2;->q(Z)V
+    iput-boolean             v4, v6, Las0;->n Z
+    new-instance             v3, Lqs0;
+    invoke-direct            v3, v6, Lqs0;-><init>(Las0;)V
+    new-instance             v4, Lz70;
+    invoke-direct            v4, v0, Lz70;-><init>(Lb80;)V
+    iget-object              v5, v3, Lqs0;->C Lhp1;
+    invoke-virtual           v5, v4, Lhp1;->a(Ljava/lang/Object;)V
+    iput-object              v3, v0, Lb80;->e Lqs0;
+    iget-object              v4, v0, Lb80;->f Lpz2;
+    if-eqz                   v4, +007h
+    iget-object              v5, v4, Lpz2;->M Lvz2;
+    if-eqz                   v5, +003h
+    move-object              v3, v4
+    invoke-virtual           v2, v3, Landroidx/media3/ui/PlayerView;->setPlayer(Ltn2;)V
+    invoke-virtual           v0, v3, Lb80;->i(Ltn2;)V
+    invoke-static            Lb80;->d()V
+    instance-of              v2, v3, Landroidx/media3/exoplayer/ExoPlayer;
+    if-eqz                   v2, +02dh
+    invoke-virtual/range     v20 ... v21, Lb80;->c(Lij3;)Lnm;
+    move-result-object       v0
+    if-nez                   v0, +003h
+    goto                     +37h
+    check-cast               v3, Landroidx/media3/exoplayer/ExoPlayer;
+    move-object              v8, v3
+    check-cast               v8, Lqs0;
+    invoke-virtual           v8, Lqs0;->k2()V
+    invoke-static            v0, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+    move-result-object       v9
+    invoke-virtual           v8, Lqs0;->k2()V
+    const/4                  v10, -1
+    const-wide               v11, -9223372036854775807
+    invoke-virtual/range     v8 ... v13, Lqs0;->c2(Ljava/util/List; I J Z)V
+    invoke-virtual           v8, v7, Lqs0;->q0(I)V
+    invoke-virtual           v8, Lqs0;->a()V
+    check-cast               v3, Log4;
+    invoke-interface         v3, v13, Ltn2;->V(Z)V
+    return-void              
+    instance-of              v2, v3, Lpz2;
+    if-eqz                   v2, +010h
+    check-cast               v3, Lpz2;
+    invoke-virtual/range     v20 ... v21, Lb80;->a(Lij3;)Liz1;
+    move-result-object       v0
+    const-wide/16            v1, 0
+    invoke-virtual           v3, v0, v1, v2, Log4;->o(Liz1; J)V
+    invoke-virtual           v3, v13, Lpz2;->V(Z)V
+    return-void              
+    fill-array-data-payload  b'\t\xf8\xccB\\\x0csA\xa5\x1c\x9f\xe8wma\xa2[\x97A\xe8\xe7l\xae\xe7\xabB,\xe1\xbc9\xc6\x0e\xd1\x00' | \x09\xf8\xcc\x42\x5c\x0c\x73\x41\xa5\x1c\x9f\xe8\x77\x6d\x61\xa2\x5b\x97\x41\xe8\xe7\x6c\xae\xe7\xab\x42\x2c\xe1\xbc\x39\xc6\x0e\xd1\x00
+.end method
+
+.method i(Ltn2;)V  access=0x11
+    move-object/from16       v0, v17
+    iget-object              v1, v0, Lb80;->g La32;
+    if-eqz                   v1, +005h
+    invoke-virtual           v1, La32;->a()V
+    new-instance             v1, Lu22;
+    iget-object              v2, v0, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v2, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v2
+    new-instance             v3, Lo53;
+    move-object/from16       v4, v18
+    invoke-direct            v3, v4, Lo53;-><init>(Ltn2;)V
+    invoke-direct            v1, v2, v3, Lu22;-><init>(Landroid/content/Context; Lo53;)V
+    invoke-static            Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/util/UUID;->toString()Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iput-object              v2, v1, Lu22;->c Ljava/lang/String;
+    iget-boolean             v2, v1, Lu22;->k Z
+    const/4                  v3, 1
+    xor-int/2addr            v2, v3
+    invoke-static            v2, Lwf2;->q(Z)V
+    iput-boolean             v3, v1, Lu22;->k Z
+    sget-object              v2, La32;->c Ljava/lang/Object;
+    sget-object              v2, Lb42;->C Lml3;
+    invoke-interface         v2, Lml3;->get()Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/lang/Integer;
+    invoke-virtual           v2, Ljava/lang/Integer;->intValue()I
+    move-result              v2
+    sget                     v4, Landroid/os/Build$VERSION;->SDK_INT I
+    const/16                 v5, 27
+    iget-object              v7, v1, Lu22;->a Landroid/content/Context;
+    if-ge                    v4, v5, +015h
+    invoke-virtual           v7, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object       v5
+    invoke-virtual           v5, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object       v5
+    const/high16             v6, 1134559232
+    invoke-static            v3, v6, v5, Landroid/util/TypedValue;->applyDimension(I F Landroid/util/DisplayMetrics;)F
+    move-result              v5
+    float-to-int             v5, v5
+    invoke-static            v2, v5, Ljava/lang/Math;->max(I I)I
+    move-result              v2
+    iget-object              v5, v1, Lu22;->g Leo;
+    if-nez                   v5, +014h
+    new-instance             v5, Loa0;
+    invoke-direct            v5, v7, Loa0;-><init>(Landroid/content/Context;)V
+    mul-int/lit8             v6, v2, 2
+    sub-int/2addr            v6, v3
+    iput                     v6, v5, Loa0;->q I
+    new-instance             v3, Lpa0;
+    invoke-direct            v3, v5, Lpa0;-><init>(Loa0;)V
+    iput-object              v3, v1, Lu22;->g Leo;
+    move-object              v5, v3
+    new-instance             v3, Loa0;
+    const/16                 v6, 8
+    invoke-direct            v3, v2, v6, v5, Loa0;-><init>(I I Ljava/lang/Object;)V
+    iput-object              v3, v1, Lu22;->g Leo;
+    const/16                 v2, 29
+    if-ne                    v4, v2, +06ch
+    new-instance             v2, Lqy1;
+    sget-object              v4, Lu22;->l Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-virtual           v4, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+    move-result-object       v5
+    check-cast               v5, Lqe1;
+    if-eqz                   v5, +003h
+    goto                     +56h
+    const-class              v5, Landroid/view/WindowManager;
+    invoke-virtual           v7, v5, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v5
+    check-cast               v5, Landroid/view/WindowManager;
+    invoke-interface         v5, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
+    move-result-object       v5
+    new-instance             v6, Landroid/graphics/Point;
+    invoke-direct            v6, Landroid/graphics/Point;-><init>()V
+    invoke-virtual           v5, v6, Landroid/view/Display;->getSize(Landroid/graphics/Point;)V
+    new-instance             v8, Landroid/graphics/Point;
+    invoke-direct            v8, Landroid/graphics/Point;-><init>()V
+    invoke-virtual           v5, v8, Landroid/view/Display;->getRealSize(Landroid/graphics/Point;)V
+    new-instance             v5, Landroid/graphics/Point;
+    iget                     v9, v8, Landroid/graphics/Point;->y I
+    iget                     v8, v8, Landroid/graphics/Point;->x I
+    iget                     v10, v6, Landroid/graphics/Point;->x I
+    sub-int                  v10, v8, v10
+    sub-int                  v10, v9, v10
+    iget                     v11, v6, Landroid/graphics/Point;->y I
+    sub-int/2addr            v9, v11
+    sub-int/2addr            v8, v9
+    invoke-direct            v5, v10, v8, Landroid/graphics/Point;-><init>(I I)V
+    iget                     v8, v6, Landroid/graphics/Point;->x I
+    div-int/lit8             v8, v8, 6
+    iget                     v6, v6, Landroid/graphics/Point;->y I
+    div-int/lit8             v6, v6, 6
+    invoke-static            v8, v6, Ljava/lang/Math;->max(I I)I
+    move-result              v6
+    iget                     v8, v5, Landroid/graphics/Point;->x I
+    div-int/lit8             v8, v8, 6
+    iget                     v5, v5, Landroid/graphics/Point;->y I
+    div-int/lit8             v5, v5, 6
+    invoke-static            v8, v5, Ljava/lang/Math;->max(I I)I
+    move-result              v5
+    new-instance             v8, Lqe1;
+    filled-new-array         v6, v5, [I
+    move-result-object       v5
+    const/4                  v6, 2
+    invoke-direct            v8, v5, v6, Lqe1;-><init>([I I)V
+    invoke-virtual           v4, v8, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    move-object              v5, v8
+    const/16                 v4, 15
+    invoke-direct            v2, v4, v3, v5, Lqy1;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    iput-object              v2, v1, Lu22;->g Leo;
+    move-object              v3, v2
+    new-instance             v2, Liu1;
+    const/16                 v4, 9
+    invoke-direct            v2, v3, v4, Liu1;-><init>(Ljava/lang/Object; I)V
+    iput-object              v2, v1, Lu22;->g Leo;
+    new-instance             v6, La32;
+    iget-object              v8, v1, Lu22;->c Ljava/lang/String;
+    iget-object              v15, v1, Lu22;->f Landroid/os/Bundle;
+    iget-object              v2, v1, Lu22;->g Leo;
+    iget-object              v9, v1, Lu22;->b Lo53;
+    iget-object              v10, v1, Lu22;->h Lvy2;
+    iget-object              v11, v1, Lu22;->i Lvy2;
+    iget-object              v12, v1, Lu22;->j Lvy2;
+    iget-object              v13, v1, Lu22;->d Lt22;
+    iget-object              v14, v1, Lu22;->e Landroid/os/Bundle;
+    move-object/from16       v16, v2
+    invoke-direct/range      v6 ... v16, La32;-><init>(Landroid/content/Context; Ljava/lang/String; Lo53; Lve1; Lve1; Lve1; Lt22; Landroid/os/Bundle; Landroid/os/Bundle; Leo;)V
+    iput-object              v6, v0, Lb80;->g La32;
+    return-void              
+    fill-array-data-payload  b"^\xb7\x14?\x1b9\xe1%\xe0I\x89\x83rm\xe0\x1a'L" | \x5e\xb7\x14\x3f\x1b\x39\xe1\x25\xe0\x49\x89\x83\x72\x6d\xe0\x1a\x27\x4c
+.end method
+
+.method j()V  access=0x11
+    iget-object              v0, v7, Lb80;->g La32;
+    if-eqz                   v0, +005h
+    invoke-virtual           v0, La32;->a()V
+    const/4                  v0, 0
+    iput-object              v0, v7, Lb80;->g La32;
+    iget-object              v1, v7, Lb80;->e Lqs0;
+    if-eqz                   v1, +005h
+    invoke-virtual           v1, Lqs0;->Y1()V
+    iput-object              v0, v7, Lb80;->e Lqs0;
+    iget-object              v1, v7, Lb80;->f Lpz2;
+    if-eqz                   v1, +004h
+    iput-object              v0, v1, Lpz2;->E Lgg2;
+    if-eqz                   v1, +0aah
+    iget-object              v2, v1, Lpz2;->r Lws;
+    const-string             v3, "RemoteCastPlayer"
+    new-instance             v4, Ljava/lang/StringBuilder;
+    const-string             v5, "Release "
+    invoke-direct            v4, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-static            v1, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
+    move-result              v5
+    invoke-static            v5, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    move-result-object       v5
+    invoke-virtual           v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v5, " [AndroidXMedia3/1.11.0] ["
+    invoke-virtual           v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    sget-object              v5, Lzx3;->a Ljava/lang/String;
+    invoke-virtual           v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v5, "] ["
+    invoke-virtual           v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-class              v5, Ljz1;
+    monitor-enter            v5
+    sget-object              v6, Ljz1;->b Ljava/lang/String;
+    monitor-exit             v5
+    invoke-virtual           v4, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v5, "]"
+    invoke-virtual           v4, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v4
+    invoke-static            v3, v4, Ldl;->r(Ljava/lang/String; Ljava/lang/String;)V
+    sget                     v3, Landroid/os/Build$VERSION;->SDK_INT I
+    const/16                 v4, 30
+    if-lt                    v3, v4, +009h
+    iget-object              v3, v1, Lpz2;->y Llz2;
+    if-eqz                   v3, +005h
+    invoke-virtual           v3, Llz2;->c()V
+    iget-object              v1, v1, Lpz2;->A Loz2;
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            Ldh2;->w()V
+    iget-object              v3, v2, Lws;->t Ljava/lang/Object;
+    check-cast               v3, Lxs;
+    if-eqz                   v3, +038h
+    invoke-static            Lvf2;->k()V
+    iget-object              v3, v3, Lxs;->c Lua3;
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            Lvf2;->k()V
+    if-nez                   v1, +003h
+    goto                     +30h
+    iget-object              v3, v3, Lua3;->a Lam4;
+    new-instance             v4, Lfn4;
+    invoke-direct            v4, v1, Lfn4;-><init>(Lva3;)V
+    invoke-virtual           v3, Loa4;->N()Landroid/os/Parcel;
+    move-result-object       v1
+    invoke-static            v1, v4, Lio4;->c(Landroid/os/Parcel; Landroid/os/IInterface;)V
+    const/4                  v4, 3
+    invoke-virtual           v3, v1, v4, Loa4;->P(Landroid/os/Parcel; I)V
+    goto                     +1dh
+    move-exception           v1
+    const-string             v3, "removeSessionManagerListener"
+    sget-object              v4, Lua3;->c Ldr1;
+    const-class              v5, Lam4;
+    invoke-virtual           v5, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    move-result-object       v5
+    filled-new-array         v3, v5, [Ljava/lang/Object;
+    move-result-object       v3
+    const-string             v5, "Unable to call %s on %s."
+    invoke-virtual           v4, v1, v5, v3, Ldr1;->a(Ljava/lang/Exception; Ljava/lang/String; [Ljava/lang/Object;)V
+    goto                     +8h
+    iget-object              v3, v2, Lws;->q Ljava/lang/Object;
+    check-cast               v3, Ljava/util/ArrayList;
+    invoke-virtual           v3, v1, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+    invoke-static            Ldh2;->w()V
+    iget-object              v1, v2, Lws;->t Ljava/lang/Object;
+    check-cast               v1, Lxs;
+    if-eqz                   v1, +00fh
+    invoke-static            Lvf2;->k()V
+    iget-object              v1, v1, Lxs;->c Lua3;
+    const/4                  v2, 0
+    invoke-virtual           v1, v2, Lua3;->b(Z)V
+    goto                     +4h
+    move-exception           v7
+    monitor-exit             v5
+    throw                    v7
+    iput-object              v0, v7, Lb80;->f Lpz2;
+    invoke-static            Lb80;->d()V
+    iput-object              v0, v7, Lb80;->h Lij3;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xe6\x0ch|\x96\xe3+\x05\xb4\x9aIc\xf6\xb5\xf2\xdd\xee\xd6M89\xc1`\xa3\x82\xf3h\n\xb8z\xdb\xac\xd6~\xfc\xe2s8\x8cFo7\xd2\xb6E\x1c#&d\xa5J\x8b*\xe8[\xb9%<\x846\x91\xfe\xf735\x98w+\x1d\xd6Q\x19\xb7G\x00x\xf0\xe1Uy\x06\xff\x14\xa8\x94\x1cI\x14\xe2\xcb' | \xe6\x0c\x68\x7c\x96\xe3\x2b\x05\xb4\x9a\x49\x63\xf6\xb5\xf2\xdd\xee\xd6\x4d\x38\x39\xc1\x60\xa3\x82\xf3\x68\x0a\xb8\x7a\xdb\xac\xd6\x7e\xfc\xe2\x73\x38\x8c\x46\x6f\x37\xd2\xb6\x45\x1c\x23\x26\x64\xa5\x4a\x8b\x2a\xe8\x5b\xb9\x25\x3c\x84\x36\x91\xfe\xf7\x33\x35\x98\x77\x2b\x1d\xd6\x51\x19\xb7\x47\x00\x78\xf0\xe1\x55\x79\x06\xff\x14\xa8\x94\x1c\x49\x14\xe2\xcb
+.end method
+
+.method k()Z  access=0x11
+    iget                     v0, v2, Lb80;->j I
+    const/4                  v1, 2
+    if-lt                    v0, v1, +004h
+    const/4                  v2, 0
+    return                   v2
+    const/4                  v1, 1
+    add-int/2addr            v0, v1
+    iput                     v0, v2, Lb80;->j I
+    invoke-static            Lb80;->d()V
+    iget-object              v0, v2, Lb80;->e Lqs0;
+    if-eqz                   v0, +011h
+    iget-object              v2, v2, Lb80;->a Lcom/android/vending/player/CricfyPlayerView;
+    invoke-virtual           v2, v1, Lcom/android/vending/player/CricfyPlayerView;->y(Z)V
+    invoke-virtual           v0, Log4;->C()V
+    invoke-virtual           v0, Lqs0;->a()V
+    invoke-interface         v0, v1, Ltn2;->V(Z)V
+    return                   v1
+    invoke-static            v2, Lb80;->h(Lb80;)V
+    return                   v1
+    nop                      
+    fill-array-data-payload  b'\xe7\xe9\x9dT\x86m\x1c1\x14\x1f\xebD\x9c\x1d\x8f0\x81\x00' | \xe7\xe9\x9d\x54\x86\x6d\x1c\x31\x14\x1f\xeb\x44\x9c\x1d\x8f\x30\x81\x00
+.end method
+
+.method l(Lij3; Ljava/lang/String;)Lbl2;  access=0x11
+    iget-object              v11, v11, Lij3;->e Ljava/util/Map;
+    const-string             v0, "|"
+    const/4                  v1, 0
+    invoke-static            v12, v0, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v2
+    const/4                  v3, 1
+    sget-object              v4, Lcp0;->p Lcp0;
+    const-string             v5, "Referer"
+    if-eqz                   v2, +0b7h
+    invoke-static            v12, v0, Lqj3;->m0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    const-string             v6, "&"
+    invoke-static            v2, v6, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v7
+    const-string             v8, "="
+    if-eqz                   v7, +036h
+    new-instance             v7, Ljava/util/LinkedHashMap;
+    invoke-direct            v7, Ljava/util/LinkedHashMap;-><init>()V
+    filled-new-array         v6, [Ljava/lang/String;
+    move-result-object       v6
+    const/4                  v9, 6
+    invoke-static            v2, v6, v9, Lqj3;->i0(Ljava/lang/String; [Ljava/lang/String; I)Ljava/util/List;
+    move-result-object       v2
+    invoke-interface         v2, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v2
+    invoke-interface         v2, Ljava/util/Iterator;->hasNext()Z
+    move-result              v6
+    if-eqz                   v6, +03eh
+    invoke-interface         v2, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v6
+    check-cast               v6, Ljava/lang/String;
+    invoke-static            v6, v8, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v9
+    if-eqz                   v9, -010h
+    invoke-static            v6, v8, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v9
+    invoke-static            v6, v8, v6, Lqj3;->k0(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-static            v6, Ll23;->n0(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-interface         v7, v9, v6, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    goto                     -21h
+    invoke-static            v2, v8, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v6
+    if-eqz                   v6, +017h
+    new-instance             v7, Ljava/util/LinkedHashMap;
+    invoke-direct            v7, Ljava/util/LinkedHashMap;-><init>()V
+    invoke-static            v2, v8, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-static            v2, v8, v2, Lqj3;->k0(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-static            v2, Ll23;->n0(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-interface         v7, v6, v2, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    goto                     +6h
+    new-instance             v7, Ljava/util/LinkedHashMap;
+    invoke-direct            v7, Ljava/util/LinkedHashMap;-><init>()V
+    invoke-static            v12, v0, Lqj3;->o0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v12
+    invoke-static            v12, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, Landroid/net/Uri;->getHost()Ljava/lang/String;
+    move-result-object       v0
+    if-eqz                   v0, +03eh
+    const-string             v2, "pscp.tv"
+    invoke-static            v0, v2, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v0
+    if-ne                    v0, v3, +036h
+    invoke-interface         v7, Ljava/util/Map;->keySet()Ljava/util/Set;
+    move-result-object       v0
+    if-eqz                   v0, +009h
+    invoke-interface         v0, Ljava/util/Collection;->isEmpty()Z
+    move-result              v2
+    if-eqz                   v2, +003h
+    goto                     +23h
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v2
+    if-eqz                   v2, +01ah
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/lang/String;
+    sget-object              v6, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v2, v6, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v6, "referer"
+    invoke-virtual           v2, v6, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v2
+    if-eqz                   v2, -01bh
+    goto                     +6h
+    const-string             v0, "https://pscp.tv"
+    invoke-interface         v7, v5, v0, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    new-instance             v0, Lbl2;
+    invoke-direct            v0, v12, v7, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    goto                     +6h
+    new-instance             v0, Lbl2;
+    invoke-direct            v0, v12, v4, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    iget-object              v12, v0, Lbl2;->p Ljava/lang/Object;
+    check-cast               v12, Ljava/lang/String;
+    iget-object              v0, v0, Lbl2;->q Ljava/lang/Object;
+    check-cast               v0, Ljava/util/Map;
+    const-string             v2, "//vkvsd"
+    invoke-static            v12, v2, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v2
+    const-string             v6, "User-Agent"
+    if-eqz                   v2, +021h
+    iget-object              v10, v10, Lb80;->l Ljm1;
+    invoke-interface         v10, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v10
+    check-cast               v10, Ljava/lang/String;
+    new-instance             v2, Lbl2;
+    invoke-direct            v2, v6, v10, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    new-instance             v10, Lbl2;
+    const-string             v4, "Accept"
+    const-string             v5, "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
+    invoke-direct            v10, v4, v5, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    filled-new-array         v2, v10, [Lbl2;
+    move-result-object       v10
+    invoke-static            v10, Lgv1;->l0([Lbl2;)Ljava/util/Map;
+    move-result-object       v4
+    goto                     +27h
+    const-string             v10, "hotstar.com"
+    invoke-static            v12, v10, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v10
+    if-nez                   v10, +00ah
+    const-string             v10, ".cdn.hotstar.com"
+    invoke-static            v12, v10, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v10
+    if-eqz                   v10, +018h
+    new-instance             v10, Lbl2;
+    const-string             v2, "https://www.hotstar.com/"
+    invoke-direct            v10, v5, v2, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    new-instance             v2, Lbl2;
+    const-string             v4, "Mozilla/5.0 (Web0S; Linux/SmartTV)"
+    invoke-direct            v2, v6, v4, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    filled-new-array         v10, v2, [Lbl2;
+    move-result-object       v10
+    invoke-static            v10, Lgv1;->l0([Lbl2;)Ljava/util/Map;
+    move-result-object       v4
+    const/4                  v10, 3
+    new-array                v10, v10, [Ljava/util/Map;
+    aput-object              v4, v10, v1
+    aput-object              v11, v10, v3
+    const/4                  v11, 2
+    aput-object              v0, v10, v11
+    invoke-static            v10, Luz;->w([Ljava/util/Map;)Lwt1;
+    move-result-object       v10
+    invoke-virtual           v10, Lwt1;->isEmpty()Z
+    move-result              v11
+    if-eqz                   v11, +003h
+    const/4                  v10, 0
+    new-instance             v11, Lbl2;
+    invoke-direct            v11, v12, v10, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    return-object            v11
+    fill-array-data-payload  b'\xf9"\x00qs\x05\xc7W^\xd4u\r.\xfaS\to\x84*\xb7\xcc\xeeF\xf3\x94Oqk\x8a,\x88\xaet\x1d\x92&Y\x1a\xe1\xb5j\x18]\xd9\xbf\r\xf8\xfaD{\xe3uk\xd0\x14\xc3;\xb9\xc7\xfex|\xa29\xa3\x04\xae\x16uG\xdb\x1a\xd2\x912\x00' | \xf9\x22\x00\x71\x73\x05\xc7\x57\x5e\xd4\x75\x0d\x2e\xfa\x53\x09\x6f\x84\x2a\xb7\xcc\xee\x46\xf3\x94\x4f\x71\x6b\x8a\x2c\x88\xae\x74\x1d\x92\x26\x59\x1a\xe1\xb5\x6a\x18\x5d\xd9\xbf\x0d\xf8\xfa\x44\x7b\xe3\x75\x6b\xd0\x14\xc3\x3b\xb9\xc7\xfe\x78\x7c\xa2\x39\xa3\x04\xae\x16\x75\x47\xdb\x1a\xd2\x91\x32\x00
+.end method

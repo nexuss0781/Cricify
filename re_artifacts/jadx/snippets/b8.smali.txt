@@ -1,0 +1,198 @@
+# class Lb8; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <init>(Lcom/android/vending/activities/AlertNew; I)V  access=0x11001
+    iput                     v2, v0, Lb8;->p I
+    iput-object              v1, v0, Lb8;->q Lcom/android/vending/activities/AlertNew;
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    return-void              
+    fill-array-data-payload  b'\xb2\x06\x8f\x06\xca\x19\xc4s\x94\xdd\x1a\x1a\xe9\x1eUG\x8e!\x0f\xfd\xe9\x87\xeb\xearq\x07Qk \x8af\x1a\\v\x00' | \xb2\x06\x8f\x06\xca\x19\xc4\x73\x94\xdd\x1a\x1a\xe9\x1e\x55\x47\x8e\x21\x0f\xfd\xe9\x87\xeb\xea\x72\x71\x07\x51\x6b\x20\x8a\x66\x1a\x5c\x76\x00
+.end method
+
+.method invoke()Ljava/lang/Object;  access=0x11
+    iget                     v0, v11, Lb8;->p I
+    const-string             v1, "https://rtstv.xyz"
+    const/4                  v2, 0
+    sget-object              v3, Liw3;->a Liw3;
+    const/4                  v4, 1
+    const/4                  v5, 0
+    iget-object              v11, v11, Lb8;->q Lcom/android/vending/activities/AlertNew;
+    packed-switch            v0, +0000177h
+    sget-object              v0, Lcom/android/vending/activities/AlertNew;->E Lh15;
+    iget-object              v0, v11, Lcom/android/vending/activities/AlertNew;->x Ltm3;
+    invoke-virtual           v0, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lj7;
+    invoke-virtual           v11, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+    move-result-object       v11
+    const-string             v1, "sn"
+    invoke-virtual           v11, v1, v5, Landroid/content/Intent;->getIntExtra(Ljava/lang/String; I)I
+    move-result              v11
+    iget-object              v0, v0, Lj7;->d Lp6;
+    iget-object              v0, v0, Lp6;->d Ljava/util/List;
+    invoke-interface         v0, v11, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object       v11
+    check-cast               v11, Lvg3;
+    return-object            v11
+    sget-object              v0, Lcom/android/vending/activities/AlertNew;->E Lh15;
+    invoke-static            v11, Luh2;->k(Landroid/content/ComponentCallbacks;)Le73;
+    move-result-object       v11
+    const-class              v0, Lj7;
+    invoke-static            v0, Lfy2;->a(Ljava/lang/Class;)Lwx;
+    move-result-object       v0
+    invoke-virtual           v11, v0, v2, Le73;->d(Lwx; Lil2;)Ljava/lang/Object;
+    move-result-object       v11
+    check-cast               v11, Lj7;
+    return-object            v11
+    sget-object              v0, Lcom/android/vending/activities/AlertNew;->E Lh15;
+    invoke-static            v11, Luh2;->k(Landroid/content/ComponentCallbacks;)Le73;
+    move-result-object       v11
+    const-class              v0, Landroid/content/SharedPreferences;
+    invoke-static            v0, Lfy2;->a(Ljava/lang/Class;)Lwx;
+    move-result-object       v0
+    invoke-virtual           v11, v0, v2, Le73;->d(Lwx; Lil2;)Ljava/lang/Object;
+    move-result-object       v11
+    check-cast               v11, Landroid/content/SharedPreferences;
+    return-object            v11
+    sget-object              v0, Lcom/android/vending/activities/AlertNew;->E Lh15;
+    iget-object              v0, v11, Lcom/android/vending/activities/AlertNew;->w Ltm3;
+    invoke-virtual           v0, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Landroid/content/SharedPreferences;
+    const-string             v2, "website"
+    invoke-interface         v0, v2, v1, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v0, Ll23;->v(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v11, v0, v4, Ll23;->N(Landroid/content/Context; Ljava/lang/String; Z)V
+    return-object            v3
+    iput-boolean             v4, v11, Lcom/android/vending/activities/AlertNew;->A Z
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->Z()Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;
+    move-result-object       v0
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;->d Landroidx/appcompat/widget/AppCompatButton;
+    invoke-virtual           v0, v5, Landroid/view/View;->setEnabled(Z)V
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->Z()Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;
+    move-result-object       v0
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/AlertNewActivityBinding;->d Landroidx/appcompat/widget/AppCompatButton;
+    const                    v1, 2132017826
+    invoke-virtual           v11, v1, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object       v1
+    invoke-virtual           v0, v1, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->b0()V
+    const-string             v0, "android.intent.action.VIEW"
+    invoke-virtual           v11, Landroid/app/Activity;->getApplication()Landroid/app/Application;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    check-cast               v1, Lcom/android/vending/App;
+    iget-object              v1, v1, Lcom/android/vending/App;->q Ljm1;
+    invoke-interface         v1, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Ljava/lang/Boolean;
+    invoke-virtual           v1, Ljava/lang/Boolean;->booleanValue()Z
+    move-result              v1
+    if-eqz                   v1, +024h
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->a0()Lvg3;
+    move-result-object       v0
+    invoke-virtual           v0, Lvg3;->a()Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v1, Landroid/content/Intent;
+    const-class              v2, Lcom/android/vending/activities/WebActivity;
+    invoke-direct            v1, v11, v2, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V
+    const-string             v2, "link"
+    invoke-virtual           v1, v2, v0, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+    const-string             v0, "showTime"
+    const/4                  v2, -1
+    invoke-virtual           v1, v0, v2, Landroid/content/Intent;->putExtra(Ljava/lang/String; I)Landroid/content/Intent;
+    invoke-virtual           v11, v1, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    goto/16                  +082h
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->a0()Lvg3;
+    move-result-object       v1
+    invoke-virtual           v1, Lvg3;->a()Ljava/lang/String;
+    move-result-object       v1
+    invoke-static            v1, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object       v1
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v2, "com.android.chrome"
+    invoke-static            v2, Luz;->u(Ljava/lang/Object;)Ljava/util/List;
+    move-result-object       v2
+    new-instance             v6, Ls75;
+    invoke-direct            v6, v4, Ls75;-><init>(I)V
+    iget-object              v7, v6, Ls75;->r Ljava/lang/Object;
+    check-cast               v7, Landroid/content/Intent;
+    new-instance             v8, Landroid/os/Bundle;
+    invoke-direct            v8, Landroid/os/Bundle;-><init>()V
+    const-string             v9, "android.support.customtabs.extra.TOOLBAR_COLOR"
+    const                    v10, -16119278
+    invoke-virtual           v8, v9, v10, Landroid/os/BaseBundle;->putInt(Ljava/lang/String; I)V
+    iput-object              v8, v6, Ls75;->t Ljava/lang/Object;
+    const-string             v8, "android.support.customtabs.extra.TITLE_VISIBILITY"
+    invoke-virtual           v7, v8, v4, Landroid/content/Intent;->putExtra(Ljava/lang/String; I)Landroid/content/Intent;
+    const-string             v8, "android.support.customtabs.extra.SHARE_MENU_ITEM"
+    const/4                  v9, 2
+    iput                     v9, v6, Ls75;->q I
+    invoke-virtual           v7, v8, v5, Landroid/content/Intent;->putExtra(Ljava/lang/String; Z)Landroid/content/Intent;
+    const-string             v5, "android.support.customtabs.extra.ENABLE_URLBAR_HIDING"
+    invoke-virtual           v7, v5, v4, Landroid/content/Intent;->putExtra(Ljava/lang/String; Z)Landroid/content/Intent;
+    invoke-virtual           v6, Ls75;->a()Liu1;
+    move-result-object       v4
+    iget-object              v5, v4, Liu1;->q Ljava/lang/Object;
+    check-cast               v5, Landroid/content/Intent;
+    invoke-static            v11, v2, Lzf2;->r(Landroid/content/Context; Ljava/util/List;)Ljava/lang/String;
+    move-result-object       v2
+    if-eqz                   v2, +017h
+    invoke-virtual           v5, v2, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+    const/high16             v2, 1073741824
+    invoke-virtual           v5, v2, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual           v5, v1, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
+    iget-object              v2, v4, Liu1;->r Ljava/lang/Object;
+    check-cast               v2, Landroid/os/Bundle;
+    invoke-virtual           v11, v5, v2, Landroid/content/Context;->startActivity(Landroid/content/Intent; Landroid/os/Bundle;)V
+    goto                     +21h
+    move-exception           v2
+    goto                     +fh
+    new-instance             v2, Landroid/content/Intent;
+    invoke-direct            v2, v0, v1, Landroid/content/Intent;-><init>(Ljava/lang/String; Landroid/net/Uri;)V
+    const/high16             v4, 1342177280
+    invoke-virtual           v2, v4, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual           v11, v2, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    goto                     +11h
+    invoke-virtual           v2, Ljava/lang/Throwable;->printStackTrace()V
+    new-instance             v2, Landroid/content/Intent;
+    invoke-direct            v2, v0, v1, Landroid/content/Intent;-><init>(Ljava/lang/String; Landroid/net/Uri;)V
+    const/high16             v0, 268435456
+    invoke-virtual           v2, v0, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual           v11, v2, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    iget-object              v0, v11, Lcom/android/vending/activities/AlertNew;->C Landroid/os/CountDownTimer;
+    if-eqz                   v0, +005h
+    invoke-virtual           v0, Landroid/os/CountDownTimer;->cancel()V
+    invoke-virtual           v11, Lcom/android/vending/activities/AlertNew;->a0()Lvg3;
+    move-result-object       v0
+    iget                     v0, v0, Lvg3;->c I
+    int-to-long              v0, v0
+    const-wide/16            v4, 1000
+    mul-long/2addr           v0, v4
+    iput-wide                v0, v11, Lcom/android/vending/activities/AlertNew;->B J
+    new-instance             v2, Ld8;
+    invoke-direct            v2, v0, v1, v11, Ld8;-><init>(J Lcom/android/vending/activities/AlertNew;)V
+    invoke-virtual           v2, Landroid/os/CountDownTimer;->start()Landroid/os/CountDownTimer;
+    move-result-object       v0
+    iput-object              v0, v11, Lcom/android/vending/activities/AlertNew;->C Landroid/os/CountDownTimer;
+    return-object            v3
+    sget-object              v0, Lcom/android/vending/activities/AlertNew;->E Lh15;
+    iget-object              v0, v11, Lcom/android/vending/activities/AlertNew;->w Ltm3;
+    invoke-virtual           v0, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Landroid/content/SharedPreferences;
+    const-string             v2, "telegram"
+    invoke-interface         v0, v2, v1, Landroid/content/SharedPreferences;->getString(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v0, Ll23;->v(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v11, v0, v5, Ll23;->N(Landroid/content/Context; Ljava/lang/String; Z)V
+    return-object            v3
+    nop                      
+    packed-switch-payload    0 1 2 3 4
+    fill-array-data-payload  b'\xce\x1f,I\xbc\xb5\xe4D|\x00' | \xce\x1f\x2c\x49\xbc\xb5\xe4\x44\x7c\x00
+.end method

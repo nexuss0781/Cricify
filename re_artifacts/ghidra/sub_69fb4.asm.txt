@@ -1,0 +1,34 @@
+# sub_69fb4 va=0x69fb4 size=132
+0x069fb4: stp      x29, x30, [sp, #-0x30]!                    
+0x069fb8: stp      x22, x21, [sp, #0x10]                      
+0x069fbc: stp      x20, x19, [sp, #0x20]                      
+0x069fc0: mov      x29, sp                                    
+0x069fc4: mov      x19, x2                                    
+0x069fc8: cmp      x2, #0x16                                  
+0x069fcc: b.hi     #0x69fdc                                   
+0x069fd0: lsl      w8, w19, #1                                
+0x069fd4: strb     w8, [x0], #1                               
+0x069fd8: b        #0x6a01c                                   
+0x069fdc: mov      x20, x0                                    
+0x069fe0: cmn      x19, #8                                    
+0x069fe4: b.hs     #0x6a030                                   
+0x069fe8: and      x8, x19, #0xfffffffffffffff8               
+0x069fec: orr      x9, x19, #7                                
+0x069ff0: mov      x22, x1                                    
+0x069ff4: add      x8, x8, #8                                 
+0x069ff8: cmp      x9, #0x17                                  
+0x069ffc: csel     x8, x8, x9, eq                             
+0x06a000: add      x21, x8, #1                                
+0x06a004: mov      x0, x21                                    
+0x06a008: bl       #0xd5170                                   -> PLT _Znwm
+0x06a00c: orr      x8, x21, #1                                
+0x06a010: mov      x1, x22                                    
+0x06a014: stp      x19, x0, [x20, #8]                         
+0x06a018: str      x8, [x20]                                  
+0x06a01c: add      x2, x19, #1                                
+0x06a020: ldp      x20, x19, [sp, #0x20]                      
+0x06a024: ldp      x22, x21, [sp, #0x10]                      
+0x06a028: ldp      x29, x30, [sp], #0x30                      
+0x06a02c: b        #0xd52c0                                   
+0x06a030: mov      x0, x20                                    
+0x06a034: bl       #0x67914                                   -> sub_67914

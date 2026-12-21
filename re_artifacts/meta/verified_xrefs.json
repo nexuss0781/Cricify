@@ -1,0 +1,122 @@
+{
+ "callers": {
+  "Lb80;->g": [
+   "classes.dex:Lb80;->h(Lb80;)V",
+   "classes.dex:Lky0;->a(Ljava/lang/Object;)V",
+   "classes.dex:Lwn2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lb80;->a": [
+   "classes.dex:Lb80;->g(Lij3;)V",
+   "classes.dex:Lb80;->n(Lb80; Z)V"
+  ],
+  "Lb80;->c": [
+   "classes.dex:Lb80;->g(Lij3;)V",
+   "classes.dex:Lb80;->n(Lb80; Z)V"
+  ],
+  "Lcom/android/vending/player/CricfyPlayerView;->u": [
+   "classes.dex:Lc80;->onClick(Landroid/view/View;)V",
+   "classes.dex:Lcom/android/vending/player/CricfyPlayerView;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z"
+  ],
+  "Lcom/android/vending/networking/PlaylistCipher;->seal": [
+   "classes.dex:Lcom/android/vending/networking/PlaylistCipher;->utcAccessToken(Landroid/content/Context;)Ljava/lang/String;"
+  ],
+  "Lcom/android/vending/networking/Baker;->merge": [
+   "classes.dex:Le81;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;",
+   "classes.dex:Lzy;->b(Ln60;)Ljava/lang/Object;"
+  ],
+  "Lcom/android/vending/activities/MainActivity;->d0": [
+   "classes.dex:Llv;->e(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/String;)Ljava/lang/Object;",
+   "classes.dex:Lpv;->f(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Lqp2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Lvu0;->invoke(Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Ly6;->onClick(Landroid/view/View;)V"
+  ],
+  "Lx44;->a": [
+   "classes.dex:Ls44;->onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V",
+   "classes.dex:Ls44;->shouldInterceptRequest(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;",
+   "classes.dex:Ls44;->shouldOverrideUrlLoading(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Z",
+   "classes.dex:Ls44;->shouldOverrideUrlLoading(Landroid/webkit/WebView; Ljava/lang/String;)Z",
+   "classes.dex:Lt44;->run()V",
+   "classes.dex:Lx44;->c(Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; Ljava/lang/String; Ljava/util/Map;)V"
+  ],
+  "Lt14;->invokeSuspend": [
+   "classes.dex:Lt14;->invoke(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lcom/android/vending/networking/PlaylistCipher;->open": [
+   "classes.dex:Lt14;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lw14;->h": [
+   "classes.dex:Ltu;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Lu14;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lx44;->c": [
+   "classes.dex:Lv44;->onReceiveValue(Ljava/lang/Object;)V"
+  ],
+  "Lcom/android/vending/networking/PlaylistCipher;->utcAccessToken": [
+   "classes.dex:Lw14;->h(Lg70; Ln60;)Ljava/lang/Object;"
+  ],
+  "Lx44;->d": [
+   "classes.dex:Lw44;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lx44;->k": [
+   "classes.dex:Lw44;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "Lx44;->e": [
+   "classes.dex:Lw44;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ]
+ },
+ "string_refs": {
+  "rtstv.xyz": [
+   "classes.dex:Lb8;->invoke()Ljava/lang/Object;",
+   "classes.dex:Ln14;->h(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "cric_api2": [
+   "classes.dex:Lcom/android/vending/App;->onCreate()V",
+   "classes.dex:Lp24;->m(Ln60;)Ljava/lang/Object;",
+   "classes.dex:Lp24;->p(Ln60;)Ljava/lang/Object;",
+   "classes.dex:Lwa;->onComplete(Lcom/google/android/gms/tasks/Task;)V",
+   "classes.dex:Lzy;->a(Landroid/content/SharedPreferences; Ln60;)Ljava/lang/Object;"
+  ],
+  "dokoplay": [
+   "classes.dex:Lgd2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "CFP1.": [
+   "classes.dex:Lt14;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "x-test": [
+   "classes.dex:Lw14;->h(Lg70; Ln60;)Ljava/lang/Object;"
+  ],
+  "/api/playlist-token": [
+   "classes.dex:Lx44;->k(Ljava/lang/String; Ljava/lang/String;)Lp44;"
+  ],
+  "newembedplay": [
+   "classes.dex:Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "server_lookup": [
+   "classes.dex:Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "/mono.m3u8": [
+   "classes.dex:Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "cric_api1": [
+   "classes.dex:Lzy;->a(Landroid/content/SharedPreferences; Ln60;)Ljava/lang/Object;"
+  ],
+  "r2_config_urls": [
+   "classes.dex:Lzy;->b(Ln60;)Ljava/lang/Object;"
+  ]
+ },
+ "type_refs": {
+  "Lcom/android/vending/activities/WebActivity;": [
+   "classes.dex:Lb8;->invoke()Ljava/lang/Object;",
+   "classes.dex:Lcom/android/vending/activities/MainActivity;->d0(Lcom/android/vending/activities/MainActivity; Ljava/lang/String; I Ljava/lang/String; Ljava/lang/String; Ljava/util/Map; Lcom/cricfytv/sports/PP; Ljava/lang/String; Ljava/lang/String; I)V",
+   "classes.dex:Lt22;->k(I Landroid/content/Context; Ljava/lang/String;)Landroid/content/Intent;"
+  ],
+  "Lcom/android/vending/player/PlayerActivity;": [
+   "classes.dex:Lcom/android/vending/activities/MainActivity;->e0(Landroid/os/Bundle; Ljava/lang/String;)V",
+   "classes.dex:Lcom/android/vending/player/PlayerActivity;-><clinit>()V",
+   "classes.dex:Ljg3;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+   "classes.dex:Lli2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+  ]
+ }
+}

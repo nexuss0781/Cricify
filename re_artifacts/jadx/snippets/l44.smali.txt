@@ -1,0 +1,207 @@
+# class Ll44; extends Landroid/webkit/WebViewClient;  (dex=classes.dex)
+
+.method <init>(Ljava/lang/Object; I)V  access=0x11001
+    iput                     v2, v0, Ll44;->a I
+    iput-object              v1, v0, Ll44;->b Ljava/lang/Object;
+    invoke-direct            v0, Landroid/webkit/WebViewClient;-><init>()V
+    return-void              
+    fill-array-data-payload  b'\x12\t\xd9#\xbe\x7f3\x16\xf3Oq\x04\xf7\x8c>!$\x8b\xd8\xab\x00\x8dr[\x91\xbbEJ\xa5- \x8c\x91\x11w\x9c\x88\xd6\xd6\xfc\xeevje\x07Z\xac\x01\xd9\x15%\xd8]Z0O0\xfcI3L\x07\x00+\x18\x92S\x07=\xfc@\xc0\x1e\x0b7c\xd8\xd1?j\xe4\xa0\xc1V\x0cf\x9ci\x8c\x07\xeb\x0e\xe0\xf6\x01\x00' | \x12\x09\xd9\x23\xbe\x7f\x33\x16\xf3\x4f\x71\x04\xf7\x8c\x3e\x21\x24\x8b\xd8\xab\x00\x8d\x72\x5b\x91\xbb\x45\x4a\xa5\x2d\x20\x8c\x91\x11\x77\x9c\x88\xd6\xd6\xfc\xee\x76\x6a\x65\x07\x5a\xac\x01\xd9\x15\x25\xd8\x5d\x5a\x30\x4f\x30\xfc\x49\x33\x4c\x07\x00\x2b\x18\x92\x53\x07\x3d\xfc\x40\xc0\x1e\x0b\x37\x63\xd8\xd1\x3f\x6a\xe4\xa0\xc1\x56\x0c\x66\x9c\x69\x8c\x07\xeb\x0e\xe0\xf6\x01\x00
+.end method
+
+.method onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V  access=0x1
+    iget                     v0, v2, Ll44;->a I
+    packed-switch            v0, +0000034h
+    invoke-super             v2, v3, v4, Landroid/webkit/WebViewClient;->onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V
+    return-void              
+    invoke-super             v2, v3, v4, Landroid/webkit/WebViewClient;->onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V
+    const/4                  v3, 0
+    const/4                  v0, 1
+    if-eqz                   v4, +00bh
+    const-string             v1, ".mpd"
+    invoke-static            v4, v1, v3, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v1
+    if-ne                    v1, v0, +003h
+    goto                     +bh
+    if-eqz                   v4, +01ch
+    const-string             v1, ".m3u8"
+    invoke-static            v4, v1, v3, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v3
+    if-ne                    v3, v0, +014h
+    iget-object              v2, v2, Ll44;->b Ljava/lang/Object;
+    check-cast               v2, Lcom/android/vending/activities/WebActivity;
+    iget-boolean             v3, v2, Lcom/android/vending/activities/WebActivity;->A Z
+    if-nez                   v3, +00ch
+    new-instance             v3, Lbb1;
+    const/16                 v4, 29
+    invoke-direct            v3, v2, v4, Lbb1;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v2, v3, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    return-void              
+    packed-switch-payload    0
+    fill-array-data-payload  b'\x8cK\x8d*>\xdd\xcc\xf7\x86\xd8c\xe93\xd9\xf8~\xdd(v\xb1\xaf\x00' | \x8c\x4b\x8d\x2a\x3e\xdd\xcc\xf7\x86\xd8\x63\xe9\x33\xd9\xf8\x7e\xdd\x28\x76\xb1\xaf\x00
+.end method
+
+.method onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V  access=0x1
+    iget                     v0, v6, Ll44;->a I
+    packed-switch            v0, +0000070h
+    invoke-super             v6, v7, v8, Landroid/webkit/WebViewClient;->onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V
+    return-void              
+    invoke-super             v6, v7, v8, Landroid/webkit/WebViewClient;->onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V
+    iget-object              v6, v6, Ll44;->b Ljava/lang/Object;
+    move-object              v1, v6
+    check-cast               v1, Lcom/android/vending/activities/WebActivity;
+    iget-object              v6, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    const-string             v7, "binding"
+    const/4                  v4, 0
+    if-eqz                   v6, +058h
+    iget-object              v6, v6, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->f Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;
+    const/4                  v8, 0
+    invoke-virtual           v6, v8, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->setRefreshing(Z)V
+    iget-object              v6, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    if-eqz                   v6, +04ah
+    iget-object              v6, v6, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->e Landroid/widget/ProgressBar;
+    const/4                  v0, 4
+    invoke-virtual           v6, v0, Landroid/view/View;->setVisibility(I)V
+    iget                     v6, v1, Lcom/android/vending/activities/WebActivity;->x I
+    const/4                  v0, -1
+    if-le                    v6, v0, +03bh
+    iget-boolean             v6, v1, Lcom/android/vending/activities/WebActivity;->z Z
+    if-eqz                   v6, +003h
+    goto                     +38h
+    const/4                  v6, 1
+    iput-boolean             v6, v1, Lcom/android/vending/activities/WebActivity;->z Z
+    iget-object              v3, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    if-eqz                   v3, +02bh
+    sget-object              v6, Ljava/lang/Boolean;->FALSE Ljava/lang/Boolean;
+    iput-object              v6, v1, Lcom/android/vending/activities/WebActivity;->y Ljava/lang/Boolean;
+    iget-object              v6, v3, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->c Landroid/widget/FrameLayout;
+    invoke-virtual           v6, v8, Landroid/view/View;->setVisibility(I)V
+    new-instance             v2, Lby2;
+    invoke-direct            v2, Ljava/lang/Object;-><init>()V
+    iget                     v6, v1, Lcom/android/vending/activities/WebActivity;->x I
+    iput                     v6, v2, Lby2;->p I
+    iget-object              v6, v3, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->g Landroid/widget/TextView;
+    const-string             v7, "0"
+    invoke-virtual           v6, v7, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static            v1, Lzz4;->l(Lmn1;)Lfn1;
+    move-result-object       v6
+    new-instance             v0, Ltu;
+    const/16                 v5, 20
+    invoke-direct/range      v0 ... v5, Ltu;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Lk60; I)V
+    const/4                  v7, 3
+    invoke-static            v6, v4, v0, v7, Lng1;->o(Lg70; Lu60; Lf51; I)Lzh3;
+    goto                     +8h
+    invoke-static            v7, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v4
+    invoke-virtual           v1, v8, Landroid/app/Activity;->setRequestedOrientation(I)V
+    return-void              
+    invoke-static            v7, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v4
+    invoke-static            v7, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v4
+    packed-switch-payload    0
+    fill-array-data-payload  b"\t\xa3\xd2'\x94\xeceS\xe5\xab\xe6\x00" | \x09\xa3\xd2\x27\x94\xec\x65\x53\xe5\xab\xe6\x00
+.end method
+
+.method onPageStarted(Landroid/webkit/WebView; Ljava/lang/String; Landroid/graphics/Bitmap;)V  access=0x1
+    iget                     v0, v1, Ll44;->a I
+    packed-switch            v0, +000003eh
+    invoke-super             v1, v2, v3, v4, Landroid/webkit/WebViewClient;->onPageStarted(Landroid/webkit/WebView; Ljava/lang/String; Landroid/graphics/Bitmap;)V
+    return-void              
+    invoke-super             v1, v2, v3, v4, Landroid/webkit/WebViewClient;->onPageStarted(Landroid/webkit/WebView; Ljava/lang/String; Landroid/graphics/Bitmap;)V
+    iget-object              v1, v1, Ll44;->b Ljava/lang/Object;
+    check-cast               v1, Lcom/android/vending/activities/WebActivity;
+    iget-object              v2, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    const/4                  v3, 0
+    const-string             v4, "binding"
+    if-eqz                   v2, +027h
+    iget-object              v2, v2, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->d Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+    iget-object              v2, v2, Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;->a Landroid/widget/LinearLayout;
+    const/16                 v0, 8
+    invoke-virtual           v2, v0, Landroid/view/View;->setVisibility(I)V
+    iget-object              v2, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    if-eqz                   v2, +016h
+    iget-object              v2, v2, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->h Landroid/webkit/WebView;
+    const/4                  v0, 0
+    invoke-virtual           v2, v0, Landroid/view/View;->setVisibility(I)V
+    iget-object              v1, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    if-eqz                   v1, +008h
+    iget-object              v1, v1, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->e Landroid/widget/ProgressBar;
+    invoke-virtual           v1, v0, Landroid/view/View;->setVisibility(I)V
+    return-void              
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v3
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v3
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v3
+    packed-switch-payload    0
+    fill-array-data-payload  b'iboCa\x07\x06}A\x06\xceG\x97f\x1e\xf4\xb1Km\xf1\x9b\xeb~}\x9e}\xd4\xf5\xb8\x18\xdd\x19\xf9\x00' | \x69\x62\x6f\x43\x61\x07\x06\x7d\x41\x06\xce\x47\x97\x66\x1e\xf4\xb1\x4b\x6d\xf1\x9b\xeb\x7e\x7d\x9e\x7d\xd4\xf5\xb8\x18\xdd\x19\xf9\x00
+.end method
+
+.method onReceivedError(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest; Landroid/webkit/WebResourceError;)V  access=0x1
+    iget                     v0, v1, Ll44;->a I
+    packed-switch            v0, +0000030h
+    invoke-super             v1, v2, v3, v4, Landroid/webkit/WebViewClient;->onReceivedError(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest; Landroid/webkit/WebResourceError;)V
+    return-void              
+    invoke-super             v1, v2, v3, v4, Landroid/webkit/WebViewClient;->onReceivedError(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest; Landroid/webkit/WebResourceError;)V
+    iget-object              v1, v1, Ll44;->b Ljava/lang/Object;
+    check-cast               v1, Lcom/android/vending/activities/WebActivity;
+    iget-object              v2, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    const/4                  v3, 0
+    const-string             v4, "binding"
+    if-eqz                   v2, +018h
+    iget-object              v2, v2, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->d Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+    iget-object              v2, v2, Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;->a Landroid/widget/LinearLayout;
+    const/4                  v0, 0
+    invoke-virtual           v2, v0, Landroid/view/View;->setVisibility(I)V
+    iget-object              v1, v1, Lcom/android/vending/activities/WebActivity;->v Lcom/cricfytv/sports/databinding/ActivityWebBinding;
+    if-eqz                   v1, +008h
+    iget-object              v1, v1, Lcom/cricfytv/sports/databinding/ActivityWebBinding;->a Landroidx/constraintlayout/widget/ConstraintLayout;
+    invoke-virtual           v1, v0, Landroid/view/View;->setEnabled(Z)V
+    return-void              
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v3
+    invoke-static            v4, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v3
+    nop                      
+    packed-switch-payload    0
+    fill-array-data-payload  b'\xf7\xa6p!\x1a\xd3\x94~X+;\x10\xe1s{\x95a\xb43{\x07X\xc6\x1b4F\xf1hP2\xa4\xfb\xa7\x01\x90\xbb\xdc\x10\x19\xcd\xed\xb2W\xd7M{Y\xee$~^\xd8{\xa7\xb4rQ\xf7\x8d,\x89\xe8\x15OW\x00' | \xf7\xa6\x70\x21\x1a\xd3\x94\x7e\x58\x2b\x3b\x10\xe1\x73\x7b\x95\x61\xb4\x33\x7b\x07\x58\xc6\x1b\x34\x46\xf1\x68\x50\x32\xa4\xfb\xa7\x01\x90\xbb\xdc\x10\x19\xcd\xed\xb2\x57\xd7\x4d\x7b\x59\xee\x24\x7e\x5e\xd8\x7b\xa7\xb4\x72\x51\xf7\x8d\x2c\x89\xe8\x15\x4f\x57\x00
+.end method
+
+.method onRenderProcessGone(Landroid/webkit/WebView; Landroid/webkit/RenderProcessGoneDetail;)Z  access=0x1
+    iget                     v0, v2, Ll44;->a I
+    packed-switch            v0, +0000044h
+    invoke-super             v2, v3, v4, Landroid/webkit/WebViewClient;->onRenderProcessGone(Landroid/webkit/WebView; Landroid/webkit/RenderProcessGoneDetail;)Z
+    move-result              v2
+    return                   v2
+    new-instance             v0, Ljava/lang/StringBuilder;
+    const-string             v1, "WebView renderer gone: "
+    invoke-direct            v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v4, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object       v4
+    invoke-virtual           v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v4, "for WebView: "
+    invoke-virtual           v0, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v4
+    const-string             v0, "NativeBridge"
+    invoke-static            v0, v4, Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I
+    iget-object              v2, v2, Ll44;->b Ljava/lang/Object;
+    check-cast               v2, Laa4;
+    invoke-virtual           v2, Ld6;->e()Landroid/webkit/WebView;
+    move-result-object       v4
+    if-ne                    v4, v3, +00fh
+    const-string             v4, "Deallocating the Native bridge as it is unusable. No further events will be generated for this session."
+    invoke-static            v0, v4, Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I
+    new-instance             v4, Lx94;
+    const/4                  v0, 0
+    invoke-direct            v4, v0, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    iput-object              v4, v2, Ld6;->b Lx94;
+    invoke-virtual           v3, Landroid/webkit/WebView;->destroy()V
+    const/4                  v2, 1
+    return                   v2
+    nop                      
+    packed-switch-payload    1
+    fill-array-data-payload  b'\xbe+\xd0\x05\xca\xeb\x85U\x82\xa3\xc2#B\xed\x9d%\x07\x00\xb78.\xc4\xf2\xd8\x0f"\xcat) \xaf\xdb\x7fg\xdd\x7f*e<`\x94\xd4h\xeaS\xaa\x04\xdf\xfbjSa' | \xbe\x2b\xd0\x05\xca\xeb\x85\x55\x82\xa3\xc2\x23\x42\xed\x9d\x25\x07\x00\xb7\x38\x2e\xc4\xf2\xd8\x0f\x22\xca\x74\x29\x20\xaf\xdb\x7f\x67\xdd\x7f\x2a\x65\x3c\x60\x94\xd4\x68\xea\x53\xaa\x04\xdf\xfb\x6a\x53\x61
+.end method

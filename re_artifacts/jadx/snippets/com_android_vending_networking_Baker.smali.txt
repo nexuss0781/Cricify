@@ -1,0 +1,20 @@
+# class Lcom/android/vending/networking/Baker; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lcom/android/vending/networking/Baker;
+    invoke-direct            v0, Lcom/android/vending/networking/Baker;-><init>()V
+    sput-object              v0, Lcom/android/vending/networking/Baker;->INSTANCE Lcom/android/vending/networking/Baker;
+    const-string             v0, "native-lib"
+    invoke-static            v0, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'=]\x8c\x08\x9d\xcb2y\xdf\x1cMVZ\x89F\xfb\x0e\xd7\x15\x11\xa0Xf\x86\xc3\x9ff\xdcQ\xac\x05\xa9\xde`5\x1c~Q4\x9d\x13C\xbfG\x11\x00' | \x3d\x5d\x8c\x08\x9d\xcb\x32\x79\xdf\x1c\x4d\x56\x5a\x89\x46\xfb\x0e\xd7\x15\x11\xa0\x58\x66\x86\xc3\x9f\x66\xdc\x51\xac\x05\xa9\xde\x60\x35\x1c\x7e\x51\x34\x9d\x13\x43\xbf\x47\x11\x00
+.end method
+
+.method <init>()V  access=0x10002
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    return-void              
+    fill-array-data-payload  b'\xa5m\x10\xe5\xa34' | \xa5\x6d\x10\xe5\xa3\x34
+.end method
+
+.method merge(Ljava/lang/String; Landroid/content/Context;)Ljava/lang/String;  [native/abstract, no code]
