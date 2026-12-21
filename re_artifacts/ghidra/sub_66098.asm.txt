@@ -1,0 +1,37 @@
+# _ZN10AntiTamper10isTamperedEP7_JNIEnvP8_jobject va=0x66098 size=144
+0x066098: stp      x29, x30, [sp, #-0x20]!                    
+0x06609c: stp      x20, x19, [sp, #0x10]                      
+0x0660a0: mov      x29, sp                                    
+0x0660a4: mov      x19, x1                                    
+0x0660a8: mov      x20, x0                                    
+0x0660ac: bl       #0xd5230                                   -> PLT _ZN7apk_sig6verifyEP7_JNIEnvP8_jobject
+0x0660b0: tbz      w0, #0, #0x66104                           
+0x0660b4: mov      x0, x20                                    
+0x0660b8: mov      x1, x19                                    
+0x0660bc: bl       #0xd51f0                                   -> PLT _ZN15AntiTamperSpace14isLiveTvDeviceEP7_JNIEnvP8_jobject
+0x0660c0: mov      w19, w0                                    
+0x0660c4: bl       #0xd4f10                                   -> PLT _ZN15AntiTamperSpace17detectFridaByPortEv
+0x0660c8: tbnz     w0, #0, #0x66104                           
+0x0660cc: bl       #0xd5050                                   -> PLT _ZN15AntiTamperSpace17detectFridaByMapsEv
+0x0660d0: tbnz     w0, #0, #0x66104                           
+0x0660d4: bl       #0xd5080                                   -> PLT _ZN15AntiTamperSpace22detectFridaByNamedPipeEv
+0x0660d8: tbnz     w0, #0, #0x66104                           
+0x0660dc: bl       #0xd50a0                                   -> PLT _ZN15AntiTamperSpace20detectFridaByThreadsEv
+0x0660e0: tbnz     w0, #0, #0x66104                           
+0x0660e4: bl       #0xd50f0                                   -> PLT _ZN15AntiTamperSpace20detectFridaByModulesEv
+0x0660e8: tbnz     w0, #0, #0x66104                           
+0x0660ec: bl       #0xd5120                                   -> PLT _ZN15AntiTamperSpace19detectFridaByFdScanEv
+0x0660f0: tbnz     w0, #0, #0x66104                           
+0x0660f4: bl       #0xd5150                                   -> PLT _ZN15AntiTamperSpace23detectFridaByMemPatternEv
+0x0660f8: tbnz     w0, #0, #0x66104                           
+0x0660fc: bl       #0xd51a0                                   -> PLT _ZN15AntiTamperSpace13detectPltHookEv
+0x066100: tbz      w0, #0, #0x66114                           
+0x066104: mov      w0, #1                                     
+0x066108: ldp      x20, x19, [sp, #0x10]                      
+0x06610c: ldp      x29, x30, [sp], #0x20                      
+0x066110: ret                                                 
+0x066114: tbnz     w19, #0, #0x66120                          
+0x066118: bl       #0xd51e0                                   -> PLT _ZN15AntiTamperSpace19detectSuspiciousEnvEv
+0x06611c: tbnz     w0, #0, #0x66104                           
+0x066120: mov      w0, wzr                                    
+0x066124: b        #0x66108                                   

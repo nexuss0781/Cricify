@@ -1,0 +1,707 @@
+{
+ "sub_67914_range": [
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6806c",
+   "va": "0x40370",
+   "str": "java/security/MessageDigest"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6808c",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68094",
+   "va": "0x405a1",
+   "str": "(Ljava/lang/String;)Ljava/security/MessageDigest;"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x680b0",
+   "va": "0x3fbfe",
+   "str": "SHA-256"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x680fc",
+   "va": "0x4043d",
+   "str": "update"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68104",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68124",
+   "va": "0x3f335",
+   "str": "digest"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6812c",
+   "va": "0x40cf9",
+   "str": "()[B"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68560",
+   "va": "0x40370",
+   "str": "java/security/MessageDigest"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6857c",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68584",
+   "va": "0x405a1",
+   "str": "(Ljava/lang/String;)Ljava/security/MessageDigest;"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x685a4",
+   "va": "0x3fbfe",
+   "str": "SHA-256"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x685ec",
+   "va": "0x4043d",
+   "str": "update"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x685f4",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68614",
+   "va": "0x3f335",
+   "str": "digest"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6861c",
+   "va": "0x40cf9",
+   "str": "()[B"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x68f88",
+   "va": "0x40839",
+   "str": "Unknown hint"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69310",
+   "va": "0x3f542",
+   "str": "decode"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69318",
+   "va": "0x40b9e",
+   "str": "(Ljava/lang/String;I)[B"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69484",
+   "va": "0x3f320",
+   "str": "Base64 decode failed"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69520",
+   "va": "0x3fab8",
+   "str": "javax/crypto/spec/SecretKeySpec"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69548",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69550",
+   "va": "0x40398",
+   "str": "([BLjava/lang/String;)V"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x695b8",
+   "va": "0x3ffd2",
+   "str": "AES"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6961c",
+   "va": "0x3fe93",
+   "str": "javax/crypto/spec/IvParameterSpec"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69638",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x696cc",
+   "va": "0x3f6b1",
+   "str": "javax/crypto/Cipher"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x696e8",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x696f0",
+   "va": "0x40cfe",
+   "str": "(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69710",
+   "va": "0x3fdd8",
+   "str": "AES/CBC/PKCS5Padding"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69758",
+   "va": "0x4025c",
+   "str": "init"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69760",
+   "va": "0x3f94b",
+   "str": "(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x6979c",
+   "va": "0x3ffd6",
+   "str": "doFinal"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x697a4",
+   "va": "0x3f449",
+   "str": "([B)[B"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x699fc",
+   "va": "0x40107",
+   "str": "AES decrypt failed"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69b58",
+   "va": "0x40832",
+   "str": "vector"
+  },
+  {
+   "func": "sub_67914_range",
+   "insn": "0x69de4",
+   "va": "0x3f029",
+   "str": "evision "
+  }
+ ],
+ "sub_69228_range": [
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69310",
+   "va": "0x3f542",
+   "str": "decode"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69318",
+   "va": "0x40b9e",
+   "str": "(Ljava/lang/String;I)[B"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69484",
+   "va": "0x3f320",
+   "str": "Base64 decode failed"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69520",
+   "va": "0x3fab8",
+   "str": "javax/crypto/spec/SecretKeySpec"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69548",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69550",
+   "va": "0x40398",
+   "str": "([BLjava/lang/String;)V"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x695b8",
+   "va": "0x3ffd2",
+   "str": "AES"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x6961c",
+   "va": "0x3fe93",
+   "str": "javax/crypto/spec/IvParameterSpec"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69638",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x696cc",
+   "va": "0x3f6b1",
+   "str": "javax/crypto/Cipher"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x696e8",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x696f0",
+   "va": "0x40cfe",
+   "str": "(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69710",
+   "va": "0x3fdd8",
+   "str": "AES/CBC/PKCS5Padding"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69758",
+   "va": "0x4025c",
+   "str": "init"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x69760",
+   "va": "0x3f94b",
+   "str": "(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V"
+  },
+  {
+   "func": "sub_69228_range",
+   "insn": "0x6979c",
+   "va": "0x3ffd6",
+   "str": "doFinal"
+  }
+ ],
+ "sub_66128_range": [],
+ "Java_com_android_vending_networking_Baker_merge": [],
+ "Java_com_android_vending_networking_PlaylistCipher_open": [
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a1d8",
+   "va": "0x40261",
+   "str": "substring"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a1e0",
+   "va": "0x40648",
+   "str": "(I)Ljava/lang/String;"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a49c",
+   "va": "0x3fab8",
+   "str": "javax/crypto/spec/SecretKeySpec"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a4d4",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a4dc",
+   "va": "0x40398",
+   "str": "([BLjava/lang/String;)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a528",
+   "va": "0x3ffd2",
+   "str": "AES"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a598",
+   "va": "0x4026b",
+   "str": "javax/crypto/spec/GCMParameterSpec"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a5d0",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a5d8",
+   "va": "0x3fec6",
+   "str": "(I[B)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a658",
+   "va": "0x3f6b1",
+   "str": "javax/crypto/Cipher"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a690",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a698",
+   "va": "0x40cfe",
+   "str": "(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a6d4",
+   "va": "0x3fecd",
+   "str": "AES/GCM/NoPadding"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a740",
+   "va": "0x4025c",
+   "str": "init"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a748",
+   "va": "0x3f94b",
+   "str": "(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a7b8",
+   "va": "0x40e6e",
+   "str": "updateAAD"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a7c0",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a864",
+   "va": "0x3ffd6",
+   "str": "doFinal"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a86c",
+   "va": "0x3f449",
+   "str": "([B)[B"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a8e8",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a8f0",
+   "va": "0x40398",
+   "str": "([BLjava/lang/String;)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_open",
+   "insn": "0x6a92c",
+   "va": "0x40846",
+   "str": "UTF-8"
+  }
+ ],
+ "Java_com_android_vending_networking_PlaylistCipher_seal": [
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b6f4",
+   "va": "0x3f450",
+   "str": "getBytes"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b6fc",
+   "va": "0x3f98e",
+   "str": "(Ljava/lang/String;)[B"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b738",
+   "va": "0x40846",
+   "str": "UTF-8"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b7bc",
+   "va": "0x3fab8",
+   "str": "javax/crypto/spec/SecretKeySpec"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b7f4",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b7fc",
+   "va": "0x40398",
+   "str": "([BLjava/lang/String;)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b848",
+   "va": "0x3ffd2",
+   "str": "AES"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b8b8",
+   "va": "0x4026b",
+   "str": "javax/crypto/spec/GCMParameterSpec"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b8f0",
+   "va": "0x40641",
+   "str": "<init>"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b8f8",
+   "va": "0x3fec6",
+   "str": "(I[B)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b978",
+   "va": "0x3f6b1",
+   "str": "javax/crypto/Cipher"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b9b0",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b9b8",
+   "va": "0x40cfe",
+   "str": "(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6b9f4",
+   "va": "0x3fecd",
+   "str": "AES/GCM/NoPadding"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6ba60",
+   "va": "0x4025c",
+   "str": "init"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6ba68",
+   "va": "0x3f94b",
+   "str": "(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bad8",
+   "va": "0x40e6e",
+   "str": "updateAAD"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bae0",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bb84",
+   "va": "0x3ffd6",
+   "str": "doFinal"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bb8c",
+   "va": "0x3f449",
+   "str": "([B)[B"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bcc8",
+   "va": "0x40ab0",
+   "str": "android/util/Base64"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bd00",
+   "va": "0x409cb",
+   "str": "encodeToString"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6bd08",
+   "va": "0x3f501",
+   "str": "([BI)Ljava/lang/String;"
+  },
+  {
+   "func": "Java_com_android_vending_networking_PlaylistCipher_seal",
+   "insn": "0x6be30",
+   "va": "0x4011a",
+   "str": "CFP1."
+  }
+ ],
+ "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE": [
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x6806c",
+   "va": "0x40370",
+   "str": "java/security/MessageDigest"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x6808c",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68094",
+   "va": "0x405a1",
+   "str": "(Ljava/lang/String;)Ljava/security/MessageDigest;"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x680b0",
+   "va": "0x3fbfe",
+   "str": "SHA-256"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x680fc",
+   "va": "0x4043d",
+   "str": "update"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68104",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68124",
+   "va": "0x3f335",
+   "str": "digest"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x6812c",
+   "va": "0x40cf9",
+   "str": "()[B"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68560",
+   "va": "0x40370",
+   "str": "java/security/MessageDigest"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x6857c",
+   "va": "0x4038c",
+   "str": "getInstance"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68584",
+   "va": "0x405a1",
+   "str": "(Ljava/lang/String;)Ljava/security/MessageDigest;"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x685a4",
+   "va": "0x3fbfe",
+   "str": "SHA-256"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x685ec",
+   "va": "0x4043d",
+   "str": "update"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x685f4",
+   "va": "0x3f6ab",
+   "str": "([B)V"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x68614",
+   "va": "0x3f335",
+   "str": "digest"
+  },
+  {
+   "func": "_Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+   "insn": "0x6861c",
+   "va": "0x40cf9",
+   "str": "()[B"
+  }
+ ],
+ "JNI_OnLoad": [],
+ "_ZN10AntiTamper10isTamperedEP7_JNIEnvP8_jobject": [],
+ "_ZN15AntiTamperSpace14isLiveTvDeviceEP7_JNIEnvP8_jobject": []
+}

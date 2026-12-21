@@ -1,0 +1,624 @@
+# class Lyy; extends Lim3;  (dex=classes.dex)
+
+.method invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    move-object/from16       v0, v16
+    iget                     v1, v0, Lyy;->p I
+    const-string             v2, "null cannot be cast to non-null type kotlin.collections.List<com.android.vending.models.Channel>"
+    const-class              v3, Lsu;
+    sget-object              v4, Liw3;->a Liw3;
+    const-string             v5, "null cannot be cast to non-null type kotlin.String"
+    const-class              v6, Ljava/lang/String;
+    sget-object              v7, Lx60;->p Lx60;
+    const/4                  v8, 0
+    const/4                  v9, 0
+    iget-object              v10, v0, Lyy;->s Ljava/lang/Object;
+    iget-object              v11, v0, Lyy;->r Ljava/lang/Object;
+    packed-switch            v1, +00004a8h
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lmw3;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lmw3;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    iget-object              v0, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    invoke-static            v0, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/lang/String;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v5, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Ln14;
+    iget-object              v0, v0, Ln14;->j Lki3;
+    check-cast               v11, Ljava/util/List;
+    check-cast               v10, Ljava/util/ArrayList;
+    new-instance             v1, Ljava/util/ArrayList;
+    const/16                 v2, 10
+    invoke-static            v11, v2, Luz;->h(Ljava/lang/Iterable; I)I
+    move-result              v2
+    invoke-direct            v1, v2, Ljava/util/ArrayList;-><init>(I)V
+    invoke-interface         v11, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v2
+    invoke-interface         v2, Ljava/util/Iterator;->hasNext()Z
+    move-result              v3
+    const-string             v5, "All"
+    if-eqz                   v3, +054h
+    invoke-interface         v2, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Lpq0;
+    iget-object              v6, v3, Lpq0;->b Ljava/lang/String;
+    invoke-static            v6, v5, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v5
+    if-eqz                   v5, +007h
+    invoke-virtual           v10, Ljava/util/ArrayList;->size()I
+    move-result              v6
+    goto                     +37h
+    invoke-virtual           v10, Ljava/util/ArrayList;->isEmpty()Z
+    move-result              v6
+    if-eqz                   v6, +004h
+    move                     v6, v8
+    goto                     +2fh
+    invoke-virtual           v10, Ljava/util/ArrayList;->size()I
+    move-result              v6
+    move                     v7, v8
+    move                     v11, v7
+    if-ge                    v11, v6, +027h
+    invoke-virtual           v10, v11, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    move-result-object       v12
+    add-int/lit8             v11, v11, 1
+    check-cast               v12, Lsu;
+    iget-object              v12, v12, Lsu;->i Lvp1;
+    if-eqz                   v12, +005h
+    iget-object              v12, v12, Lvp1;->y Ljava/lang/String;
+    goto                     +2h
+    move-object              v12, v9
+    iget-object              v13, v3, Lpq0;->b Ljava/lang/String;
+    invoke-static            v12, v13, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v12
+    if-eqz                   v12, -018h
+    add-int/lit8             v7, v7, 1
+    if-ltz                   v7, +003h
+    goto                     -1eh
+    new-instance             v0, Ljava/lang/ArithmeticException;
+    const-string             v1, "Count overflow has happened."
+    invoke-direct            v0, v1, Ljava/lang/ArithmeticException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    move                     v6, v7
+    const/4                  v7, 7
+    invoke-static            v3, v6, v5, v7, Lpq0;->a(Lpq0; I Z I)Lpq0;
+    move-result-object       v3
+    invoke-virtual           v1, v3, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto                     -59h
+    new-instance             v2, Ljava/util/ArrayList;
+    invoke-direct            v2, Ljava/util/ArrayList;-><init>()V
+    invoke-virtual           v1, Ljava/util/ArrayList;->size()I
+    move-result              v3
+    if-ge                    v8, v3, +01bh
+    invoke-virtual           v1, v8, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    move-result-object       v6
+    add-int/lit8             v8, v8, 1
+    move-object              v7, v6
+    check-cast               v7, Lpq0;
+    iget-object              v10, v7, Lpq0;->b Ljava/lang/String;
+    invoke-static            v10, v5, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v10
+    if-nez                   v10, +006h
+    iget                     v7, v7, Lpq0;->d I
+    if-lez                   v7, -015h
+    invoke-virtual           v2, v6, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto                     -1ah
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, v9, v2, Lki3;->k(Ljava/lang/Object; Ljava/lang/Object;)Z
+    return-object            v4
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lz04;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lz04;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    sget                     v0, Lel1;->c I
+    invoke-static            v3, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v0
+    invoke-static            v0, Luh2;->n(Lru3;)Lel1;
+    move-result-object       v0
+    invoke-static            v0, Lfy2;->b(Lel1;)Lru3;
+    move-result-object       v0
+    iget-object              v4, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v4, v0, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v3, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, Luh2;->n(Lru3;)Lel1;
+    move-result-object       v1
+    invoke-static            v1, Lfy2;->b(Lel1;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/util/List;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v2, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lgd2;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lgd2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    sget                     v0, Lel1;->c I
+    invoke-static            v3, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v0
+    invoke-static            v0, Luh2;->n(Lru3;)Lel1;
+    move-result-object       v0
+    invoke-static            v0, Lfy2;->b(Lel1;)Lru3;
+    move-result-object       v0
+    iget-object              v4, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v4, v0, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v3, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, Luh2;->n(Lru3;)Lel1;
+    move-result-object       v1
+    invoke-static            v1, Lfy2;->b(Lel1;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/util/List;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v2, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lgd2;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lgd2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    iget-object              v0, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    invoke-static            v0, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/lang/String;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v5, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Loo;
+    invoke-direct            v1, Lvm;-><init>()V
+    new-instance             v2, Lokhttp3/MultipartBody$Builder;
+    const/4                  v3, 1
+    invoke-direct            v2, v9, v3, v9, Lokhttp3/MultipartBody$Builder;-><init>(Ljava/lang/String; I Lhd0;)V
+    iput-object              v2, v1, Loo;->e Lokhttp3/MultipartBody$Builder;
+    new-instance             v2, Lokhttp3/FormBody$Builder;
+    invoke-direct            v2, v9, v3, v9, Lokhttp3/FormBody$Builder;-><init>(Ljava/nio/charset/Charset; I Lhd0;)V
+    iput-object              v2, v1, Loo;->f Lokhttp3/FormBody$Builder;
+    sget-object              v2, Lyx1;->a Lokhttp3/MediaType;
+    iput-object              v2, v1, Loo;->g Lokhttp3/MediaType;
+    sget-object              v2, Lh92;->p Lh92;
+    iput-object              v2, v1, Loo;->h Lh92;
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lx;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    iput-object              v2, v1, Loo;->h Lh92;
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lx;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    iget-object              v0, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    invoke-static            v0, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Loo;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/lang/String;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v5, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lgd2;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lgd2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    const-class              v0, Lev;
+    invoke-static            v0, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    iget-object              v3, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v3, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v2
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v2, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v1
+    invoke-interface         v1, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v1
+    invoke-static            v1, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v1
+    invoke-static            v0, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v0
+    invoke-static            v0, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v0
+    invoke-interface         v1, v0, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Lev;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +9h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    const-string             v1, "null cannot be cast to non-null type com.android.vending.models.ChannelItem"
+    invoke-direct            v0, v1, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lgd2;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lgd2;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    iget-object              v0, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    invoke-static            v0, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/lang/String;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v5, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Llb2;
+    check-cast               v11, Lsr2;
+    check-cast               v10, Ljava/lang/Long;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, v11, v10, Llb2;->d(Lsr2; Ljava/lang/Object;)V
+    return-object            v4
+    iget-object              v0, v0, Lyy;->q Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    invoke-static/range      v17, Luz;->I(Ljava/lang/Object;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v1
+    invoke-static            v1, Lyf2;->q(Lu60;)V
+    new-instance             v1, Lsx3;
+    invoke-direct            v1, Lvm;-><init>()V
+    check-cast               v11, Ljava/lang/String;
+    check-cast               v10, Lr4;
+    invoke-virtual           v1, v11, Lvm;->d(Ljava/lang/String;)V
+    invoke-interface         v0, Lg70;->getCoroutineContext()Lu60;
+    move-result-object       v0
+    invoke-interface         v0, v7, Lu60;->get(Lt60;)Ls60;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Lvm;->c(Ls60;)V
+    invoke-virtual           v1, v9, Lvm;->e(Ljava/lang/Object;)V
+    invoke-virtual           v10, v1, Lr4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    sget-object              v0, Ljf2;->a Landroid/content/Context;
+    iget-object              v0, v1, Lvm;->c Lokhttp3/Request$Builder;
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v2
+    invoke-static            v0, v2, Ln03;->a(Lokhttp3/Request$Builder; Lru3;)V
+    invoke-virtual           v1, Lvm;->a()Lokhttp3/Request;
+    move-result-object       v0
+    iget-object              v1, v1, Lvm;->d Lokhttp3/OkHttpClient;
+    invoke-virtual           v1, v0, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v0
+    invoke-interface         v0, Lokhttp3/Call;->execute()Lokhttp3/Response;
+    move-result-object       v10
+    invoke-virtual           v10, Lokhttp3/Response;->request()Lokhttp3/Request;
+    move-result-object       v0
+    invoke-static            v0, Lme4;->e(Lokhttp3/Request;)Llf2;
+    move-result-object       v0
+    invoke-static            v6, Lfy2;->c(Ljava/lang/Class;)Lru3;
+    move-result-object       v1
+    invoke-static            v1, v8, Ldv3;->a(Lcl1; Z)Ljava/lang/reflect/Type;
+    move-result-object       v1
+    invoke-interface         v0, v1, v10, Llf2;->a(Ljava/lang/reflect/Type; Lokhttp3/Response;)Ljava/lang/Object;
+    move-result-object       v0
+    if-eqz                   v0, +008h
+    check-cast               v0, Ljava/lang/String;
+    return-object            v0
+    move-exception           v0
+    move-object              v12, v0
+    goto                     +7h
+    new-instance             v0, Ljava/lang/NullPointerException;
+    invoke-direct            v0, v5, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+    throw                    v0
+    new-instance             v9, Lcom/drake/net/exception/ConvertException;
+    const/16                 v14, 8
+    const/4                  v15, 0
+    const-string             v11, "An unexpected error occurred in the converter"
+    const/4                  v13, 0
+    invoke-direct/range      v9 ... v15, Lcom/drake/net/exception/ConvertException;-><init>(Lokhttp3/Response; Ljava/lang/String; Ljava/lang/Throwable; Ljava/lang/Object; I Lhd0;)V
+    throw                    v9
+    move-exception           v0
+    throw                    v0
+    move-exception           v0
+    throw                    v0
+    nop                      
+    packed-switch-payload    0 1 2 3 4 5 6 7 8
+    fill-array-data-payload  b';U:\x145\xe5}\x024\x93JA\xc5\xd2)\x17\x16sO\x8f\xfe \xfd\xbd\xcd\x1bb\x93\xd8(\x823iK)\x1f]\xe2' | \x3b\x55\x3a\x14\x35\xe5\x7d\x02\x34\x93\x4a\x41\xc5\xd2\x29\x17\x16\x73\x4f\x8f\xfe\x20\xfd\xbd\xcd\x1b\x62\x93\xd8\x28\x82\x33\x69\x4b\x29\x1f\x5d\xe2
+.end method

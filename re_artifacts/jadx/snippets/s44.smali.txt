@@ -1,0 +1,254 @@
+# class Ls44; extends Landroid/webkit/WebViewClient;  (dex=classes.dex)
+
+.method <init>(Ljava/util/concurrent/atomic/AtomicReference; Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicReference; Lt44; Ljava/util/LinkedHashSet; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean;)V  access=0x10001
+    iput-object              v1, v0, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    iput-object              v2, v0, Ls44;->b Lcs;
+    iput-object              v3, v0, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iput-object              v4, v0, Ls44;->d Landroid/os/Handler;
+    iput-object              v5, v0, Ls44;->e Lij3;
+    iput-object              v6, v0, Ls44;->f Ljava/util/concurrent/atomic/AtomicReference;
+    iput-object              v7, v0, Ls44;->g Lt44;
+    iput-object              v8, v0, Ls44;->h Ljava/util/LinkedHashSet;
+    iput-object              v9, v0, Ls44;->i Ldy2;
+    iput-object              v10, v0, Ls44;->j Lwt1;
+    iput-object              v11, v0, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    invoke-direct            v0, Landroid/webkit/WebViewClient;-><init>()V
+    return-void              
+    fill-array-data-payload  b"\xbf%\x8dI\x97Y\xa99\xb5\xe8\x8b\x99\x11\x83\x91\x92'\x0b\xc0+}P\x80\x10E\x7fDy\x07\x10!z+f?\xbf>\x11Tn=<\x86,3V\xba\xb9\x19\x06\xfb\x136+" | \xbf\x25\x8d\x49\x97\x59\xa9\x39\xb5\xe8\x8b\x99\x11\x83\x91\x92\x27\x0b\xc0\x2b\x7d\x50\x80\x10\x45\x7f\x44\x79\x07\x10\x21\x7a\x2b\x66\x3f\xbf\x3e\x11\x54\x6e\x3d\x3c\x86\x2c\x33\x56\xba\xb9\x19\x06\xfb\x13\x36\x2b
+.end method
+
+.method onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V  access=0x11
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v10, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +022h
+    invoke-static            v10, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +01ch
+    iget-object              v9, v8, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-virtual           v9, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+    move-result-object       v9
+    move-object              v7, v9
+    check-cast               v7, Ljava/util/Map;
+    iget-object              v0, v8, Ls44;->b Lcs;
+    iget-object              v1, v8, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v2, v8, Ls44;->d Landroid/os/Handler;
+    iget-object              v3, v8, Ls44;->e Lij3;
+    iget-object              v4, v8, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v5, v8, Ls44;->i Ldy2;
+    move-object              v6, v10
+    invoke-static/range      v0 ... v7, Lx44;->a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V
+    return-void              
+    move-object              v6, v10
+    invoke-super             v8, v9, v6, Landroid/webkit/WebViewClient;->onLoadResource(Landroid/webkit/WebView; Ljava/lang/String;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b's\xfcWP8\xfb\xb3G\xe2}\x06\x00' | \x73\xfc\x57\x50\x38\xfb\xb3\x47\xe2\x7d\x06\x00
+.end method
+
+.method onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V  access=0x11
+    move-object/from16       v0, v29
+    invoke-virtual/range     v30, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual/range     v31, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-super/range       v29 ... v31, Landroid/webkit/WebViewClient;->onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V
+    new-instance             v1, Lr44;
+    const/4                  v14, 0
+    iget-object              v2, v0, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v4, v0, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    iget-object              v5, v0, Ls44;->f Ljava/util/concurrent/atomic/AtomicReference;
+    iget-object              v6, v0, Ls44;->d Landroid/os/Handler;
+    iget-object              v7, v0, Ls44;->g Lt44;
+    iget-object              v8, v0, Ls44;->h Ljava/util/LinkedHashSet;
+    iget-object              v9, v0, Ls44;->b Lcs;
+    iget-object              v10, v0, Ls44;->e Lij3;
+    iget-object              v11, v0, Ls44;->i Ldy2;
+    iget-object              v12, v0, Ls44;->j Lwt1;
+    iget-object              v13, v0, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    move-object/from16       v3, v30
+    invoke-direct/range      v1 ... v14, Lr44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/webkit/WebView; Ljava/util/concurrent/atomic/AtomicReference; Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; I)V
+    move-object/from16       v18, v4
+    move-object/from16       v19, v5
+    move-object/from16       v21, v7
+    move-object/from16       v22, v8
+    move-object/from16       v23, v9
+    move-object/from16       v25, v11
+    move-object/from16       v26, v12
+    move-object/from16       v27, v13
+    const-wide/16            v3, 0
+    invoke-virtual           v6, v1, v3, v4, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    new-instance             v1, Lu51;
+    const/16                 v3, 17
+    move-object/from16       v4, v30
+    invoke-direct            v1, v3, v2, v4, Lu51;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    const-wide/16            v7, 800
+    invoke-virtual           v6, v1, v7, v8, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    new-instance             v15, Lr44;
+    iget-object              v1, v0, Ls44;->e Lij3;
+    const/16                 v28, 1
+    move-object/from16       v24, v1
+    move-object/from16       v16, v2
+    move-object/from16       v17, v4
+    move-object/from16       v20, v6
+    invoke-direct/range      v15 ... v28, Lr44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/webkit/WebView; Ljava/util/concurrent/atomic/AtomicReference; Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; I)V
+    const-wide/16            v1, 1400
+    invoke-virtual           v6, v15, v1, v2, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    new-instance             v15, Lr44;
+    iget-object              v1, v0, Ls44;->e Lij3;
+    const/16                 v28, 2
+    move-object/from16       v17, v30
+    move-object/from16       v24, v1
+    invoke-direct/range      v15 ... v28, Lr44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/webkit/WebView; Ljava/util/concurrent/atomic/AtomicReference; Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; I)V
+    const-wide/16            v1, 3000
+    invoke-virtual           v6, v15, v1, v2, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    new-instance             v15, Lr44;
+    iget-object              v1, v0, Ls44;->e Lij3;
+    const/16                 v28, 3
+    move-object/from16       v24, v1
+    invoke-direct/range      v15 ... v28, Lr44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/webkit/WebView; Ljava/util/concurrent/atomic/AtomicReference; Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; I)V
+    const-wide/16            v1, 6000
+    invoke-virtual           v6, v15, v1, v2, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    new-instance             v15, Lr44;
+    iget-object              v0, v0, Ls44;->e Lij3;
+    const/16                 v28, 4
+    move-object/from16       v24, v0
+    invoke-direct/range      v15 ... v28, Lr44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/webkit/WebView; Ljava/util/concurrent/atomic/AtomicReference; Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; I)V
+    const-wide/16            v0, 8000
+    invoke-virtual           v6, v15, v0, v1, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    return-void              
+    nop                      
+    fill-array-data-payload  b'8\x93\x07<\x03[\x87KYd\x11*\xc3\xc1#\x99DL\xb2\xe9\x01\xe9\t\xcfI\x9c/\xdd\xbbV\x14C6g|i\xba\x13;\xc1\xe3\xe3Sj\xe6\x83t\xe8\xa7\x05TY' | \x38\x93\x07\x3c\x03\x5b\x87\x4b\x59\x64\x11\x2a\xc3\xc1\x23\x99\x44\x4c\xb2\xe9\x01\xe9\x09\xcf\x49\x9c\x2f\xdd\xbb\x56\x14\x43\x36\x67\x7c\x69\xba\x13\x3b\xc1\xe3\xe3\x53\x6a\xe6\x83\x74\xe8\xa7\x05\x54\x59
+.end method
+
+.method onReceivedSslError(Landroid/webkit/WebView; Landroid/webkit/SslErrorHandler; Landroid/net/http/SslError;)V  access=0x11
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v2, Landroid/webkit/SslErrorHandler;->cancel()V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xb7c\x8a_\x8f\xe8\xefF\x81\xc8r_\xed^\x07mA\xa0\xe9\x83\xa1\xc5\x8e`\xf0Y\x87\xcc\r=ar\xcb\x0f\xed\x88\xc8b\x82\x00' | \xb7\x63\x8a\x5f\x8f\xe8\xef\x46\x81\xc8\x72\x5f\xed\x5e\x07\x6d\x41\xa0\xe9\x83\xa1\xc5\x8e\x60\xf0\x59\x87\xcc\x0d\x3d\x61\x72\xcb\x0f\xed\x88\xc8\x62\x82\x00
+.end method
+
+.method shouldInterceptRequest(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;  access=0x11
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v10, Landroid/webkit/WebResourceRequest;->getRequestHeaders()Ljava/util/Map;
+    move-result-object       v7
+    invoke-interface         v10, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
+    move-result-object       v0
+    invoke-virtual           v0, Landroid/net/Uri;->toString()Ljava/lang/String;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v6, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +01ch
+    invoke-static            v6, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +016h
+    iget-object              v0, v8, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-virtual           v0, v7, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    iget-object              v4, v8, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v5, v8, Ls44;->i Ldy2;
+    iget-object              v0, v8, Ls44;->b Lcs;
+    iget-object              v1, v8, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v2, v8, Ls44;->d Landroid/os/Handler;
+    iget-object              v3, v8, Ls44;->e Lij3;
+    invoke-static/range      v0 ... v7, Lx44;->a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V
+    invoke-static            v6, Lx44;->g(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +014h
+    new-instance             v8, Landroid/webkit/WebResourceResponse;
+    new-instance             v9, Ljava/io/ByteArrayInputStream;
+    const/4                  v10, 0
+    new-array                v10, v10, [B
+    invoke-direct            v9, v10, Ljava/io/ByteArrayInputStream;-><init>([B)V
+    const-string             v10, "text/plain"
+    const-string             v0, "utf-8"
+    invoke-direct            v8, v10, v0, v9, Landroid/webkit/WebResourceResponse;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/io/InputStream;)V
+    return-object            v8
+    invoke-super             v8, v9, v10, Landroid/webkit/WebViewClient;->shouldInterceptRequest(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+    move-result-object       v8
+    return-object            v8
+    fill-array-data-payload  b'\x82"tnd\xfcI\xd8Hy' | \x82\x22\x74\x6e\x64\xfc\x49\xd8\x48\x79
+.end method
+
+.method shouldOverrideUrlLoading(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Z  access=0x11
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v10, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
+    move-result-object       v9
+    invoke-virtual           v9, Landroid/net/Uri;->toString()Ljava/lang/String;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v6, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v9
+    const/4                  v10, 1
+    if-eqz                   v9, +021h
+    invoke-static            v6, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v9
+    if-eqz                   v9, +01bh
+    iget-object              v9, v8, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-virtual           v9, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+    move-result-object       v9
+    move-object              v7, v9
+    check-cast               v7, Ljava/util/Map;
+    iget-object              v0, v8, Ls44;->b Lcs;
+    iget-object              v1, v8, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v2, v8, Ls44;->d Landroid/os/Handler;
+    iget-object              v3, v8, Ls44;->e Lij3;
+    iget-object              v4, v8, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v5, v8, Ls44;->i Ldy2;
+    invoke-static/range      v0 ... v7, Lx44;->a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V
+    return                   v10
+    invoke-static            v6, Lx44;->j(Ljava/lang/String;)Z
+    move-result              v8
+    if-eqz                   v8, +00bh
+    invoke-static            v6, Lx44;->g(Ljava/lang/String;)Z
+    move-result              v8
+    if-eqz                   v8, +003h
+    goto                     +3h
+    const/4                  v8, 0
+    return                   v8
+    return                   v10
+    nop                      
+    fill-array-data-payload  b']\x17K)\xd1\xbb\xbe\x17\x9c\x8dX\xfd\x1b\xf5\xee2A\x0b' | \x5d\x17\x4b\x29\xd1\xbb\xbe\x17\x9c\x8d\x58\xfd\x1b\xf5\xee\x32\x41\x0b
+.end method
+
+.method shouldOverrideUrlLoading(Landroid/webkit/WebView; Ljava/lang/String;)Z  access=0x11
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v11, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v11, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v10
+    const/4                  v0, 1
+    if-eqz                   v10, +022h
+    invoke-static            v11, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v10
+    if-eqz                   v10, +01ch
+    iget-object              v10, v9, Ls44;->a Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-virtual           v10, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+    move-result-object       v10
+    move-object              v8, v10
+    check-cast               v8, Ljava/util/Map;
+    iget-object              v1, v9, Ls44;->b Lcs;
+    iget-object              v2, v9, Ls44;->c Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v3, v9, Ls44;->d Landroid/os/Handler;
+    iget-object              v4, v9, Ls44;->e Lij3;
+    iget-object              v5, v9, Ls44;->k Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object              v6, v9, Ls44;->i Ldy2;
+    move-object              v7, v11
+    invoke-static/range      v1 ... v8, Lx44;->a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V
+    return                   v0
+    move-object              v7, v11
+    invoke-static            v7, Lx44;->j(Ljava/lang/String;)Z
+    move-result              v9
+    if-eqz                   v9, +00bh
+    invoke-static            v7, Lx44;->g(Ljava/lang/String;)Z
+    move-result              v9
+    if-eqz                   v9, +003h
+    goto                     +3h
+    const/4                  v9, 0
+    return                   v9
+    return                   v0
+    fill-array-data-payload  b'\xb8\xab0]\xf1\xd7\x95Ht8J\x81|(fC\xba\x13\xf6\x92}%\xfd\x18{N\xb33\xb0\x19\x1d\x13\x8b\xf5\xbe^\x82\xc8+\xaf\xf9D' | \xb8\xab\x30\x5d\xf1\xd7\x95\x48\x74\x38\x4a\x81\x7c\x28\x66\x43\xba\x13\xf6\x92\x7d\x25\xfd\x18\x7b\x4e\xb3\x33\xb0\x19\x1d\x13\x8b\xf5\xbe\x5e\x82\xc8\x2b\xaf\xf9\x44
+.end method

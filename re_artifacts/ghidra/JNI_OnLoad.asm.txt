@@ -1,0 +1,7 @@
+# JNI_OnLoad  va=0x67ee8 size=24 fileoff=0x67ee8
+0x067ee8: mov      x8, x0                                     
+0x067eec: mov      w0, #6                                     
+0x067ef0: adrp     x9, #0xe8000                               
+0x067ef4: movk     w0, #1, lsl #16                            
+0x067ef8: str      x8, [x9, #0x48]                            
+0x067efc: ret                                                 

@@ -1,0 +1,5 @@
+# sub_63500 va=0x63500 size=16
+0x063500: bti      c                                          
+0x063504: nop                                                 
+0x063508: adr      x0, #0xda790                               
+0x06350c: b        #0xd4ee0                                   

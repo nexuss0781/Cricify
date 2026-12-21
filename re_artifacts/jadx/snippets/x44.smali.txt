@@ -1,0 +1,911 @@
+# class Lx44; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    const-string             v4, "popcash.net"
+    const-string             v5, "propellerads.com"
+    const-string             v0, "doubleclick.net"
+    const-string             v1, "googlesyndication.com"
+    const-string             v2, "googleadservices.com"
+    const-string             v3, "popads.net"
+    filled-new-array/range   v0 ... v5, [Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v0, Lqe;->c0([Ljava/lang/Object;)Ljava/util/Set;
+    move-result-object       v0
+    sput-object              v0, Lx44;->a Ljava/util/Set;
+    const-string             v0, "(function() {
+    var urls = [];
+
+    // 1. HTML5 <video> / <source> — currentSrc is what is actually loaded/playing
+    try {
+        var els = document.querySelectorAll('video, source');
+        for (var i = 0; i < els.length; i++) {
+            var s = els[i].currentSrc || els[i].src || els[i].getAttribute('src') || '';
+            if (s && s.indexOf('http') === 0) urls.push(s);
+        }
+    } catch(e) {}
+
+    // 2. Regex scan of full page HTML — catches quoted stream URLs in any JS config
+    try {
+        var html = document.documentElement.innerHTML;
+        // Standard stream extensions
+        var re1 = /["'`](https?:\/\/[^"'`\s<>\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^"'`\s<>\\]*)?)/gi;
+        var m;
+        while ((m = re1.exec(html)) !== null) urls.push(m[1]);
+        // PHP URLs with stream extension in query string (e.g. stream.php?file=live.m3u8)
+        var re2 = /["'`](https?:\/\/[^"'`\s<>\\]+\.php\?[^"'`\s<>\\]*(?:m3u8|mpd)[^"'`\s<>\\]*)/gi;
+        while ((m = re2.exec(html)) !== null) urls.push(m[1]);
+        // .loadSource('url') / .load('url') call site patterns
+        var re3 = /\.(?:loadSource|load|setSource|setSrc)\s*\(\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;
+        while ((m = re3.exec(html)) !== null) urls.push(m[1]);
+        // JSON "file":"url" / "src":"url" / "source":"url" / "url":"url" / "hls":"url"
+        var re4 = /["'](?:file|src|source|hls|dash|url)["']\s*:\s*["'`](https?:\/\/[^"'`\s<>\\]+)/gi;
+        while ((m = re4.exec(html)) !== null) urls.push(m[1]);
+    } catch(e) {}
+
+    // 3. JW Player API
+    try {
+        if (typeof jwplayer !== 'undefined') {
+            var jw = jwplayer();
+            if (jw && typeof jw.getPlaylistItem === 'function') {
+                var item = jw.getPlaylistItem();
+                if (item) {
+                    if (item.file) urls.push(item.file);
+                    var srcs = item.sources || [];
+                    for (var j = 0; j < srcs.length; j++) {
+                        if (srcs[j].file) urls.push(srcs[j].file);
+                    }
+                }
+            }
+        }
+    } catch(e) {}
+
+    // 4. Video.js API
+    try {
+        if (typeof videojs !== 'undefined') {
+            var vplayers = videojs.getPlayers() || {};
+            for (var k in vplayers) {
+                var vp = vplayers[k];
+                if (!vp) continue;
+                if (typeof vp.currentSrc === 'function') {
+                    var cs = vp.currentSrc();
+                    if (cs) urls.push(cs);
+                }
+                var optSrcs = (vp.options_ || {}).sources || [];
+                for (var l = 0; l < optSrcs.length; l++) {
+                    if (optSrcs[l].src) urls.push(optSrcs[l].src);
+                }
+            }
+        }
+    } catch(e) {}
+
+    // 5. HLS.js instance globals
+    try {
+        var hlsCandidates = ['_hls', 'hls', 'HLS', 'hlsInstance', 'hlsPlayer'];
+        for (var h = 0; h < hlsCandidates.length; h++) {
+            var hi = window[hlsCandidates[h]];
+            if (hi && hi.url) { urls.push(hi.url); break; }
+        }
+    } catch(e) {}
+
+    // 6. Clappr
+    try {
+        var cCandidates = ['_clapprPlayer', 'clapprPlayer', 'clappr'];
+        for (var c = 0; c < cCandidates.length; c++) {
+            var cp = window[cCandidates[c]];
+            if (!cp) continue;
+            var opts = cp.options || {};
+            var csrc = opts.source || (opts.sources && opts.sources[0]) || '';
+            if (csrc && typeof csrc === 'string') { urls.push(csrc); break; }
+        }
+    } catch(e) {}
+
+    // 7. DPlayer
+    try {
+        var dpCandidates = ['dp', 'dplayer', 'DPlayer', '_dplayer'];
+        for (var d = 0; d < dpCandidates.length; d++) {
+            var dp = window[dpCandidates[d]];
+            if (dp && dp.options && dp.options.video && dp.options.video.url) {
+                urls.push(dp.options.video.url); break;
+            }
+        }
+    } catch(e) {}
+
+    // 8. Shaka Player
+    try {
+        var shaka = window.shakaPlayer || window.player;
+        if (shaka && typeof shaka.getAssetUri === 'function') {
+            var uri = shaka.getAssetUri();
+            if (uri) urls.push(uri);
+        }
+    } catch(e) {}
+
+    // 9. Bitmovin
+    try {
+        var bCandidates = ['bitmovinplayer', 'bitmovin', 'bitmovinPlayer'];
+        for (var b = 0; b < bCandidates.length; b++) {
+            var bp = window[bCandidates[b]];
+            if (!bp) continue;
+            var bSrc = typeof bp.getSource === 'function' ? bp.getSource() : null;
+            if (bSrc) {
+                if (bSrc.hls) { urls.push(bSrc.hls); break; }
+                if (bSrc.dash) { urls.push(bSrc.dash); break; }
+            }
+        }
+    } catch(e) {}
+
+    // 10. Generic window.player / window.videoPlayer catch-all
+    try {
+        var generic = ['player', 'videoPlayer', 'Player', 'streamPlayer', 'myPlayer'];
+        for (var g = 0; g < generic.length; g++) {
+            var gp = window[generic[g]];
+            if (!gp) continue;
+            var gs = gp.source || gp.src
+                     || (typeof gp.currentSrc === 'function' && gp.currentSrc())
+                     || (typeof gp.getPlaybackURL === 'function' && gp.getPlaybackURL());
+            if (gs && typeof gs === 'string' && gs.indexOf('http') === 0) { urls.push(gs); break; }
+        }
+    } catch(e) {}
+
+    // Filter: first URL matching a recognised stream pattern
+    var manifestRe = /https?:\/\/.{4,}\.(?:m3u8|mpd)(\?|&|$|#)/i;
+    var directRe = /https?:\/\/.{4,}\.(?:mp4|webm|mkv)(\?|&|$|#)/i;
+    var phpRe    = /https?:\/\/.+\.php\?.*(?:m3u8|mpd)/i;
+    var direct = '';
+    for (var f = 0; f < urls.length; f++) {
+        var u = (urls[f] || '').trim().replace(/\\/g, '');
+        if (!u) continue;
+        if (manifestRe.test(u) || phpRe.test(u)) return u;
+        if (!direct && directRe.test(u)) direct = u;
+    }
+    return direct;
+})()"
+    sput-object              v0, Lx44;->b Ljava/lang/String;
+    const-string             v0, "(function() {
+    function fireClick(el) {
+        if (!el) return;
+        try { el.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new PointerEvent('pointerup',   {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('mousedown',     {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('mouseup',       {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.dispatchEvent(new MouseEvent('click',         {bubbles:true, cancelable:true})); } catch(e) {}
+        try { el.click(); } catch(e) {}
+    }
+
+    // 1. Direct video.play() — works when gesture requirement is on <video> itself
+    var videos = document.querySelectorAll('video');
+    for (var i = 0; i < videos.length; i++) {
+        try { videos[i].muted = true; videos[i].play(); } catch(e) {}
+        fireClick(videos[i]);
+    }
+
+    // 2. Play-button selectors (ordered: specific → generic)
+    //    Covers: JW Player, Video.js, Plyr, DPlayer, Flowplayer, Clappr,
+    //            Prism, custom overlays, Font Awesome / Ionicons play icons
+    var selectors = [
+        // JW Player
+        '.jw-icon-display', '.jw-display-icon-display', '.jwplayer .jw-icon-rewind',
+        // Video.js
+        '.vjs-big-play-button', '.vjs-play-control',
+        // Plyr
+        '.plyr__control--overlaid', '.plyr [data-plyr="play"]',
+        // Flowplayer
+        '.fp-play', '.fp-toggle',
+        // DPlayer
+        '.dplayer-play-icon', '.dplayer-play',
+        // Prism (Naver)
+        '.prism-big-play-btn',
+        // Bitmovin
+        '.bmpui-ui-hugeplaybacktogglebutton',
+        // Generic custom overlays
+        '.play-btn', '.play-button', '.btn-play', '.playBtn', '.play_btn',
+        '.big-play-btn', '.bigPlayBtn', '.bigPlay', '.big-play',
+        '.play-overlay', '.video-overlay', '.player-overlay', '.stream-overlay',
+        '.overlay-play', '.poster-play', '.thumb-play',
+        // Attribute-based
+        '[data-action="play"]', '[aria-label="Play"]', '[title="Play"]',
+        '[class*="play-btn"]', '[class*="playBtn"]', '[class*="play_btn"]',
+        '[class*="PlayBtn"]', '[class*="play-button"]', '[class*="PlayButton"]',
+        // Icon fonts
+        'i.fa-play', 'i.ion-play', 'i.material-icons',
+        // Broad fallback
+        'button[class*="play"]', 'span[class*="play"]',
+        'div[class*="play"]',   'a[class*="play"]'
+    ];
+
+    var clicked = false;
+    for (var j = 0; j < selectors.length; j++) {
+        try {
+            var found = document.querySelectorAll(selectors[j]);
+            for (var k = 0; k < found.length; k++) {
+                var el = found[k];
+                // Only interact with visible elements
+                if (el && (el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)) {
+                    fireClick(el);
+                    clicked = true;
+                }
+            }
+        } catch(e) {}
+        if (clicked) break;
+    }
+
+    // 3. Player library .play() calls
+    try { if (typeof jwplayer !== 'undefined') jwplayer().play(); } catch(e) {}
+    try {
+        if (typeof videojs !== 'undefined') {
+            var vps = videojs.getPlayers() || {};
+            for (var vk in vps) { try { if (vps[vk]) vps[vk].play(); } catch(e) {} }
+        }
+    } catch(e) {}
+    try { if (window.player   && typeof window.player.play   === 'function') window.player.play();   } catch(e) {}
+    try { if (window._player  && typeof window._player.play  === 'function') window._player.play();  } catch(e) {}
+    try { if (window.dp       && typeof window.dp.play       === 'function') window.dp.play();       } catch(e) {}
+    try { if (window.flowplayer && typeof window.flowplayer().play === 'function') window.flowplayer().play(); } catch(e) {}
+
+    return clicked;
+})()"
+    sput-object              v0, Lx44;->c Ljava/lang/String;
+    const-string             v0, "(function() {
+    var streamRe = /https?:\/\/[^\s"'<>`\\]{6,}\.(?:m3u8|mpd|mp4|webm|mkv)(?:\?[^\s"'<>`\\]*)?/gi;
+    var phpRe    = /https?:\/\/[^\s"'<>`\\]+\.php\?[^\s"'<>`\\]*(?:m3u8|mpd)[^\s"'<>`\\]*/gi;
+    var httpRe   = /https?:\/\/[^\s"'<>`\\]{10,}/gi;
+    var streamTest = /\.(?:m3u8|mpd|mp4|webm|mkv)(\?|&|$|#)/i;
+    var manifestTest = /\.(?:m3u8|mpd)(\?|&|$|#)/i;
+    var phpTest    = /\.php\?.*(?:m3u8|mpd)/i;
+    var urls = [];
+    var fallback = [];
+
+    function addIfStream(u) {
+        u = (u || '').trim().replace(/\\/g, '').replace(/\\u0026/g, '&');
+        if (!u || u.indexOf('http') !== 0) return;
+        if (streamTest.test(u) || phpTest.test(u)) urls.push(u);
+    }
+
+    // 1. Raw <script> textContent — looser than innerHTML (no HTML entity encoding)
+    try {
+        var scripts = document.querySelectorAll('script:not([src])');
+        for (var i = 0; i < scripts.length; i++) {
+            var txt = scripts[i].textContent || '';
+            var m;
+            // Reset regex state before each use
+            streamRe.lastIndex = 0; phpRe.lastIndex = 0;
+            while ((m = streamRe.exec(txt)) !== null) addIfStream(m[0]);
+            while ((m = phpRe.exec(txt))    !== null) addIfStream(m[0]);
+            if (urls.length > 0) break;
+        }
+    } catch(e) {}
+
+    // 2. base64 candidate decoding — many embed sites encode the stream URL
+    if (urls.length === 0) {
+        try {
+            var html = document.documentElement.innerHTML;
+            // Look for base64 strings ≥30 chars (long enough to encode a URL)
+            var b64Re = /["'`]([A-Za-z0-9+\/]{30,}={0,2})["'`]/g;
+            var bm;
+            while ((bm = b64Re.exec(html)) !== null) {
+                try {
+                    var decoded = atob(bm[1]);
+                    if (decoded.indexOf('http') === 0) {
+                        streamRe.lastIndex = 0;
+                        var dm = streamRe.exec(decoded);
+                        if (dm) { addIfStream(dm[0]); if (urls.length > 0) break; }
+                    }
+                } catch(ignore) {}
+            }
+        } catch(e) {}
+    }
+
+    // 3. OG / Twitter / schema.org <meta> video tags
+    if (urls.length === 0) {
+        try {
+            var metaSelectors = [
+                'meta[property="og:video:secure_url"]',
+                'meta[property="og:video:url"]',
+                'meta[property="og:video"]',
+                'meta[name="twitter:player:stream"]',
+                'meta[name="twitter:player"]',
+                'meta[itemprop="contentUrl"]',
+                'meta[itemprop="embedUrl"]'
+            ];
+            for (var mi = 0; mi < metaSelectors.length; mi++) {
+                var meta = document.querySelector(metaSelectors[mi]);
+                if (meta) {
+                    var mc = meta.getAttribute('content') || '';
+                    if (mc.indexOf('http') === 0) {
+                        if (streamTest.test(mc) || phpTest.test(mc)) { urls.push(mc); break; }
+                        else fallback.push(mc);
+                    }
+                }
+            }
+        } catch(e) {}
+    }
+
+    // 4. data-* attributes — data-src, data-source, data-file, data-url, data-hls, data-m3u8
+    if (urls.length === 0) {
+        try {
+            var dataAttrSel = [
+                '[data-src]','[data-source]','[data-file]','[data-url]',
+                '[data-hls]','[data-m3u8]','[data-stream]','[data-video]',
+                '[data-mp4]','[data-dash]','[data-mpd]'
+            ];
+            for (var di = 0; di < dataAttrSel.length; di++) {
+                var datEls = document.querySelectorAll(dataAttrSel[di]);
+                for (var dk = 0; dk < datEls.length; dk++) {
+                    var dv = datEls[dk].dataset.src || datEls[dk].dataset.source
+                           || datEls[dk].dataset.file || datEls[dk].dataset.url
+                           || datEls[dk].dataset.hls  || datEls[dk].dataset.m3u8
+                           || datEls[dk].dataset.stream || datEls[dk].dataset.video
+                           || datEls[dk].dataset.mp4 || datEls[dk].dataset.dash
+                           || datEls[dk].dataset.mpd || '';
+                    if (dv && dv.indexOf('http') === 0) {
+                        addIfStream(dv);
+                        if (urls.length > 0) break;
+                    }
+                }
+                if (urls.length > 0) break;
+            }
+        } catch(e) {}
+    }
+
+    // 5. JSON blobs — <script type="application/json"> and JSON.parse-able inline scripts
+    if (urls.length === 0) {
+        try {
+            function walkJson(obj, depth) {
+                if (!obj || depth > 6) return;
+                if (typeof obj === 'string') { addIfStream(obj); return; }
+                if (Array.isArray(obj)) {
+                    for (var ai = 0; ai < obj.length; ai++) walkJson(obj[ai], depth + 1);
+                } else if (typeof obj === 'object') {
+                    var watchKeys = ['src','source','sources','file','files','url','hls',
+                                     'dash','mpd','m3u8','stream','video','playback_url',
+                                     'contentUrl','embedUrl','mediaUrl'];
+                    for (var wk = 0; wk < watchKeys.length; wk++) {
+                        if (obj[watchKeys[wk]]) walkJson(obj[watchKeys[wk]], depth + 1);
+                    }
+                    // Also walk all keys shallowly for unknown schemas
+                    if (depth < 2) {
+                        for (var k in obj) walkJson(obj[k], depth + 1);
+                    }
+                }
+            }
+            var jsonScripts = document.querySelectorAll(
+                'script[type="application/json"], script[type="application/ld+json"]'
+            );
+            for (var ji = 0; ji < jsonScripts.length; ji++) {
+                try {
+                    walkJson(JSON.parse(jsonScripts[ji].textContent), 0);
+                } catch(je) {}
+                if (urls.length > 0) break;
+            }
+        } catch(e) {}
+    }
+
+    // 6. <iframe> / <embed> src — nested embed fallback
+    if (urls.length === 0) {
+        try {
+            var embeds = document.querySelectorAll('iframe[src], embed[src], frame[src]');
+            for (var ei = 0; ei < embeds.length; ei++) {
+                var esrc = embeds[ei].src || embeds[ei].getAttribute('src') || '';
+                if (esrc && esrc.indexOf('http') === 0
+                        && esrc.indexOf(window.location.hostname) === -1) {
+                    fallback.push(esrc); break;
+                }
+            }
+        } catch(e) {}
+    }
+
+    if (urls.length > 0) {
+        for (var ui = 0; ui < urls.length; ui++) {
+            if (manifestTest.test(urls[ui]) || phpTest.test(urls[ui])) return urls[ui];
+        }
+        return urls[0];
+    }
+    if (fallback.length > 0) return fallback[0];
+    return '';
+})()"
+    sput-object              v0, Lx44;->d Ljava/lang/String;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'@>Ms;r\xc0`2\x18\x13\xf0\xb6\xcd\xc2\xd9\x93\x12eb*7\x0f\xd4\x18\t\xd1\xb9\xaa\xd6\x9f\x19\x18*\x1f\xe2\x05\x0cUbtc' | \x40\x3e\x4d\x73\x3b\x72\xc0\x60\x32\x18\x13\xf0\xb6\xcd\xc2\xd9\x93\x12\x65\x62\x2a\x37\x0f\xd4\x18\x09\xd1\xb9\xaa\xd6\x9f\x19\x18\x2a\x1f\xe2\x05\x0c\x55\x62\x74\x63
+.end method
+
+.method a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V  access=0x19
+    invoke-virtual           v2, Lcs;->s()Ljava/lang/Object;
+    move-result-object       v0
+    instance-of              v0, v0, Lmh2;
+    if-eqz                   v0, +024h
+    const/4                  v0, 0
+    const/4                  v1, 1
+    invoke-virtual           v3, v0, v1, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(Z Z)Z
+    move-result              v3
+    if-eqz                   v3, +01ch
+    new-instance             v3, Lu44;
+    invoke-direct            v3, v6, v4, v7, v1, Lu44;-><init>(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Ldy2; I)V
+    invoke-virtual           v4, v3, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    if-nez                   v9, +004h
+    iget-object              v9, v5, Lij3;->e Ljava/util/Map;
+    move-object              v4, v8
+    move-object              v7, v9
+    const/16                 v8, 234
+    move-object              v3, v5
+    const/4                  v5, 0
+    const/4                  v6, 0
+    invoke-static/range      v3 ... v8, Lij3;->a(Lij3; Ljava/lang/String; Ljava/lang/String; I Ljava/util/Map; I)Lij3;
+    move-result-object       v3
+    invoke-virtual           v2, v3, Lcs;->resumeWith(Ljava/lang/Object;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b"\x90\xfa_)>\xd33&\xdd\xb4\x16r+\x9b\xf8\xc5p\xb1X.ci\xb31f=\xe5\x08:Od\xfc\xc2k#\xf3E]5]\xcc\xd1#\xe5\xd7\xcfT'\x8c\x84V\x97\xa1\xfc\xb7^\xa8w\xa0M<\x83\x88U\x84\x00" | \x90\xfa\x5f\x29\x3e\xd3\x33\x26\xdd\xb4\x16\x72\x2b\x9b\xf8\xc5\x70\xb1\x58\x2e\x63\x69\xb3\x31\x66\x3d\xe5\x08\x3a\x4f\x64\xfc\xc2\x6b\x23\xf3\x45\x5d\x35\x5d\xcc\xd1\x23\xe5\xd7\xcf\x54\x27\x8c\x84\x56\x97\xa1\xfc\xb7\x5e\xa8\x77\xa0\x4d\x3c\x83\x88\x55\x84\x00
+.end method
+
+.method b(Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Ldy2;)V  access=0x19
+    const/4                  v0, 0
+    const/4                  v1, 1
+    invoke-virtual           v2, v0, v1, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(Z Z)Z
+    move-result              v2
+    if-nez                   v2, +003h
+    return-void              
+    const/4                  v2, 0
+    invoke-virtual           v3, v2, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+    iget-object              v3, v4, Ldy2;->p Ljava/lang/Object;
+    const-string             v0, "webView"
+    if-eqz                   v3, +036h
+    check-cast               v3, Landroid/webkit/WebView;
+    invoke-virtual           v3, Landroid/webkit/WebView;->stopLoading()V
+    iget-object              v3, v4, Ldy2;->p Ljava/lang/Object;
+    if-eqz                   v3, +029h
+    check-cast               v3, Landroid/webkit/WebView;
+    const-string             v1, "about:blank"
+    invoke-virtual           v3, v1, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
+    iget-object              v3, v4, Ldy2;->p Ljava/lang/Object;
+    if-eqz                   v3, +01ah
+    check-cast               v3, Landroid/webkit/WebView;
+    new-instance             v1, Landroid/webkit/WebViewClient;
+    invoke-direct            v1, Landroid/webkit/WebViewClient;-><init>()V
+    invoke-virtual           v3, v1, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+    iget-object              v3, v4, Ldy2;->p Ljava/lang/Object;
+    if-eqz                   v3, +008h
+    check-cast               v3, Landroid/webkit/WebView;
+    invoke-virtual           v3, Landroid/webkit/WebView;->destroy()V
+    return-void              
+    invoke-static            v0, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v2
+    invoke-static            v0, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v2
+    invoke-static            v0, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v2
+    invoke-static            v0, Lgh1;->c0(Ljava/lang/String;)V
+    throw                    v2
+    nop                      
+    fill-array-data-payload  b'e\x95\x12\x11\xe4\xd4:F\x12\x84\xa4bq\xeb\x12?\x96.\xf0\x1a!S\xed\x15\x07Z\x9a\xaaU\x84\x01\xc2\x1a\xd7\xa8\x13\x08\x7f\x9e\xe6\x08\x16\x95F5_T\xc8\xd8W\xf5\xab\x1c\xb5\\\xf7\xe7\x80\x1f\xce\x01\x8eW4\xc8\xda7\xca\xcc\x98s!b\xf8\x135\xfeb\x1e\x13\x81\xa2WA\x83\x11C\xf6y*Q\xb8|\x89\xa0\x9fBB[+HK' | \x65\x95\x12\x11\xe4\xd4\x3a\x46\x12\x84\xa4\x62\x71\xeb\x12\x3f\x96\x2e\xf0\x1a\x21\x53\xed\x15\x07\x5a\x9a\xaa\x55\x84\x01\xc2\x1a\xd7\xa8\x13\x08\x7f\x9e\xe6\x08\x16\x95\x46\x35\x5f\x54\xc8\xd8\x57\xf5\xab\x1c\xb5\x5c\xf7\xe7\x80\x1f\xce\x01\x8e\x57\x34\xc8\xda\x37\xca\xcc\x98\x73\x21\x62\xf8\x13\x35\xfe\x62\x1e\x13\x81\xa2\x57\x41\x83\x11\x43\xf6\x79\x2a\x51\xb8\x7c\x89\xa0\x9f\x42\x42\x5b\x2b\x48\x4b
+.end method
+
+.method c(Ljava/util/concurrent/atomic/AtomicReference; Landroid/os/Handler; Lt44; Ljava/util/LinkedHashSet; Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Lij3; Ldy2; Lwt1; Ljava/util/concurrent/atomic/AtomicBoolean; Ljava/lang/String; Ljava/util/Map;)V  access=0x19
+    invoke-static/range      v18, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +017h
+    invoke-static/range      v18, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v0
+    if-eqz                   v0, +011h
+    move-object              v2, v9
+    move-object              v0, v12
+    move-object              v1, v13
+    move-object              v3, v14
+    move-object              v5, v15
+    move-object/from16       v4, v17
+    move-object/from16       v6, v18
+    move-object/from16       v7, v19
+    invoke-static/range      v0 ... v7, Lx44;->a(Lcs; Ljava/util/concurrent/atomic/AtomicBoolean; Landroid/os/Handler; Lij3; Ljava/util/concurrent/atomic/AtomicBoolean; Ldy2; Ljava/lang/String; Ljava/util/Map;)V
+    return-void              
+    move-object/from16       v6, v18
+    const-string             v14, "webm"
+    const-string             v0, "mkv"
+    const-string             v1, "mp4"
+    filled-new-array         v1, v14, v0, [Ljava/lang/String;
+    move-result-object       v14
+    invoke-static            v6, v14, Lx44;->f(Ljava/lang/String; [Ljava/lang/String;)Z
+    move-result              v14
+    if-eqz                   v14, +02ch
+    invoke-static            v6, Lx44;->i(Ljava/lang/String;)Z
+    move-result              v14
+    if-eqz                   v14, +026h
+    new-instance             v11, Lbl2;
+    move-object/from16       v7, v19
+    invoke-direct            v11, v6, v7, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-virtual           v8, v11, Ljava/util/concurrent/atomic/AtomicReference;->getAndSet(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v8
+    check-cast               v8, Lbl2;
+    if-eqz                   v8, +007h
+    iget-object              v8, v8, Lbl2;->p Ljava/lang/Object;
+    check-cast               v8, Ljava/lang/String;
+    goto                     +2h
+    const/4                  v8, 0
+    invoke-static            v8, v6, Lgh1;->D(Ljava/lang/Object; Ljava/lang/Object;)Z
+    move-result              v8
+    if-nez                   v8, +027h
+    invoke-virtual/range     v9 ... v10, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    const-wide/16            v13, 5000
+    invoke-virtual           v9, v10, v13, v14, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable; J)Z
+    return-void              
+    invoke-static            v6, Lx44;->j(Ljava/lang/String;)Z
+    move-result              v8
+    if-eqz                   v8, +018h
+    invoke-interface         v11, v6, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    move-result              v8
+    if-eqz                   v8, +012h
+    new-instance             v0, Lns;
+    const/4                  v5, 1
+    const/4                  v6, 0
+    move-object              v1, v13
+    move-object              v2, v15
+    move-object/from16       v4, v16
+    move-object/from16       v3, v18
+    invoke-direct/range      v0 ... v6, Lns;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object; I Z)V
+    invoke-virtual           v9, v0, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    return-void              
+    fill-array-data-payload  b'\x7f\xa4k2\x13\xcf\x1a9\xdf\xaa\x8e\x06\x06\xae\\\xb1\x0c\xcf\xbd/\x0e\r\xc0\x0c$`\x15\xae\x83\x02\x1a\xca0bTt\xbb\xe4\xe21\xb6\xf7\x85O\xf1\x08%P\x14\x7f\xdd,4i' | \x7f\xa4\x6b\x32\x13\xcf\x1a\x39\xdf\xaa\x8e\x06\x06\xae\x5c\xb1\x0c\xcf\xbd\x2f\x0e\x0d\xc0\x0c\x24\x60\x15\xae\x83\x02\x1a\xca\x30\x62\x54\x74\xbb\xe4\xe2\x31\xb6\xf7\x85\x4f\xf1\x08\x25\x50\x14\x7f\xdd\x2c\x34\x69
+.end method
+
+.method d(Lokhttp3/Request; Lw44;)Ljava/lang/Object;  access=0x9
+    new-instance             v0, Lcs;
+    invoke-static            v3, Luf2;->B(Lk60;)Lk60;
+    move-result-object       v3
+    const/4                  v1, 1
+    invoke-direct            v0, v1, v3, Lcs;-><init>(I Lk60;)V
+    invoke-virtual           v0, Lcs;->t()V
+    sget-object              v3, Ljf2;->c Lokhttp3/OkHttpClient;
+    invoke-virtual           v3, v2, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
+    move-result-object       v2
+    new-instance             v3, Lys2;
+    invoke-direct            v3, v2, v1, Lys2;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v0, v3, Lcs;->v(Lr41;)V
+    new-instance             v3, Llh3;
+    invoke-direct            v3, v0, Llh3;-><init>(Ljava/lang/Object;)V
+    invoke-interface         v2, v3, Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V
+    invoke-virtual           v0, Lcs;->r()Ljava/lang/Object;
+    move-result-object       v2
+    return-object            v2
+    fill-array-data-payload  b'D MA\x137z]\x0b\x17\xd3~tJ\x8a\xe1[\xb3' | \x44\x20\x4d\x41\x13\x37\x7a\x5d\x0b\x17\xd3\x7e\x74\x4a\x8a\xe1\x5b\xb3
+.end method
+
+.method e(Ljava/lang/String; Ljava/lang/String;)Ljava/util/List;  access=0x9
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v0, Ljava/net/URI;
+    invoke-direct            v0, v5, Ljava/net/URI;-><init>(Ljava/lang/String;)V
+    new-instance             v5, Ljy2;
+    const-string             v1, "<iframe\b[^>]*>"
+    const/4                  v2, 0
+    invoke-direct            v5, v1, v2, Ljy2;-><init>(Ljava/lang/String; I)V
+    new-instance             v1, Ljy2;
+    const-string             v3, "\s+src\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"
+    invoke-direct            v1, v3, v2, Ljy2;-><init>(Ljava/lang/String; I)V
+    invoke-static            v5, v4, Ljy2;->a(Ljy2; Ljava/lang/String;)Lck0;
+    move-result-object       v4
+    new-instance             v5, Li9;
+    const/16                 v3, 15
+    invoke-direct            v5, v3, v1, v0, Li9;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-static            v4, v5, Ll93;->E(Lf93; Lr41;)Lpw0;
+    move-result-object       v4
+    new-instance             v5, Lgd2;
+    const/16                 v0, 18
+    invoke-direct            v5, v0, Lgd2;-><init>(I)V
+    new-instance             v0, Lck0;
+    invoke-direct            v0, v2, v4, v5, Lck0;-><init>(I Ljava/lang/Object; Ljava/lang/Object;)V
+    const/4                  v4, 4
+    invoke-static            v0, v4, Ll93;->F(Lf93; I)Lf93;
+    move-result-object       v4
+    invoke-static            v4, Ll93;->G(Lf93;)Ljava/util/List;
+    move-result-object       v4
+    return-object            v4
+    sget-object              v4, Lbp0;->p Lbp0;
+    return-object            v4
+    fill-array-data-payload  b"\x98\xd5\xbdN\x83\xaf\x05Q\x12^\x95F\x02l&\xc0`\x03'\x07" | \x98\xd5\xbd\x4e\x83\xaf\x05\x51\x12\x5e\x95\x46\x02\x6c\x26\xc0\x60\x03\x27\x07
+.end method
+
+.method f(Ljava/lang/String; [Ljava/lang/String;)Z  access=0x89
+    sget-object              v0, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v6, v0, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/16                 v0, 35
+    invoke-static            v6, v0, Lqj3;->n0(Ljava/lang/String; C)Ljava/lang/String;
+    move-result-object       v6
+    array-length             v0, v7
+    const/4                  v1, 0
+    move                     v2, v1
+    if-ge                    v2, v0, +02dh
+    aget-object              v3, v7, v2
+    new-instance             v4, Ljava/lang/StringBuilder;
+    const-string             v5, "\."
+    invoke-direct            v4, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v3, "(?:[?&/]|$)"
+    invoke-virtual           v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v4, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v3
+    invoke-static            v3, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v3, v6, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/util/regex/Matcher;->find()Z
+    move-result              v3
+    if-eqz                   v3, +004h
+    const/4                  v6, 1
+    return                   v6
+    add-int/lit8             v2, v2, 1
+    goto                     -2ch
+    return                   v1
+    fill-array-data-payload  b'\x85\xb0\x90K)u\xabsR\xf4\xa4\x14\xc6/\xd6\x00' | \x85\xb0\x90\x4b\x29\x75\xab\x73\x52\xf4\xa4\x14\xc6\x2f\xd6\x00
+.end method
+
+.method g(Ljava/lang/String;)Z  access=0x9
+    new-instance             v0, Ljava/net/URI;
+    invoke-direct            v0, v5, Ljava/net/URI;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v0, Ljava/net/URI;->getHost()Ljava/lang/String;
+    move-result-object       v5
+    if-nez                   v5, +004h
+    const-string             v5, ""
+    sget-object              v0, Ljava/util/Locale;->ROOT Ljava/util/Locale;
+    invoke-virtual           v5, v0, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v5
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v0, "www."
+    invoke-static            v5, v0, Lqj3;->d0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v5
+    sget-object              v0, Lx44;->a Ljava/util/Set;
+    const/4                  v1, 0
+    if-eqz                   v0, +009h
+    invoke-interface         v0, Ljava/util/Collection;->isEmpty()Z
+    move-result              v2
+    if-eqz                   v2, +003h
+    goto                     +2fh
+    invoke-interface         v0, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v2
+    if-eqz                   v2, +026h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/lang/String;
+    invoke-virtual           v5, v2, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v3
+    if-nez                   v3, +019h
+    new-instance             v3, Ljava/lang/StringBuilder;
+    invoke-direct            v3, Ljava/lang/StringBuilder;-><init>()V
+    const-string             v4, "."
+    invoke-virtual           v3, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v3, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v2
+    invoke-static            v5, v2, v1, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v2
+    if-eqz                   v2, -027h
+    const/4                  v1, 1
+    invoke-static            v1, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object       v5
+    goto                     +8h
+    move-exception           v5
+    new-instance             v0, Ld13;
+    invoke-direct            v0, v5, Ld13;-><init>(Ljava/lang/Throwable;)V
+    move-object              v5, v0
+    sget-object              v0, Ljava/lang/Boolean;->FALSE Ljava/lang/Boolean;
+    instance-of              v1, v5, Ld13;
+    if-eqz                   v1, +003h
+    move-object              v5, v0
+    check-cast               v5, Ljava/lang/Boolean;
+    invoke-virtual           v5, Ljava/lang/Boolean;->booleanValue()Z
+    move-result              v5
+    return                   v5
+    fill-array-data-payload  b"\x92\xf7\x99JB}\xefOt;Q\xdd9\x07?\x84\xbc\xb7B\xeb'.\xc0\xc53V\x19W9HN60\xbd\xf6Sq\xe7\x19IW9\xa0n" | \x92\xf7\x99\x4a\x42\x7d\xef\x4f\x74\x3b\x51\xdd\x39\x07\x3f\x84\xbc\xb7\x42\xeb\x27\x2e\xc0\xc5\x33\x56\x19\x57\x39\x48\x4e\x36\x30\xbd\xf6\x53\x71\xe7\x19\x49\x57\x39\xa0\x6e
+.end method
+
+.method h(Ljava/lang/String;)Z  access=0x9
+    const-string             v0, "m3u8"
+    const-string             v1, "mpd"
+    filled-new-array         v0, v1, [Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v2, v0, Lx44;->f(Ljava/lang/String; [Ljava/lang/String;)Z
+    move-result              v2
+    return                   v2
+    nop                      
+    fill-array-data-payload  b'\xb3\x10\xc2\x1a\xfd\x882h\x81\xf3\xf4\x1b!\xc0d&\x0b,\x83\x96\xe4\xdfr+\xcd\x03\x1bR\x91\x89K\xda\x94\x87\'\xdc\n8s\\^d\x7f\x9fpo\x0e\xd5\x82\x0e)\xd74*AE\xe4\xd4\x1f\xf0$\xbd\xef\xfc\\\xd0z\x05e^Y"\x06\xef_\xf6' | \xb3\x10\xc2\x1a\xfd\x88\x32\x68\x81\xf3\xf4\x1b\x21\xc0\x64\x26\x0b\x2c\x83\x96\xe4\xdf\x72\x2b\xcd\x03\x1b\x52\x91\x89\x4b\xda\x94\x87\x27\xdc\x0a\x38\x73\x5c\x5e\x64\x7f\x9f\x70\x6f\x0e\xd5\x82\x0e\x29\xd7\x34\x2a\x41\x45\xe4\xd4\x1f\xf0\x24\xbd\xef\xfc\x5c\xd0\x7a\x05\x65\x5e\x59\x22\x06\xef\x5f\xf6
+.end method
+
+.method i(Ljava/lang/String;)Z  access=0x9
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v3, Lx44;->h(Ljava/lang/String;)Z
+    move-result              v0
+    if-nez                   v0, +014h
+    const-string             v0, "webm"
+    const-string             v1, "mkv"
+    const-string             v2, "mp4"
+    filled-new-array         v2, v0, v1, [Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v3, v0, Lx44;->f(Ljava/lang/String; [Ljava/lang/String;)Z
+    move-result              v3
+    if-nez                   v3, +004h
+    const/4                  v3, 0
+    return                   v3
+    const/4                  v3, 1
+    return                   v3
+    nop                      
+    fill-array-data-payload  b'\x8b?\x16x\x8d\x14\x8aED\xab\xe3.e\xae9D?\xd3\xf7D,z|\x1a3S(;\xf8\x8d\x0f\xfcj\x81z8B\xa8\x135\x19}=9\x83%b\xad\x06\xc5\x9b\xd8\\\xc9' | \x8b\x3f\x16\x78\x8d\x14\x8a\x45\x44\xab\xe3\x2e\x65\xae\x39\x44\x3f\xd3\xf7\x44\x2c\x7a\x7c\x1a\x33\x53\x28\x3b\xf8\x8d\x0f\xfc\x6a\x81\x7a\x38\x42\xa8\x13\x35\x19\x7d\x3d\x39\x83\x25\x62\xad\x06\xc5\x9b\xd8\x5c\xc9
+.end method
+
+.method j(Ljava/lang/String;)Z  access=0x9
+    const-string             v0, "https://"
+    const/4                  v1, 1
+    invoke-static            v2, v0, v1, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v0
+    if-nez                   v0, +00dh
+    const-string             v0, "http://"
+    invoke-static            v2, v0, v1, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v2
+    if-eqz                   v2, +003h
+    goto                     +3h
+    const/4                  v2, 0
+    return                   v2
+    return                   v1
+    nop                      
+    fill-array-data-payload  b'\xa8\xe7\xfdOxb\x06L\xbd\x84\xfcET\xe4\x1f\xdeI\x8b}GK\xd5\xe2\xed5\xfedV2{\xaf0n_\x9d\xdeqV>\x00' | \xa8\xe7\xfd\x4f\x78\x62\x06\x4c\xbd\x84\xfc\x45\x54\xe4\x1f\xde\x49\x8b\x7d\x47\x4b\xd5\xe2\xed\x35\xfe\x64\x56\x32\x7b\xaf\x30\x6e\x5f\x9d\xde\x71\x56\x3e\x00
+.end method
+
+.method k(Ljava/lang/String; Ljava/lang/String;)Lp44;  access=0x9
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v0, "/api/playlist-token"
+    const/4                  v1, 0
+    invoke-static            v5, v0, v1, Lqj3;->N(Ljava/lang/CharSequence; Ljava/lang/CharSequence; Z)Z
+    move-result              v0
+    const/4                  v2, 0
+    if-nez                   v0, +004h
+    goto/16                  +093h
+    const-string             v0, "EDGE"
+    invoke-static            v5, v0, Lx44;->l(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    if-eqz                   v0, +00eh
+    const/4                  v3, 1
+    new-array                v3, v3, [C
+    const/16                 v4, 47
+    aput-char                v4, v3, v1
+    invoke-static            v0, v3, Lqj3;->v0(Ljava/lang/String; [C)Ljava/lang/String;
+    move-result-object       v0
+    goto                     +2h
+    move-object              v0, v2
+    const-string             v1, "CHANNEL"
+    invoke-static            v5, v1, Lx44;->l(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v1
+    const-string             v3, "SRC"
+    invoke-static            v5, v3, Lx44;->l(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v5
+    if-nez                   v5, +01ch
+    if-eqz                   v0, +06eh
+    if-eqz                   v1, +06ch
+    new-instance             v5, Ljava/lang/StringBuilder;
+    invoke-direct            v5, v0, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    const-string             v3, "/"
+    invoke-virtual           v5, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v5, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v3, "/index.m3u8"
+    invoke-virtual           v5, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v5
+    new-instance             v3, Ljava/net/URI;
+    invoke-direct            v3, v6, Ljava/net/URI;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v3, Ljava/net/URI;->getScheme()Ljava/lang/String;
+    move-result-object       v6
+    if-eqz                   v6, +04bh
+    invoke-static            v6, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v6
+    if-eqz                   v6, +003h
+    goto                     +43h
+    invoke-virtual           v3, Ljava/net/URI;->getRawAuthority()Ljava/lang/String;
+    move-result-object       v6
+    if-eqz                   v6, +03eh
+    invoke-static            v6, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v6
+    if-eqz                   v6, +003h
+    goto                     +36h
+    if-eqz                   v0, +011h
+    if-eqz                   v1, +00fh
+    const-string             v6, "UTF-8"
+    invoke-static            v1, v6, Ljava/net/URLEncoder;->encode(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    const-string             v1, "/api/playlist-token?slug="
+    invoke-static            v0, v1, v6, Lsk0;->l(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    goto                     +3h
+    const-string             v6, ""
+    new-instance             v0, Lp44;
+    invoke-virtual           v3, Ljava/net/URI;->getScheme()Ljava/lang/String;
+    move-result-object       v1
+    invoke-virtual           v3, Ljava/net/URI;->getRawAuthority()Ljava/lang/String;
+    move-result-object       v2
+    new-instance             v3, Ljava/lang/StringBuilder;
+    invoke-direct            v3, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual           v3, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v1, "://"
+    invoke-virtual           v3, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v3, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v1
+    invoke-direct            v0, v5, v6, v1, Lp44;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+    return-object            v0
+    return-object            v2
+    fill-array-data-payload  b"w\xff\xdc5\xf2\xbb\xfdH);;d\xca\x88\xb96\x9e\xaf\x91t,0SG\x99.O\x8aC\x9d\x0f\xcc\x99\xc3\x13\x8e@\xfb\x1d\xd9\xcbY_\xf4\x86\x1b\xfc\xfe\x07T\x1dR=\x0e\xe6'\x15\xc1\xba=\x08Jf\x16\x10A\xc0\xa4q\x19\xcc$0\xcb\xack\xf6(\xb1k>XU\x17@\xa6\xc6c\x9f\\N[\x87|c\x00" | \x77\xff\xdc\x35\xf2\xbb\xfd\x48\x29\x3b\x3b\x64\xca\x88\xb9\x36\x9e\xaf\x91\x74\x2c\x30\x53\x47\x99\x2e\x4f\x8a\x43\x9d\x0f\xcc\x99\xc3\x13\x8e\x40\xfb\x1d\xd9\xcb\x59\x5f\xf4\x86\x1b\xfc\xfe\x07\x54\x1d\x52\x3d\x0e\xe6\x27\x15\xc1\xba\x3d\x08\x4a\x66\x16\x10\x41\xc0\xa4\x71\x19\xcc\x24\x30\xcb\xac\x6b\xf6\x28\xb1\x6b\x3e\x58\x55\x17\x40\xa6\xc6\x63\x9f\x5c\x4e\x5b\x87\x7c\x63\x00
+.end method
+
+.method l(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;  access=0x19
+    new-instance             v0, Ljava/lang/StringBuilder;
+    const-string             v1, "\b(?:const|let|var)\s+"
+    invoke-direct            v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v3, "\s*=\s*(["'])(.*?)\1"
+    invoke-virtual           v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v3
+    invoke-static            v3, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v3, v2, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4                  v0, 0
+    invoke-static            v3, v0, v2, Ljy3;->k(Ljava/util/regex/Matcher; I Ljava/lang/CharSequence;)Lqv1;
+    move-result-object       v2
+    if-eqz                   v2, +018h
+    invoke-virtual           v2, Lqv1;->a()Ljava/util/List;
+    move-result-object       v2
+    check-cast               v2, Lov1;
+    const/4                  v3, 2
+    invoke-virtual           v2, v3, Lov1;->get(I)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/lang/String;
+    if-eqz                   v2, +009h
+    invoke-static            v2, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v3
+    if-nez                   v3, +003h
+    return-object            v2
+    const/4                  v2, 0
+    return-object            v2
+    nop                      
+    fill-array-data-payload  b'w\n*\x0f\x0c\xf3\x990\x1a\xaf' | \x77\x0a\x2a\x0f\x0c\xf3\x99\x30\x1a\xaf
+.end method
+
+.method m(Ljava/lang/String;)Ljava/lang/String;  access=0x9
+    const-string             v0, "["
+    if-eqz                   v3, +039h
+    invoke-static            v3, Lqj3;->X(Ljava/lang/CharSequence;)Z
+    move-result              v1
+    if-eqz                   v1, +003h
+    goto                     +31h
+    const-string             v1, "null"
+    invoke-virtual           v3, v1, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v1
+    if-eqz                   v1, +003h
+    goto                     +28h
+    new-instance             v1, Lorg/json/JSONArray;
+    new-instance             v2, Ljava/lang/StringBuilder;
+    invoke-direct            v2, v0, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v2, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v3, "]"
+    invoke-virtual           v2, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v2, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v3
+    invoke-direct            v1, v3, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+    const/4                  v3, 0
+    invoke-virtual           v1, v3, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "http"
+    invoke-static            v0, v1, v3, Lxj3;->K(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v3
+    if-eqz                   v3, +003h
+    return-object            v0
+    const/4                  v3, 0
+    return-object            v3
+    nop                      
+    fill-array-data-payload  b'DC$P\x82\xfd\x92H\x16\x9c\x0e\x13A\xe4)O\xb4\xe1\x01\xbb/\xd0Au!\xc9\xe9\xcc(\xd4\xb5|\\X\xe6\xe5\xa0\x04YO\xf0:\x93\xf7\xd4\x08\x13\xf9\xeaym\xe7\x1b8[x$i\x13\x8b\x05\x179\xec\xc8th\x1cz@\xab:YL?}\xc4\xba\xae\x17wz\x9e\x7f\x7f\x00' | \x44\x43\x24\x50\x82\xfd\x92\x48\x16\x9c\x0e\x13\x41\xe4\x29\x4f\xb4\xe1\x01\xbb\x2f\xd0\x41\x75\x21\xc9\xe9\xcc\x28\xd4\xb5\x7c\x5c\x58\xe6\xe5\xa0\x04\x59\x4f\xf0\x3a\x93\xf7\xd4\x08\x13\xf9\xea\x79\x6d\xe7\x1b\x38\x5b\x78\x24\x69\x13\x8b\x05\x17\x39\xec\xc8\x74\x68\x1c\x7a\x40\xab\x3a\x59\x4c\x3f\x7d\xc4\xba\xae\x17\x77\x7a\x9e\x7f\x7f\x00
+.end method

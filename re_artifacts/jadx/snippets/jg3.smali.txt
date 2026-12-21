@@ -1,0 +1,153 @@
+# class Ljg3; extends Lim3;  (dex=classes.dex)
+
+.method invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    iget                     v0, v8, Ljg3;->p I
+    sget-object              v1, Liw3;->a Liw3;
+    const-string             v2, "call to 'resume' before 'invoke' with coroutine"
+    sget-object              v3, Lh70;->p Lh70;
+    iget-object              v4, v8, Ljg3;->r Lcom/android/vending/activities/Splash;
+    const/4                  v5, 0
+    const/4                  v6, 1
+    packed-switch            v0, +000011ah
+    iget                     v0, v8, Ljg3;->q I
+    if-eqz                   v0, +00dh
+    if-ne                    v0, v6, +006h
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    goto                     +1dh
+    invoke-static            v2, Lc;->h(Ljava/lang/String;)V
+    move-object              v1, v5
+    goto                     +18h
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    invoke-virtual           v4, Ld20;->getLifecycle()Len1;
+    move-result-object       v9
+    new-instance             v0, Ljg3;
+    invoke-direct            v0, v4, v5, v6, Ljg3;-><init>(Lcom/android/vending/activities/Splash; Lk60; I)V
+    iput                     v6, v8, Ljg3;->q I
+    sget-object              v2, Ldn1;->s Ldn1;
+    invoke-static            v9, v2, v0, v8, Ls94;->p(Len1; Ldn1; Lf51; Lim3;)Ljava/lang/Object;
+    move-result-object       v8
+    if-ne                    v8, v3, +003h
+    move-object              v1, v3
+    return-object            v1
+    iget                     v0, v8, Ljg3;->q I
+    const/4                  v7, 2
+    if-eqz                   v0, +014h
+    if-eq                    v0, v6, +00eh
+    if-ne                    v0, v7, +006h
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    goto                     +26h
+    invoke-static            v2, Lc;->h(Ljava/lang/String;)V
+    move-object              v1, v5
+    goto/16                  +0c0h
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    goto                     +fh
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v9, v4, Lcom/android/vending/activities/Splash;->x Ld10;
+    iput                     v6, v8, Ljg3;->q I
+    invoke-virtual           v9, v8, Lpi1;->m(Lk60;)Ljava/lang/Object;
+    move-result-object       v9
+    if-ne                    v9, v3, +003h
+    goto                     +bh
+    iget-object              v9, v4, Lcom/android/vending/activities/Splash;->y Ld10;
+    iput                     v7, v8, Ljg3;->q I
+    invoke-virtual           v9, v8, Lpi1;->m(Lk60;)Ljava/lang/Object;
+    move-result-object       v8
+    if-ne                    v8, v3, +005h
+    move-object              v1, v3
+    goto/16                  +0a1h
+    iget-boolean             v8, v4, Lcom/android/vending/activities/Splash;->z Z
+    if-nez                   v8, +09dh
+    iput-boolean             v6, v4, Lcom/android/vending/activities/Splash;->z Z
+    invoke-virtual           v4, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+    move-result-object       v8
+    const-string             v9, "notId"
+    const/4                  v0, -1
+    invoke-virtual           v8, v9, v0, Landroid/content/Intent;->getIntExtra(Ljava/lang/String; I)I
+    move-result              v8
+    if-le                    v8, v0, +016h
+    invoke-virtual           v4, Lcom/android/vending/activities/Splash;->Z()Lp24;
+    move-result-object       v9
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v9, Lyo;->n(Lu04;)Lsy;
+    move-result-object       v0
+    new-instance             v2, Lp14;
+    invoke-direct            v2, v9, v8, v5, v6, Lp14;-><init>(Lu04; I Lk60; I)V
+    const/4                  v8, 3
+    invoke-static            v0, v5, v2, v8, Lng1;->o(Lg70; Lu60; Lf51; I)Lzh3;
+    new-instance             v8, Ldy2;
+    invoke-direct            v8, Ljava/lang/Object;-><init>()V
+    invoke-virtual           v4, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+    move-result-object       v9
+    invoke-virtual           v9, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
+    move-result-object       v9
+    if-eqz                   v9, +02fh
+    invoke-virtual           v4, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+    move-result-object       v9
+    invoke-virtual           v9, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
+    move-result-object       v9
+    invoke-virtual           v9, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v0, "query"
+    invoke-virtual           v9, v0, Landroid/os/BaseBundle;->containsKey(Ljava/lang/String;)Z
+    move-result              v2
+    if-eqz                   v2, +01ch
+    new-instance             v2, Lxn2;
+    invoke-virtual           v9, v0, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v9
+    if-nez                   v9, +004h
+    const-string             v9, ""
+    const/16                 v0, 125
+    invoke-direct            v2, v0, v9, v5, Lxn2;-><init>(I Ljava/lang/String; Ljava/lang/String;)V
+    invoke-virtual           v2, Lxn2;->b()Landroid/os/Bundle;
+    move-result-object       v9
+    const-string             v0, "direct"
+    invoke-virtual           v9, v0, v6, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String; Z)V
+    iput-object              v9, v8, Ldy2;->p Ljava/lang/Object;
+    iget-object              v9, v8, Ldy2;->p Ljava/lang/Object;
+    if-eqz                   v9, +005h
+    const-class              v9, Lcom/android/vending/player/PlayerActivity;
+    goto                     +3h
+    const-class              v9, Lcom/android/vending/activities/MainActivity;
+    invoke-virtual           v4, Lcom/android/vending/activities/Splash;->Y()Lcom/cricfytv/sports/databinding/ActivitySplashBinding;
+    move-result-object       v0
+    iget-object              v0, v0, Lcom/cricfytv/sports/databinding/ActivitySplashBinding;->b Lcom/airbnb/lottie/LottieAnimationView;
+    iget-object              v2, v0, Lcom/airbnb/lottie/LottieAnimationView;->w Lks1;
+    invoke-virtual           v0, Lcom/airbnb/lottie/LottieAnimationView;->getProgress()F
+    move-result              v3
+    const/4                  v5, 0
+    cmpg-float               v3, v3, v5
+    if-nez                   v3, +00ch
+    iget-object              v3, v0, Lcom/airbnb/lottie/LottieAnimationView;->C Ljava/util/HashSet;
+    sget-object              v5, Ltr1;->u Ltr1;
+    invoke-virtual           v3, v5, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual           v2, Lks1;->j()V
+    invoke-virtual           v2, Lks1;->h()Z
+    move-result              v3
+    if-nez                   v3, +00ah
+    iget-object              v8, v8, Ldy2;->p Ljava/lang/Object;
+    check-cast               v8, Landroid/os/Bundle;
+    invoke-virtual           v4, v8, v9, Lcom/android/vending/activities/Splash;->a0(Landroid/os/Bundle; Ljava/lang/Class;)V
+    goto                     +bh
+    new-instance             v3, Lig3;
+    invoke-direct            v3, v0, v4, v9, v8, Lig3;-><init>(Lcom/airbnb/lottie/LottieAnimationView; Lcom/android/vending/activities/Splash; Ljava/lang/Class; Ldy2;)V
+    iget-object              v8, v2, Lks1;->q Lts1;
+    invoke-virtual           v8, v3, Lts1;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+    return-object            v1
+    iget                     v0, v8, Ljg3;->q I
+    if-eqz                   v0, +00dh
+    if-ne                    v0, v6, +006h
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    goto                     +14h
+    invoke-static            v2, Lc;->h(Ljava/lang/String;)V
+    move-object              v1, v5
+    goto                     +fh
+    invoke-static            v9, Luz;->I(Ljava/lang/Object;)V
+    iput                     v6, v8, Ljg3;->q I
+    sget-object              v9, Lcom/android/vending/activities/Splash;->A [Lal1;
+    invoke-virtual           v4, v8, Lcom/android/vending/activities/Splash;->b0(Ln60;)Ljava/lang/Object;
+    move-result-object       v8
+    if-ne                    v8, v3, +003h
+    move-object              v1, v3
+    return-object            v1
+    packed-switch-payload    0 1
+    fill-array-data-payload  b'\xb7\x84\x1e\\\x19+\xda\x00' | \xb7\x84\x1e\x5c\x19\x2b\xda\x00
+.end method

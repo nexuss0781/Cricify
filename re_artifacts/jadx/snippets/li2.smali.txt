@@ -1,0 +1,83 @@
+# class Lli2; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method invoke(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    iget                     v0, v7, Lli2;->p I
+    sget-object              v1, Liw3;->a Liw3;
+    iget-object              v7, v7, Lli2;->q Lcom/android/vending/fragments/NotificationsFragment;
+    const/4                  v2, 0
+    packed-switch            v0, +0000091h
+    check-cast               v8, Lsh2;
+    sget-object              v0, Lcom/android/vending/fragments/NotificationsFragment;->s0 [Lal1;
+    invoke-virtual           v8, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v7, Lcom/android/vending/fragments/NotificationsFragment;->p0 Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lq14;
+    iget                     v3, v8, Lsh2;->a I
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v0, Lyo;->n(Lu04;)Lsy;
+    move-result-object       v4
+    new-instance             v5, Lp14;
+    const/4                  v6, 0
+    invoke-direct            v5, v0, v3, v6, v2, Lp14;-><init>(Lu04; I Lk60; I)V
+    const/4                  v0, 3
+    invoke-static            v4, v6, v5, v0, Lng1;->o(Lg70; Lu60; Lf51; I)Lzh3;
+    iget-object              v0, v8, Lsh2;->f Ljava/lang/String;
+    if-nez                   v0, +003h
+    goto                     +31h
+    iget                     v3, v8, Lsh2;->e I
+    const/4                  v4, 1
+    if-eq                    v3, v4, +00eh
+    const/4                  v8, 2
+    if-eq                    v3, v8, +003h
+    goto                     +28h
+    invoke-virtual           v7, Lj21;->F()Ldb;
+    move-result-object       v7
+    invoke-static            v7, v0, v2, Ll23;->N(Landroid/content/Context; Ljava/lang/String; Z)V
+    goto                     +20h
+    new-instance             v3, Landroid/content/Intent;
+    invoke-virtual           v7, Lj21;->F()Ldb;
+    move-result-object       v4
+    const-class              v5, Lcom/android/vending/player/PlayerActivity;
+    invoke-direct            v3, v4, v5, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V
+    const-string             v4, "query"
+    invoke-virtual           v3, v4, v0, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+    const-string             v0, "isStream"
+    invoke-virtual           v3, v0, v2, Landroid/content/Intent;->putExtra(Ljava/lang/String; Z)Landroid/content/Intent;
+    const-string             v0, "displayTitle"
+    iget-object              v8, v8, Lsh2;->b Ljava/lang/String;
+    invoke-virtual           v3, v0, v8, Landroid/content/Intent;->putExtra(Ljava/lang/String; Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual           v7, v3, Lj21;->L(Landroid/content/Intent;)V
+    return-object            v1
+    check-cast               v8, Ljava/util/List;
+    sget-object              v0, Lcom/android/vending/fragments/NotificationsFragment;->s0 [Lal1;
+    invoke-interface         v8, Ljava/util/List;->isEmpty()Z
+    move-result              v0
+    iget-object              v3, v7, Lcom/android/vending/fragments/NotificationsFragment;->q0 Ls31;
+    sget-object              v4, Lcom/android/vending/fragments/NotificationsFragment;->s0 [Lal1;
+    aget-object              v4, v4, v2
+    invoke-virtual           v3, v7, v4, Ls31;->d1(Ljava/lang/Object; Lal1;)Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Lcom/cricfytv/sports/databinding/FragmentRecyclerNewBinding;
+    iget-object              v4, v3, Lcom/cricfytv/sports/databinding/FragmentRecyclerNewBinding;->b Landroid/widget/TextView;
+    const/16                 v5, 8
+    if-eqz                   v0, +004h
+    move                     v6, v2
+    goto                     +2h
+    move                     v6, v5
+    invoke-virtual           v4, v6, Landroid/view/View;->setVisibility(I)V
+    iget-object              v3, v3, Lcom/cricfytv/sports/databinding/FragmentRecyclerNewBinding;->a Lcom/google/android/material/floatingactionbutton/FloatingActionButton;
+    if-nez                   v0, +003h
+    goto                     +2h
+    move                     v2, v5
+    invoke-virtual           v3, v2, Lcom/google/android/material/floatingactionbutton/FloatingActionButton;->setVisibility(I)V
+    iget-object              v7, v7, Lcom/android/vending/fragments/NotificationsFragment;->r0 Ltm3;
+    invoke-virtual           v7, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v7
+    check-cast               v7, Llh2;
+    invoke-virtual           v7, v8, Lgo1;->t(Ljava/util/List;)V
+    return-object            v1
+    nop                      
+    packed-switch-payload    0
+    fill-array-data-payload  b'\x84\xb2\xf3\x0f\xcdJ\xa4-\x04\x04\xd1$U\x87Jm\x95\x9ck\xdd\x11X\x92j\x0cv9\x17,\xe4\xe7Oc\xd7t\xfaYm\x1e,\xe9l\xca\x85(@\x0f\xe4\\6\xe3\xdb\xff\xa4DW\x05\xe8~\xa2#nf\xb1\xd2\x0c&\x05' | \x84\xb2\xf3\x0f\xcd\x4a\xa4\x2d\x04\x04\xd1\x24\x55\x87\x4a\x6d\x95\x9c\x6b\xdd\x11\x58\x92\x6a\x0c\x76\x39\x17\x2c\xe4\xe7\x4f\x63\xd7\x74\xfa\x59\x6d\x1e\x2c\xe9\x6c\xca\x85\x28\x40\x0f\xe4\x5c\x36\xe3\xdb\xff\xa4\x44\x57\x05\xe8\x7e\xa2\x23\x6e\x66\xb1\xd2\x0c\x26\x05
+.end method

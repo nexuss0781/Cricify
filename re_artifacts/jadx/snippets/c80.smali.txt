@@ -1,0 +1,44 @@
+# class Lc80; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method onClick(Landroid/view/View;)V  access=0x11
+    iget                     v3, v2, Lc80;->p I
+    const/4                  v0, 4
+    iget-object              v2, v2, Lc80;->q Lcom/android/vending/player/CricfyPlayerView;
+    packed-switch            v3, +0000043h
+    sget                     v3, Lcom/android/vending/player/CricfyPlayerView;->h0 I
+    const-string             v3, "previous"
+    invoke-virtual           v2, v3, Lcom/android/vending/player/CricfyPlayerView;->u(Ljava/lang/String;)V
+    return-void              
+    sget                     v3, Lcom/android/vending/player/CricfyPlayerView;->h0 I
+    const-string             v3, "next"
+    invoke-virtual           v2, v3, Lcom/android/vending/player/CricfyPlayerView;->u(Ljava/lang/String;)V
+    return-void              
+    sget                     v3, Lcom/android/vending/player/CricfyPlayerView;->h0 I
+    invoke-virtual           v2, Landroidx/media3/ui/PlayerView;->getResizeMode()I
+    move-result              v3
+    const/4                  v1, 3
+    if-eqz                   v3, +006h
+    if-eq                    v3, v1, +005h
+    const/4                  v0, 0
+    goto                     +2h
+    move                     v0, v1
+    invoke-virtual           v2, v0, Lcom/android/vending/player/CricfyPlayerView;->setResizeMode(I)V
+    return-void              
+    sget                     v3, Lcom/android/vending/player/CricfyPlayerView;->h0 I
+    invoke-virtual           v2, Landroid/view/View;->getContext()Landroid/content/Context;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v3, Lcom/android/vending/player/CricfyPlayerView;->s(Landroid/content/Context;)Lcom/android/vending/player/a;
+    move-result-object       v3
+    if-eqz                   v3, +006h
+    invoke-virtual           v3, Lcom/android/vending/player/a;->c0()V
+    goto                     +ah
+    new-instance             v3, Landroid/view/KeyEvent;
+    const/4                  v1, 1
+    invoke-direct            v3, v1, v0, Landroid/view/KeyEvent;-><init>(I I)V
+    invoke-virtual           v2, v3, Lcom/android/vending/player/CricfyPlayerView;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    return-void              
+    nop                      
+    packed-switch-payload    0 1 2
+    fill-array-data-payload  b"\xfdVTw\x1c\x83\x8a.\x1d\x9e\x01Z\xf4\x13\x12\xd6\x8d\tD\xc33\xeb|\t\xc6\xf746u[\xda\xcb#*\x08\xb6Rb\xe7\xb7\xe1\x10'\xbe\xc7\xf5k\x850\x017S\x16\xa6\xb4:@L\xf8=" | \xfd\x56\x54\x77\x1c\x83\x8a\x2e\x1d\x9e\x01\x5a\xf4\x13\x12\xd6\x8d\x09\x44\xc3\x33\xeb\x7c\x09\xc6\xf7\x34\x36\x75\x5b\xda\xcb\x23\x2a\x08\xb6\x52\x62\xe7\xb7\xe1\x10\x27\xbe\xc7\xf5\x6b\x85\x30\x01\x37\x53\x16\xa6\xb4\x3a\x40\x4c\xf8\x3d
+.end method

@@ -1,0 +1,30 @@
+# class Ljf2; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lokhttp3/OkHttpClient$Builder;
+    invoke-direct            v0, Lokhttp3/OkHttpClient$Builder;-><init>()V
+    invoke-virtual           v0, Lokhttp3/OkHttpClient$Builder;->interceptors()Ljava/util/List;
+    move-result-object       v1
+    sget-object              v2, Lqf2;->a Lqf2;
+    invoke-interface         v1, v2, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result              v1
+    if-nez                   v1, +005h
+    invoke-virtual           v0, v2, Lokhttp3/OkHttpClient$Builder;->addInterceptor(Lokhttp3/Interceptor;)Lokhttp3/OkHttpClient$Builder;
+    invoke-virtual           v0, Lokhttp3/OkHttpClient$Builder;->build()Lokhttp3/OkHttpClient;
+    move-result-object       v0
+    sput-object              v0, Ljf2;->c Lokhttp3/OkHttpClient;
+    const/4                  v0, 1
+    sput-boolean             v0, Ljf2;->e Z
+    const-string             v0, "NET_LOG"
+    sput-object              v0, Ljf2;->f Ljava/lang/String;
+    new-instance             v0, Ljava/util/concurrent/ConcurrentLinkedQueue;
+    invoke-direct            v0, Ljava/util/concurrent/ConcurrentLinkedQueue;-><init>()V
+    sput-object              v0, Ljf2;->g Ljava/util/concurrent/ConcurrentLinkedQueue;
+    sget-object              v0, Lkf2;->a Lkf2;
+    sput-object              v0, Ljf2;->h Llf2;
+    sget-object              v0, Lsn0;->x Lsn0;
+    sput-object              v0, Ljf2;->i Lsn0;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xc3\x9b\xe1m\xc0\xd1\xbc\x07\xd0\xb1W\xb8I\x95\xb2\xa0|\x7f\xcehQXZ\x1e,,\xf6\xf4gO\x16\xd8\xb0e\x18s' | \xc3\x9b\xe1\x6d\xc0\xd1\xbc\x07\xd0\xb1\x57\xb8\x49\x95\xb2\xa0\x7c\x7f\xce\x68\x51\x58\x5a\x1e\x2c\x2c\xf6\xf4\x67\x4f\x16\xd8\xb0\x65\x18\x73
+.end method

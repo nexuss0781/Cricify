@@ -1,0 +1,225 @@
+# class Lzo2; extends Lim3;  (dex=classes.dex)
+
+.method <init>(Lij3; Lk60; I)V  access=0x11001
+    iput                     v3, v0, Lzo2;->p I
+    iput-object              v1, v0, Lzo2;->t Lij3;
+    const/4                  v1, 2
+    invoke-direct            v0, v1, v2, Lim3;-><init>(I Lk60;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b"V\xbf\xd1\x1a\x90\xc7\x05(\xb9\x9c]'\x84\xfa\x10\x00" | \x56\xbf\xd1\x1a\x90\xc7\x05\x28\xb9\x9c\x5d\x27\x84\xfa\x10\x00
+.end method
+
+.method create(Ljava/lang/Object; Lk60;)Lk60;  access=0x11
+    iget                     v0, v2, Lzo2;->p I
+    packed-switch            v0, +000001ah
+    new-instance             v0, Lzo2;
+    iget-object              v2, v2, Lzo2;->t Lij3;
+    const/4                  v1, 1
+    invoke-direct            v0, v2, v4, v1, Lzo2;-><init>(Lij3; Lk60; I)V
+    iput-object              v3, v0, Lzo2;->s Ljava/lang/Object;
+    return-object            v0
+    new-instance             v0, Lzo2;
+    iget-object              v2, v2, Lzo2;->t Lij3;
+    const/4                  v1, 0
+    invoke-direct            v0, v2, v4, v1, Lzo2;-><init>(Lij3; Lk60; I)V
+    iput-object              v3, v0, Lzo2;->s Ljava/lang/Object;
+    return-object            v0
+    nop                      
+    packed-switch-payload    0
+    fill-array-data-payload  b'\x15\xdc"a\x89\x97\xb5\x00' | \x15\xdc\x22\x61\x89\x97\xb5\x00
+.end method
+
+.method invoke(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    iget                     v0, v2, Lzo2;->p I
+    sget-object              v1, Liw3;->a Liw3;
+    check-cast               v3, Lg70;
+    check-cast               v4, Lk60;
+    packed-switch            v0, +000001ah
+    invoke-virtual           v2, v3, v4, Lzo2;->create(Ljava/lang/Object; Lk60;)Lk60;
+    move-result-object       v2
+    check-cast               v2, Lzo2;
+    invoke-virtual           v2, v1, Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v2
+    return-object            v2
+    invoke-virtual           v2, v3, v4, Lzo2;->create(Ljava/lang/Object; Lk60;)Lk60;
+    move-result-object       v2
+    check-cast               v2, Lzo2;
+    invoke-virtual           v2, v1, Lzo2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v2
+    return-object            v2
+    nop                      
+    packed-switch-payload    0
+    fill-array-data-payload  b'f\xf0n_\xe1e\x13\xd3\x98\xa4&\xc6\xc4\xa1\xe7\x14m\x08J&\x1df \xc1J\x86\x1e\x93\x8f\xbdj;\x82y\xa4\x00' | \x66\xf0\x6e\x5f\xe1\x65\x13\xd3\x98\xa4\x26\xc6\xc4\xa1\xe7\x14\x6d\x08\x4a\x26\x1d\x66\x20\xc1\x4a\x86\x1e\x93\x8f\xbd\x6a\x3b\x82\x79\xa4\x00
+.end method
+
+.method invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    iget                     v0, v14, Lzo2;->p I
+    const-string             v1, "call to 'resume' before 'invoke' with coroutine"
+    sget-object              v2, Lh70;->p Lh70;
+    const/4                  v3, 1
+    iget-object              v4, v14, Lzo2;->t Lij3;
+    const/4                  v5, 2
+    const/4                  v6, 0
+    packed-switch            v0, +0000139h
+    iget-object              v0, v14, Lzo2;->s Ljava/lang/Object;
+    check-cast               v0, Lg70;
+    iget                     v0, v14, Lzo2;->r I
+    if-eqz                   v0, +013h
+    if-ne                    v0, v3, +00ch
+    iget-object              v14, v14, Lzo2;->q Lij3;
+    invoke-static            v15, Luz;->I(Ljava/lang/Object;)V
+    move-object              v5, v14
+    goto                     +33h
+    move-exception           v0
+    move-object              v14, v0
+    goto                     +4ah
+    invoke-static            v1, Lc;->h(Ljava/lang/String;)V
+    move-object              v2, v6
+    goto                     +54h
+    invoke-static            v15, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v15, v4, Lij3;->a Ljava/lang/String;
+    const-string             v0, "/"
+    invoke-static            v15, v0, Lqj3;->m0(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v15
+    iget-object              v0, v4, Lij3;->b Ljava/lang/String;
+    const-string             v1, "%s"
+    invoke-static            v0, v1, v15, Lxj3;->I(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v15
+    sget-object              v0, Loj0;->a Lmf0;
+    sget-object              v0, Lle0;->q Lle0;
+    new-instance             v1, Lhj0;
+    invoke-direct            v1, v15, v6, v5, Lhj0;-><init>(Ljava/lang/Object; Lk60; I)V
+    iput-object              v6, v14, Lzo2;->s Ljava/lang/Object;
+    iput-object              v4, v14, Lzo2;->q Lij3;
+    iput                     v3, v14, Lzo2;->r I
+    invoke-static            v0, v1, v14, Lng1;->y(Lu60; Lf51; Lk60;)Ljava/lang/Object;
+    move-result-object       v15
+    if-ne                    v15, v2, +003h
+    goto                     +2bh
+    move-object              v5, v4
+    check-cast               v15, Ljava/lang/String;
+    new-instance             v14, Lorg/json/JSONObject;
+    invoke-direct            v14, v15, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string             v15, "playback_url"
+    invoke-virtual           v14, v15, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v6
+    invoke-virtual           v6, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4                  v9, 0
+    const/16                 v10, 250
+    const/4                  v7, 0
+    const/4                  v8, 0
+    invoke-static/range      v5 ... v10, Lij3;->a(Lij3; Ljava/lang/String; Ljava/lang/String; I Ljava/util/Map; I)Lij3;
+    move-result-object       v14
+    goto                     +7h
+    new-instance             v15, Ld13;
+    invoke-direct            v15, v14, Ld13;-><init>(Ljava/lang/Throwable;)V
+    move-object              v14, v15
+    invoke-static            v14, Le13;->b(Ljava/lang/Object;)Ljava/lang/Throwable;
+    move-result-object       v15
+    if-nez                   v15, +004h
+    move-object              v2, v14
+    goto                     +2h
+    move-object              v2, v4
+    return-object            v2
+    const-string             v0, "https://newembedplay.xyz"
+    const-string             v7, "https://"
+    const-string             v8, "https://dokoplay.xyz/server_lookup.php?channel_id=premium"
+    iget-object              v9, v14, Lzo2;->s Ljava/lang/Object;
+    check-cast               v9, Lg70;
+    iget                     v10, v14, Lzo2;->r I
+    if-eqz                   v10, +015h
+    if-ne                    v10, v3, +00dh
+    iget-object              v14, v14, Lzo2;->q Lij3;
+    invoke-static            v15, Luz;->I(Ljava/lang/Object;)V
+    move-object              v8, v14
+    goto                     +4bh
+    move-exception           v0
+    move-object              v14, v0
+    goto/16                  +0a0h
+    invoke-static            v1, Lc;->h(Ljava/lang/String;)V
+    move-object              v2, v6
+    goto/16                  +0a9h
+    invoke-static            v15, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v15, v4, Lij3;->a Ljava/lang/String;
+    new-instance             v1, Ljava/lang/StringBuilder;
+    invoke-direct            v1, v8, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v1, v15, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v15
+    new-instance             v1, Lgd2;
+    const/16                 v8, 12
+    invoke-direct            v1, v8, Lgd2;-><init>(I)V
+    new-instance             v8, Lof2;
+    sget-object              v10, Loj0;->a Lmf0;
+    sget-object              v10, Lle0;->q Lle0;
+    invoke-static            Lzb0;->a()Lll3;
+    move-result-object       v11
+    invoke-virtual           v10, v11, Lb0;->plus(Lu60;)Lu60;
+    move-result-object       v10
+    new-instance             v11, Lyy;
+    invoke-direct            v11, v15, v1, v6, v5, Lyy;-><init>(Ljava/lang/Object; Ljava/lang/Object; Lk60; I)V
+    invoke-static            v9, v10, v11, v5, Lng1;->b(Lg70; Lu60; Lf51; I)Lxg0;
+    move-result-object       v15
+    invoke-direct            v8, v15, Lof2;-><init>(Lxg0;)V
+    iput-object              v6, v14, Lzo2;->s Ljava/lang/Object;
+    iput-object              v4, v14, Lzo2;->q Lij3;
+    iput                     v3, v14, Lzo2;->r I
+    invoke-virtual           v8, v14, Lof2;->c0(Lk60;)Ljava/lang/Object;
+    move-result-object       v15
+    if-ne                    v15, v2, +003h
+    goto                     +69h
+    move-object              v8, v4
+    check-cast               v15, Ljava/lang/String;
+    new-instance             v14, Lorg/json/JSONObject;
+    invoke-direct            v14, v15, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string             v15, "server_key"
+    invoke-virtual           v14, v15, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v14
+    iget-object              v15, v8, Lij3;->a Ljava/lang/String;
+    new-instance             v1, Ljava/lang/StringBuilder;
+    invoke-direct            v1, v7, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual           v1, v14, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v2, "new.newkso.ru/"
+    invoke-virtual           v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, v14, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v14, "/premium"
+    invoke-virtual           v1, v14, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, v15, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v14, "/mono.m3u8?"
+    invoke-virtual           v1, v14, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v9
+    const-string             v14, "Referer"
+    new-instance             v15, Lbl2;
+    invoke-direct            v15, v14, v0, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    const-string             v14, "Origin"
+    new-instance             v1, Lbl2;
+    invoke-direct            v1, v14, v0, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    const-string             v14, "User-Agent"
+    const-string             v0, "Mozilla/5.0 (Linux; Android 13; 22101316I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.105 Mobile Safari/537.36"
+    new-instance             v2, Lbl2;
+    invoke-direct            v2, v14, v0, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    filled-new-array         v15, v1, v2, [Lbl2;
+    move-result-object       v14
+    invoke-static            v14, Lgv1;->l0([Lbl2;)Ljava/util/Map;
+    move-result-object       v12
+    const/4                  v11, 0
+    const/16                 v13, 234
+    const/4                  v10, 0
+    invoke-static/range      v8 ... v13, Lij3;->a(Lij3; Ljava/lang/String; Ljava/lang/String; I Ljava/util/Map; I)Lij3;
+    move-result-object       v14
+    goto                     +7h
+    new-instance             v15, Ld13;
+    invoke-direct            v15, v14, Ld13;-><init>(Ljava/lang/Throwable;)V
+    move-object              v14, v15
+    invoke-static            v14, Le13;->b(Ljava/lang/Object;)Ljava/lang/Throwable;
+    move-result-object       v15
+    if-nez                   v15, +004h
+    move-object              v2, v14
+    goto                     +2h
+    move-object              v2, v4
+    return-object            v2
+    packed-switch-payload    0
+    fill-array-data-payload  b'\x90\xb4\xe5:\x9e<\xb7f\xc4\xd4R\x0f8\x00' | \x90\xb4\xe5\x3a\x9e\x3c\xb7\x66\xc4\xd4\x52\x0f\x38\x00
+.end method

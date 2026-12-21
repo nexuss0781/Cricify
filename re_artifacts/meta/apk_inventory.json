@@ -1,0 +1,52 @@
+{
+ "apk": {
+  "file": "CRICFy_v7.5.apk",
+  "sha256": "a6c12f1c5bdc1eff9da78788b27560c9c6fed7527b32e267f207eb746f0a23b7",
+  "md5": "f255ec072e0f3ed3089f73315fbb6e74",
+  "size_bytes": 21010843
+ },
+ "package": "com.cricfytv.sports",
+ "app_label": "CRICFy TV",
+ "version_name": "7.5",
+ "version_code": 55,
+ "min_sdk": 24,
+ "target_sdk": 37,
+ "compile_sdk": 37,
+ "dex": [
+  "classes.dex (10,125,376 B)",
+  "classes2.dex (3,137,176 B)"
+ ],
+ "native_libs_abis": [
+  "arm64-v8a",
+  "armeabi-v7a",
+  "x86",
+  "x86_64"
+ ],
+ "key_native_lib": "libnative-lib.so (arm64-v8a copy: re_artifacts/native/libnative-lib.so.arm64, 919,992 B)",
+ "entry_points": [
+  "com.android.vending.activities.Splash (MAIN/LAUNCHER + LEANBACK_LAUNCHER)",
+  "com.android.vending.activities.MainActivity",
+  "com.android.vending.activities.WebActivity",
+  "com.android.vending.player.PlayerActivity (exported, VIEW/BROWSABLE http/https/content/file)",
+  "com.android.vending.player.FloatingPlayerActivity/Service",
+  "com.android.vending.helpers.PushService (FCM)"
+ ],
+ "permissions_noted": [
+  "INTERNET",
+  "SYSTEM_ALERT_WINDOW",
+  "QUERY_ALL_PACKAGES",
+  "REQUEST_INSTALL_PACKAGES",
+  "RECEIVE_BOOT_COMPLETED",
+  "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+  "POST_NOTIFICATIONS",
+  "BLUETOOTH"
+ ],
+ "tool_versions": {
+  "python": "3.11.2",
+  "capstone": "5.0.7",
+  "androguard": "4.1.4",
+  "binutils_readelf": "GNU 2.40 (Debian)",
+  "jadx/apktool/ghidra/frida/adb": "UNAVAILABLE in sandbox (no JVM; release-asset hosts blocked) \u2014 see reports/RUNTIME_CAPTURE_GUIDE.md"
+ },
+ "analysis_date": "2026-12-21"
+}

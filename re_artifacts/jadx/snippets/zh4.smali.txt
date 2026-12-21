@@ -1,0 +1,679 @@
+# class Lzh4; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lzh4;
+    invoke-direct            v0, Lzh4;-><init>()V
+    sput-object              v0, Lzh4;->b Lzh4;
+    return-void              
+    fill-array-data-payload  b'5\xb3\xa2G\xe7}Ub\x96\r\x05\x1f\xd2\xaf\xd7\xf27\xdf\x12\x9d\xfc\x1bB\xa5\x19%\x1d\xd9S\x8f\xf5{\xe5}\x94\x1fP{]\xca\x942f\xa1\x11\xbb\xc0~\x15\xa7\xb1\xcd\x1e\t\xae\xeaB\x98,\xa2\xe3\x0c<$~o\x94m\xc3^\\J\xb7\x9a\x00r[\xbc.\x0b\xa6^\x15\xcf\xcb X\x81\xb9 ' | \x35\xb3\xa2\x47\xe7\x7d\x55\x62\x96\x0d\x05\x1f\xd2\xaf\xd7\xf2\x37\xdf\x12\x9d\xfc\x1b\x42\xa5\x19\x25\x1d\xd9\x53\x8f\xf5\x7b\xe5\x7d\x94\x1f\x50\x7b\x5d\xca\x94\x32\x66\xa1\x11\xbb\xc0\x7e\x15\xa7\xb1\xcd\x1e\x09\xae\xea\x42\x98\x2c\xa2\xe3\x0c\x3c\x24\x7e\x6f\x94\x6d\xc3\x5e\x5c\x4a\xb7\x9a\x00\x72\x5b\xbc\x2e\x0b\xa6\x5e\x15\xcf\xcb\x20\x58\x81\xb9\x20
+.end method
+
+.method <init>()V  access=0x10001
+    invoke-direct            v1, Ljava/lang/Object;-><init>()V
+    new-instance             v0, Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-direct            v0, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+    iput-object              v0, v1, Lzh4;->a Ljava/util/concurrent/ConcurrentHashMap;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\x94~\xa7\x19\xa3y#A\x01\xc2\x88~\x86\x08=8\xf5\xd4,C\xdegs\xf0^\x06\x19\xf0\xdaI\xd6\xcc\x1b\x00' | \x94\x7e\xa7\x19\xa3\x79\x23\x41\x01\xc2\x88\x7e\x86\x08\x3d\x38\xf5\xd4\x2c\x43\xde\x67\x73\xf0\x5e\x06\x19\xf0\xda\x49\xd6\xcc\x1b\x00
+.end method
+
+.method a(Ljava/lang/Class;)Lci4;  access=0x11
+    move-object/from16       v0, v36
+    move-object/from16       v1, v37
+    iget-object              v0, v0, Lzh4;->a Ljava/util/concurrent/ConcurrentHashMap;
+    invoke-virtual           v0, v1, Ljava/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v2
+    if-nez                   v2, +496h
+    sget-object              v2, Lag2;->c Lbx1;
+    sget                     v3, Lzf4;->a I
+    const-class              v3, Lvg4;
+    invoke-virtual           v3, v1, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+    move-result              v4
+    const/4                  v5, 0
+    if-eqz                   v4, +47bh
+    invoke-virtual           v1, v3, Ljava/lang/Class;->asSubclass(Ljava/lang/Class;)Ljava/lang/Class;
+    move-result-object       v3
+    invoke-static            v3, Lvg4;->n(Ljava/lang/Class;)Lvg4;
+    move-result-object       v3
+    const/4                  v4, 3
+    invoke-virtual           v3, v4, Lvg4;->s(I)Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Lbi4;
+    iget                     v6, v3, Lbi4;->d I
+    const/4                  v7, 2
+    and-int/2addr            v6, v7
+    const/4                  v8, 0
+    const/4                  v9, 1
+    if-ne                    v6, v7, +004h
+    move                     v6, v9
+    goto                     +2h
+    move                     v6, v8
+    if-eqz                   v6, +00bh
+    iget-object              v2, v3, Lbi4;->a Lxf4;
+    new-instance             v3, Lxh4;
+    invoke-direct            v3, v2, Lxh4;-><init>(Lxf4;)V
+    goto/16                  +433h
+    invoke-virtual           v3, Lbi4;->a()I
+    move-result              v6
+    add-int/lit8             v6, v6, -1
+    if-eq                    v6, v9, +005h
+    move-object/from16       v19, v2
+    goto                     +3h
+    move-object/from16       v19, v5
+    sget-object              v2, Lwh4;->k Lsun/misc/Unsafe;
+    if-eqz                   v2, +430h
+    instance-of              v6, v3, Lbi4;
+    if-eqz                   v6, +428h
+    iget-object              v5, v3, Lbi4;->b Ljava/lang/String;
+    invoke-virtual           v5, Ljava/lang/String;->length()I
+    move-result              v6
+    invoke-virtual           v5, v8, Ljava/lang/String;->charAt(I)C
+    move-result              v7
+    const                    v10, 55296
+    if-lt                    v7, v10, +00dh
+    move                     v7, v9
+    add-int/lit8             v11, v7, 1
+    invoke-virtual           v5, v7, Ljava/lang/String;->charAt(I)C
+    move-result              v7
+    if-lt                    v7, v10, +005h
+    move                     v7, v11
+    goto                     -9h
+    move                     v11, v9
+    add-int/lit8             v7, v11, 1
+    invoke-virtual           v5, v11, Ljava/lang/String;->charAt(I)C
+    move-result              v11
+    if-lt                    v11, v10, +019h
+    and-int/lit16            v11, v11, 8191
+    const/16                 v13, 13
+    add-int/lit8             v14, v7, 1
+    invoke-virtual           v5, v7, Ljava/lang/String;->charAt(I)C
+    move-result              v7
+    if-lt                    v7, v10, +00ah
+    and-int/lit16            v7, v7, 8191
+    shl-int/2addr            v7, v13
+    or-int/2addr             v11, v7
+    add-int/lit8             v13, v13, 13
+    move                     v7, v14
+    goto                     -fh
+    shl-int/2addr            v7, v13
+    or-int/2addr             v11, v7
+    move                     v7, v14
+    if-nez                   v11, +014h
+    sget-object              v11, Lwh4;->j [I
+    move/from16              v36, v4
+    move                     v4, v8
+    move                     v13, v4
+    move                     v14, v13
+    move                     v15, v14
+    move/from16              v17, v15
+    move/from16              v20, v17
+    move-object/from16       v16, v11
+    move/from16              v11, v20
+    goto/16                  +123h
+    add-int/lit8             v11, v7, 1
+    invoke-virtual           v5, v7, Ljava/lang/String;->charAt(I)C
+    move-result              v7
+    if-lt                    v7, v10, +019h
+    and-int/lit16            v7, v7, 8191
+    const/16                 v13, 13
+    add-int/lit8             v14, v11, 1
+    invoke-virtual           v5, v11, Ljava/lang/String;->charAt(I)C
+    move-result              v11
+    if-lt                    v11, v10, +00ah
+    and-int/lit16            v11, v11, 8191
+    shl-int/2addr            v11, v13
+    or-int/2addr             v7, v11
+    add-int/lit8             v13, v13, 13
+    move                     v11, v14
+    goto                     -fh
+    shl-int/2addr            v11, v13
+    or-int/2addr             v7, v11
+    move                     v11, v14
+    add-int/lit8             v13, v11, 1
+    invoke-virtual           v5, v11, Ljava/lang/String;->charAt(I)C
+    move-result              v11
+    if-lt                    v11, v10, +019h
+    and-int/lit16            v11, v11, 8191
+    const/16                 v14, 13
+    add-int/lit8             v15, v13, 1
+    invoke-virtual           v5, v13, Ljava/lang/String;->charAt(I)C
+    move-result              v13
+    if-lt                    v13, v10, +00ah
+    and-int/lit16            v13, v13, 8191
+    shl-int/2addr            v13, v14
+    or-int/2addr             v11, v13
+    add-int/lit8             v14, v14, 13
+    move                     v13, v15
+    goto                     -fh
+    shl-int/2addr            v13, v14
+    or-int/2addr             v11, v13
+    move                     v13, v15
+    add-int/lit8             v14, v13, 1
+    invoke-virtual           v5, v13, Ljava/lang/String;->charAt(I)C
+    move-result              v13
+    if-lt                    v13, v10, +01bh
+    and-int/lit16            v13, v13, 8191
+    const/16                 v15, 13
+    add-int/lit8             v16, v14, 1
+    invoke-virtual           v5, v14, Ljava/lang/String;->charAt(I)C
+    move-result              v14
+    if-lt                    v14, v10, +00bh
+    and-int/lit16            v14, v14, 8191
+    shl-int/2addr            v14, v15
+    or-int/2addr             v13, v14
+    add-int/lit8             v15, v15, 13
+    move/from16              v14, v16
+    goto                     -10h
+    shl-int/2addr            v14, v15
+    or-int/2addr             v13, v14
+    move/from16              v14, v16
+    add-int/lit8             v15, v14, 1
+    invoke-virtual           v5, v14, Ljava/lang/String;->charAt(I)C
+    move-result              v14
+    if-lt                    v14, v10, +01dh
+    and-int/lit16            v14, v14, 8191
+    const/16                 v16, 13
+    add-int/lit8             v17, v15, 1
+    invoke-virtual           v5, v15, Ljava/lang/String;->charAt(I)C
+    move-result              v15
+    if-lt                    v15, v10, +00ch
+    and-int/lit16            v15, v15, 8191
+    shl-int                  v15, v15, v16
+    or-int/2addr             v14, v15
+    add-int/lit8             v16, v16, 13
+    move/from16              v15, v17
+    goto                     -11h
+    shl-int                  v15, v15, v16
+    or-int/2addr             v14, v15
+    move/from16              v15, v17
+    add-int/lit8             v16, v15, 1
+    invoke-virtual           v5, v15, Ljava/lang/String;->charAt(I)C
+    move-result              v15
+    if-lt                    v15, v10, +022h
+    and-int/lit16            v15, v15, 8191
+    move/from16              v36, v4
+    move/from16              v4, v16
+    const/16                 v16, 13
+    add-int/lit8             v17, v4, 1
+    invoke-virtual           v5, v4, Ljava/lang/String;->charAt(I)C
+    move-result              v4
+    if-lt                    v4, v10, +00ch
+    and-int/lit16            v4, v4, 8191
+    shl-int                  v4, v4, v16
+    or-int/2addr             v15, v4
+    add-int/lit8             v16, v16, 13
+    move/from16              v4, v17
+    goto                     -11h
+    shl-int                  v4, v4, v16
+    or-int/2addr             v15, v4
+    move/from16              v4, v17
+    goto                     +5h
+    move/from16              v36, v4
+    move/from16              v4, v16
+    add-int/lit8             v16, v4, 1
+    invoke-virtual           v5, v4, Ljava/lang/String;->charAt(I)C
+    move-result              v4
+    if-lt                    v4, v10, +020h
+    and-int/lit16            v4, v4, 8191
+    move/from16              v8, v16
+    const/16                 v16, 13
+    add-int/lit8             v18, v8, 1
+    invoke-virtual           v5, v8, Ljava/lang/String;->charAt(I)C
+    move-result              v8
+    if-lt                    v8, v10, +00ch
+    and-int/lit16            v8, v8, 8191
+    shl-int                  v8, v8, v16
+    or-int/2addr             v4, v8
+    add-int/lit8             v16, v16, 13
+    move/from16              v8, v18
+    goto                     -11h
+    shl-int                  v8, v8, v16
+    or-int/2addr             v4, v8
+    move/from16              v8, v18
+    goto                     +3h
+    move/from16              v8, v16
+    add-int/lit8             v16, v8, 1
+    invoke-virtual           v5, v8, Ljava/lang/String;->charAt(I)C
+    move-result              v8
+    if-lt                    v8, v10, +00dh
+    move/from16              v8, v16
+    add-int/lit8             v16, v8, 1
+    invoke-virtual           v5, v8, Ljava/lang/String;->charAt(I)C
+    move-result              v8
+    if-lt                    v8, v10, +003h
+    goto                     -ah
+    move/from16              v8, v16
+    add-int/lit8             v16, v8, 1
+    invoke-virtual           v5, v8, Ljava/lang/String;->charAt(I)C
+    move-result              v8
+    if-lt                    v8, v10, +01fh
+    and-int/lit16            v8, v8, 8191
+    move/from16              v12, v16
+    const/16                 v16, 13
+    add-int/lit8             v20, v12, 1
+    invoke-virtual           v5, v12, Ljava/lang/String;->charAt(I)C
+    move-result              v12
+    if-lt                    v12, v10, +00ch
+    and-int/lit16            v12, v12, 8191
+    shl-int                  v12, v12, v16
+    or-int/2addr             v8, v12
+    add-int/lit8             v16, v16, 13
+    move/from16              v12, v20
+    goto                     -11h
+    shl-int                  v12, v12, v16
+    or-int/2addr             v8, v12
+    move/from16              v16, v20
+    add-int                  v12, v8, v4
+    add-int/2addr            v12, v7
+    add-int                  v20, v7, v7
+    add-int                  v20, v20, v11
+    new-array                v11, v12, [I
+    move/from16              v17, v8
+    move                     v8, v7
+    move/from16              v7, v16
+    move-object/from16       v16, v11
+    const/4                  v11, 0
+    iget-object              v12, v3, Lbi4;->c [Ljava/lang/Object;
+    iget-object              v11, v3, Lbi4;->a Lxf4;
+    invoke-virtual           v11, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-result-object       v11
+    add-int                  v4, v17, v4
+    add-int                  v9, v15, v15
+    mul-int/lit8             v15, v15, 3
+    new-array                v15, v15, [I
+    new-array                v9, v9, [Ljava/lang/Object;
+    move/from16              v24, v4
+    move/from16              v25, v17
+    const/16                 v22, 0
+    const/16                 v23, 0
+    if-ge                    v7, v6, +281h
+    add-int/lit8             v26, v7, 1
+    invoke-virtual           v5, v7, Ljava/lang/String;->charAt(I)C
+    move-result              v7
+    if-lt                    v7, v10, +027h
+    and-int/lit16            v7, v7, 8191
+    move/from16              v10, v26
+    const/16                 v26, 13
+    add-int/lit8             v27, v10, 1
+    invoke-virtual           v5, v10, Ljava/lang/String;->charAt(I)C
+    move-result              v10
+    move/from16              v28, v4
+    const                    v4, 55296
+    if-lt                    v10, v4, +00eh
+    and-int/lit16            v4, v10, 8191
+    shl-int                  v4, v4, v26
+    or-int/2addr             v7, v4
+    add-int/lit8             v26, v26, 13
+    move/from16              v10, v27
+    move/from16              v4, v28
+    goto                     -18h
+    shl-int                  v4, v10, v26
+    or-int/2addr             v7, v4
+    move/from16              v4, v27
+    goto                     +5h
+    move/from16              v28, v4
+    move/from16              v4, v26
+    add-int/lit8             v10, v4, 1
+    invoke-virtual           v5, v4, Ljava/lang/String;->charAt(I)C
+    move-result              v4
+    move/from16              v26, v6
+    const                    v6, 55296
+    if-lt                    v4, v6, +020h
+    and-int/lit16            v4, v4, 8191
+    const/16                 v27, 13
+    add-int/lit8             v29, v10, 1
+    invoke-virtual           v5, v10, Ljava/lang/String;->charAt(I)C
+    move-result              v10
+    if-lt                    v10, v6, +00fh
+    and-int/lit16            v6, v10, 8191
+    shl-int                  v6, v6, v27
+    or-int/2addr             v4, v6
+    add-int/lit8             v27, v27, 13
+    move/from16              v10, v29
+    const                    v6, 55296
+    goto                     -14h
+    shl-int                  v6, v10, v27
+    or-int/2addr             v4, v6
+    move/from16              v10, v29
+    and-int/lit16            v6, v4, 1024
+    if-eqz                   v6, +008h
+    add-int/lit8             v6, v22, 1
+    aput                     v23, v16, v22
+    move/from16              v22, v6
+    and-int/lit16            v6, v4, 255
+    move/from16              v27, v7
+    and-int/lit16            v7, v4, 2048
+    move/from16              v29, v7
+    const/16                 v7, 51
+    if-lt                    v6, v7, +0bfh
+    add-int/lit8             v7, v10, 1
+    invoke-virtual           v5, v10, Ljava/lang/String;->charAt(I)C
+    move-result              v10
+    move/from16              v30, v7
+    const                    v7, 55296
+    if-lt                    v10, v7, +029h
+    and-int/lit16            v10, v10, 8191
+    move/from16              v33, v30
+    move/from16              v30, v10
+    move/from16              v10, v33
+    const/16                 v33, 13
+    add-int/lit8             v34, v10, 1
+    invoke-virtual           v5, v10, Ljava/lang/String;->charAt(I)C
+    move-result              v10
+    if-lt                    v10, v7, +010h
+    and-int/lit16            v7, v10, 8191
+    shl-int                  v7, v7, v33
+    or-int                   v30, v30, v7
+    add-int/lit8             v33, v33, 13
+    move/from16              v10, v34
+    const                    v7, 55296
+    goto                     -15h
+    shl-int                  v7, v10, v33
+    or-int                   v10, v30, v7
+    move/from16              v7, v34
+    goto                     +3h
+    move/from16              v7, v30
+    move/from16              v30, v7
+    add-int/lit8             v7, v6, -51
+    move/from16              v33, v8
+    const/16                 v8, 9
+    if-eq                    v7, v8, +006h
+    const/16                 v8, 17
+    if-ne                    v7, v8, +004h
+    const/4                  v8, 1
+    goto                     +22h
+    const/16                 v8, 12
+    if-ne                    v7, v8, +01ch
+    invoke-virtual           v3, Lbi4;->a()I
+    move-result              v7
+    const/4                  v8, 1
+    if-eq                    v7, v8, +007h
+    if-eqz                   v29, +003h
+    goto                     +3h
+    const/4                  v7, 0
+    goto                     +1fh
+    add-int/lit8             v7, v20, 1
+    div-int/lit8             v21, v23, 3
+    add-int                  v21, v21, v21
+    add-int/lit8             v21, v21, 1
+    aget-object              v20, v12, v20
+    aput-object              v20, v9, v21
+    move/from16              v20, v7
+    move/from16              v7, v29
+    goto                     +eh
+    add-int/lit8             v7, v20, 1
+    div-int/lit8             v21, v23, 3
+    add-int                  v21, v21, v21
+    add-int/lit8             v31, v21, 1
+    aget-object              v8, v12, v20
+    aput-object              v8, v9, v31
+    goto                     -11h
+    add-int/2addr            v10, v10
+    aget-object              v8, v12, v10
+    move/from16              v29, v7
+    instance-of              v7, v8, Ljava/lang/reflect/Field;
+    if-eqz                   v7, +005h
+    check-cast               v8, Ljava/lang/reflect/Field;
+    goto                     +fh
+    check-cast               v8, Ljava/lang/String;
+    invoke-static            v11, v8, Lwh4;->y(Ljava/lang/Class; Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object       v8
+    aput-object              v8, v12, v10
+    add-int/lit8             v7, v24, 1
+    aput                     v23, v16, v24
+    move/from16              v24, v7
+    invoke-virtual           v2, v8, Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J
+    move-result-wide         v7
+    long-to-int              v7, v7
+    add-int/lit8             v10, v10, 1
+    aget-object              v8, v12, v10
+    move/from16              v31, v7
+    instance-of              v7, v8, Ljava/lang/reflect/Field;
+    if-eqz                   v7, +005h
+    check-cast               v8, Ljava/lang/reflect/Field;
+    goto                     +9h
+    check-cast               v8, Ljava/lang/String;
+    invoke-static            v11, v8, Lwh4;->y(Ljava/lang/Class; Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object       v8
+    aput-object              v8, v12, v10
+    invoke-virtual           v2, v8, Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J
+    move-result-wide         v7
+    long-to-int              v7, v7
+    move/from16              v21, v6
+    move                     v10, v7
+    move/from16              v7, v29
+    move/from16              v8, v31
+    move-object/from16       v31, v9
+    move/from16              v9, v30
+    move-object/from16       v30, v5
+    const/4                  v5, 0
+    goto/16                  +112h
+    move/from16              v33, v8
+    add-int/lit8             v7, v20, 1
+    aget-object              v8, v12, v20
+    check-cast               v8, Ljava/lang/String;
+    invoke-static            v11, v8, Lwh4;->y(Ljava/lang/Class; Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object       v8
+    move/from16              v30, v7
+    const/16                 v7, 9
+    if-eq                    v6, v7, +006h
+    const/16                 v7, 17
+    if-ne                    v6, v7, +007h
+    move-object/from16       v31, v9
+    const/4                  v9, 1
+    goto/16                  +07eh
+    const/16                 v7, 27
+    if-eq                    v6, v7, +06ch
+    const/16                 v7, 49
+    if-ne                    v6, v7, +009h
+    add-int/lit8             v20, v20, 2
+    move-object/from16       v31, v9
+    const/4                  v9, 1
+    goto/16                  +066h
+    const/16                 v7, 12
+    if-eq                    v6, v7, +03ch
+    const/16                 v7, 30
+    if-eq                    v6, v7, +038h
+    const/16                 v7, 44
+    if-ne                    v6, v7, +003h
+    goto                     +32h
+    const/16                 v7, 50
+    if-ne                    v6, v7, +02bh
+    add-int/lit8             v7, v20, 2
+    add-int/lit8             v31, v25, 1
+    aput                     v23, v16, v25
+    div-int/lit8             v25, v23, 3
+    aget-object              v30, v12, v30
+    add-int                  v25, v25, v25
+    aput-object              v30, v9, v25
+    if-eqz                   v29, +013h
+    add-int/lit8             v25, v25, 1
+    add-int/lit8             v20, v20, 3
+    aget-object              v7, v12, v7
+    aput-object              v7, v9, v25
+    move/from16              v21, v10
+    move/from16              v7, v29
+    move/from16              v25, v31
+    move-object/from16       v31, v9
+    goto                     +4ch
+    move/from16              v20, v7
+    move/from16              v21, v10
+    move/from16              v25, v31
+    const/4                  v7, 0
+    goto                     -ah
+    move-object/from16       v31, v9
+    const/4                  v9, 1
+    goto                     +3ah
+    invoke-virtual           v3, Lbi4;->a()I
+    move-result              v7
+    move-object/from16       v31, v9
+    const/4                  v9, 1
+    if-eq                    v7, v9, +00bh
+    if-eqz                   v29, +003h
+    goto                     +7h
+    move/from16              v21, v10
+    move/from16              v20, v30
+    const/4                  v7, 0
+    goto                     +2eh
+    add-int/lit8             v20, v20, 2
+    div-int/lit8             v7, v23, 3
+    add-int/2addr            v7, v7
+    add-int/2addr            v7, v9
+    aget-object              v21, v12, v30
+    aput-object              v21, v31, v7
+    move/from16              v21, v10
+    move/from16              v7, v29
+    goto                     +1fh
+    move-object/from16       v31, v9
+    const/4                  v9, 1
+    add-int/lit8             v20, v20, 2
+    div-int/lit8             v7, v23, 3
+    add-int/2addr            v7, v7
+    add-int/2addr            v7, v9
+    aget-object              v21, v12, v30
+    aput-object              v21, v31, v7
+    goto                     -12h
+    div-int/lit8             v7, v23, 3
+    add-int/2addr            v7, v7
+    add-int/2addr            v7, v9
+    invoke-virtual           v8, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
+    move-result-object       v20
+    aput-object              v20, v31, v7
+    move/from16              v21, v10
+    move/from16              v7, v29
+    move/from16              v20, v30
+    invoke-virtual           v2, v8, Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J
+    move-result-wide         v9
+    long-to-int              v8, v9
+    and-int/lit16            v9, v4, 4096
+    const                    v10, 1048575
+    if-eqz                   v9, +057h
+    const/16                 v9, 17
+    if-gt                    v6, v9, +053h
+    add-int/lit8             v10, v21, 1
+    move/from16              v9, v21
+    invoke-virtual           v5, v9, Ljava/lang/String;->charAt(I)C
+    move-result              v9
+    move/from16              v21, v6
+    const                    v6, 55296
+    if-lt                    v9, v6, +01dh
+    and-int/lit16            v9, v9, 8191
+    const/16                 v30, 13
+    add-int/lit8             v32, v10, 1
+    invoke-virtual           v5, v10, Ljava/lang/String;->charAt(I)C
+    move-result              v10
+    if-lt                    v10, v6, +00ch
+    and-int/lit16            v10, v10, 8191
+    shl-int                  v10, v10, v30
+    or-int/2addr             v9, v10
+    add-int/lit8             v30, v30, 13
+    move/from16              v10, v32
+    goto                     -11h
+    shl-int                  v10, v10, v30
+    or-int/2addr             v9, v10
+    move/from16              v10, v32
+    add-int                  v30, v33, v33
+    div-int/lit8             v32, v9, 32
+    add-int                  v32, v32, v30
+    aget-object              v6, v12, v32
+    move-object/from16       v30, v5
+    instance-of              v5, v6, Ljava/lang/reflect/Field;
+    if-eqz                   v5, +005h
+    check-cast               v6, Ljava/lang/reflect/Field;
+    goto                     +9h
+    check-cast               v6, Ljava/lang/String;
+    invoke-static            v11, v6, Lwh4;->y(Ljava/lang/Class; Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object       v6
+    aput-object              v6, v12, v32
+    invoke-virtual           v2, v6, Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J
+    move-result-wide         v5
+    long-to-int              v5, v5
+    rem-int/lit8             v9, v9, 32
+    move/from16              v35, v10
+    move                     v10, v5
+    move                     v5, v9
+    move/from16              v9, v35
+    goto                     +9h
+    move-object/from16       v30, v5
+    move/from16              v9, v21
+    move/from16              v21, v6
+    goto/16                  -111h
+    add-int/lit8             v6, v23, 1
+    aput                     v27, v15, v23
+    add-int/lit8             v27, v23, 2
+    move-object/from16       v32, v2
+    and-int/lit16            v2, v4, 512
+    if-eqz                   v2, +005h
+    const/high16             v2, 536870912
+    goto                     +2h
+    const/4                  v2, 0
+    and-int/lit16            v4, v4, 256
+    if-eqz                   v4, +005h
+    const/high16             v4, 268435456
+    goto                     +2h
+    const/4                  v4, 0
+    if-eqz                   v7, +005h
+    const/high16             v7, -2147483648
+    goto                     +2h
+    const/4                  v7, 0
+    shl-int/lit8             v21, v21, 20
+    or-int/2addr             v2, v4
+    or-int/2addr             v2, v7
+    or-int                   v2, v2, v21
+    or-int/2addr             v2, v8
+    aput                     v2, v15, v6
+    add-int/lit8             v23, v23, 3
+    shl-int/lit8             v2, v5, 20
+    or-int/2addr             v2, v10
+    aput                     v2, v15, v27
+    move                     v7, v9
+    move/from16              v6, v26
+    move/from16              v4, v28
+    move-object/from16       v5, v30
+    move-object/from16       v9, v31
+    move-object/from16       v2, v32
+    move/from16              v8, v33
+    const                    v10, 55296
+    goto/16                  -27fh
+    move/from16              v28, v4
+    move-object/from16       v31, v9
+    new-instance             v10, Lwh4;
+    iget-object              v2, v3, Lbi4;->a Lxf4;
+    move-object              v11, v15
+    move/from16              v18, v28
+    move-object/from16       v12, v31
+    move-object              v15, v2
+    invoke-direct/range      v10 ... v19, Lwh4;-><init>([I [Ljava/lang/Object; I I Lxf4; [I I I Lbx1;)V
+    move-object              v3, v10
+    invoke-virtual           v0, v1, v3, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lci4;
+    if-eqz                   v0, +003h
+    return-object            v0
+    return-object            v3
+    invoke-static            Lnk2;->a()V
+    return-object            v5
+    const-string             v0, "Lite gencode is primarily intended for Android use and uses sun.misc.Unsafe which is not available in the current environment. To run in this environment, you may need to switch to standard gencode."
+    invoke-static            v0, Luc0;->c(Ljava/lang/String;)V
+    return-object            v5
+    move-exception           v0
+    invoke-virtual           v1, Ljava/lang/Class;->getName()Ljava/lang/String;
+    move-result-object       v1
+    const-string             v2, "Unable to get message info for "
+    invoke-virtual           v2, v1, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v1
+    invoke-static            v1, v0, Lr52;->l(Ljava/lang/String; Ljava/lang/Throwable;)V
+    return-object            v5
+    invoke-virtual           v1, Ljava/lang/Class;->getName()Ljava/lang/String;
+    move-result-object       v0
+    const-string             v1, "Unsupported message type: "
+    invoke-virtual           v1, v0, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-static            v0, Lc;->m(Ljava/lang/String;)V
+    return-object            v5
+    check-cast               v2, Lci4;
+    return-object            v2
+    nop                      
+    fill-array-data-payload  b'\xb7\x8b\x07_\x15\xcc' | \xb7\x8b\x07\x5f\x15\xcc
+.end method

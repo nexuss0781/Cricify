@@ -1,0 +1,496 @@
+# class Lgd2; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <init>(I)V  access=0x11001
+    iput                     v1, v0, Lgd2;->p I
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    return-void              
+    fill-array-data-payload  b'\x9c\xe5!y$)\x8c z\x1c\xca_\xe6\x00' | \x9c\xe5\x21\x79\x24\x29\x8c\x20\x7a\x1c\xca\x5f\xe6\x00
+.end method
+
+.method <init>(Ljava/lang/Object; I)V  access=0x11001
+    iput                     v2, v0, Lgd2;->p I
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    return-void              
+    fill-array-data-payload  b'\xa0<d:x\x832\x00' | \xa0\x3c\x64\x3a\x78\x83\x32\x00
+.end method
+
+.method invoke(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    move-object/from16       v0, v24
+    iget                     v0, v0, Lgd2;->p I
+    const-string             v1, "title"
+    const-string             v2, "id"
+    const-string             v3, "image"
+    sget-object              v4, Lzq;->p Lzq;
+    sget-object              v5, Lzq;->q Lzq;
+    const/4                  v6, 0
+    const/4                  v7, 1
+    sget-object              v9, Liw3;->a Liw3;
+    packed-switch            v0, +0000388h
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    invoke-virtual           v0, v5, Lvm;->b(Lzq;)V
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    invoke-virtual           v0, v4, Lvm;->b(Lzq;)V
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    invoke-virtual           v0, v5, Lvm;->b(Lzq;)V
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Ll70;
+    invoke-static            v0, Lcom/unity3d/ads/core/data/datasource/UniversalRequestDataStoreProvider;->b(Ll70;)Lcom/unity3d/ads/datastore/UniversalRequestStoreOuterClass$UniversalRequestStore;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lel1;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v1, v0, Lel1;->a Lfl1;
+    if-nez                   v1, +005h
+    const-string             v8, "*"
+    goto                     +36h
+    iget-object              v0, v0, Lel1;->b Lcl1;
+    instance-of              v2, v0, Lru3;
+    if-eqz                   v2, +006h
+    move-object              v2, v0
+    check-cast               v2, Lru3;
+    goto                     +2h
+    const/4                  v2, 0
+    if-eqz                   v2, +007h
+    invoke-virtual           v2, v7, Lru3;->a(Z)Ljava/lang/String;
+    move-result-object       v0
+    goto                     +5h
+    invoke-static            v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v1, Ljava/lang/Enum;->ordinal()I
+    move-result              v1
+    if-eqz                   v1, +01ah
+    if-eq                    v1, v7, +011h
+    const/4                  v2, 2
+    if-ne                    v1, v2, +009h
+    const-string             v1, "out "
+    invoke-virtual           v1, v0, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v8
+    goto                     +eh
+    invoke-static            Lc;->a()V
+    const/4                  v8, 0
+    goto                     +9h
+    const-string             v1, "in "
+    invoke-virtual           v1, v0, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v8
+    goto                     +2h
+    move-object              v8, v0
+    return-object            v8
+    move-object/from16       v0, v25
+    check-cast               v0, Lh53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance             v1, Lab3;
+    invoke-direct            v1, Lab3;-><init>()V
+    invoke-interface         v0, Lh53;->g0()Z
+    move-result              v2
+    if-eqz                   v2, +00fh
+    invoke-interface         v0, v6, Lh53;->getLong(I)J
+    move-result-wide         v2
+    long-to-int              v2, v2
+    invoke-static            v2, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v2
+    invoke-virtual           v1, v2, Lab3;->add(Ljava/lang/Object;)Z
+    goto                     -12h
+    invoke-static            v1, Lme4;->b(Lab3;)Lab3;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lh53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v0, Lh53;->g0()Z
+    move-result              v0
+    invoke-static            v0, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/content/res/Resources;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sget-object              v0, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/content/res/Resources;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+    move-result-object       v0
+    iget                     v0, v0, Landroid/content/res/Configuration;->uiMode I
+    and-int/lit8             v0, v0, 48
+    const/16                 v1, 32
+    if-ne                    v0, v1, +003h
+    move                     v6, v7
+    invoke-static            v6, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lxx;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "enabled"
+    sget-object              v2, Luo;->b Lis2;
+    invoke-virtual           v0, v1, v2, v6, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    sget-object              v1, Loj3;->a Loj3;
+    sget-object              v2, Loj3;->b Lis2;
+    invoke-virtual           v0, v3, v2, v6, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    const-string             v3, "link"
+    invoke-virtual           v0, v3, v2, v6, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    sget-object              v2, Lah1;->b Lis2;
+    const-string             v3, "adNumber"
+    invoke-virtual           v0, v3, v2, v6, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    const-string             v3, "showTime"
+    invoke-virtual           v0, v3, v2, v6, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    invoke-static            v1, Lgh1;->R(Lbl1;)Lbl1;
+    move-result-object       v1
+    invoke-interface         v1, Lbl1;->d()Lp93;
+    move-result-object       v1
+    const-string             v2, "links"
+    invoke-virtual           v0, v2, v1, v7, Lxx;->a(Ljava/lang/String; Lp93; Z)V
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Lcom/unity3d/services/core/di/ServicesRegistry;
+    invoke-static            v0, Lcom/unity3d/services/core/di/ServiceProvider;->D1(Lcom/unity3d/services/core/di/ServicesRegistry;)Liw3;
+    move-result-object       v0
+    return-object            v0
+    return-object            v25
+    if-nez                   v25, +003h
+    move                     v6, v7
+    invoke-static            v6, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lb53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v3, "SELECT * FROM playlists"
+    invoke-interface         v0, v3, Lb53;->n0(Ljava/lang/String;)Lh53;
+    move-result-object       v3
+    invoke-static            v3, v2, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v0
+    invoke-static            v3, v1, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v1
+    const-string             v2, "path"
+    invoke-static            v3, v2, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v2
+    new-instance             v4, Ljava/util/ArrayList;
+    invoke-direct            v4, Ljava/util/ArrayList;-><init>()V
+    invoke-interface         v3, Lh53;->g0()Z
+    move-result              v5
+    if-eqz                   v5, +026h
+    invoke-interface         v3, v0, Lh53;->isNull(I)Z
+    move-result              v5
+    if-eqz                   v5, +004h
+    const/4                  v5, 0
+    goto                     +ah
+    invoke-interface         v3, v0, Lh53;->getLong(I)J
+    move-result-wide         v5
+    long-to-int              v5, v5
+    invoke-static            v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v5
+    invoke-interface         v3, v1, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v6
+    invoke-interface         v3, v2, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v7
+    new-instance             v9, Lws1;
+    invoke-direct            v9, v6, v7, v5, Lws1;-><init>(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Integer;)V
+    invoke-virtual           v4, v9, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto                     -27h
+    move-exception           v0
+    goto                     +5h
+    invoke-interface         v3, Ljava/lang/AutoCloseable;->close()V
+    return-object            v4
+    invoke-interface         v3, Ljava/lang/AutoCloseable;->close()V
+    throw                    v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    const-string             v1, "Mozilla/5.0"
+    iget-object              v2, v0, Lvm;->c Lokhttp3/Request$Builder;
+    const-string             v3, "User-Agent"
+    invoke-virtual           v2, v3, v1, Lokhttp3/Request$Builder;->addHeader(Ljava/lang/String; Ljava/lang/String;)Lokhttp3/Request$Builder;
+    iget-object              v0, v0, Lvm;->c Lokhttp3/Request$Builder;
+    const-class              v1, Lzq;
+    sget-object              v2, Lzq;->r Lzq;
+    invoke-virtual           v0, v1, v2, Lokhttp3/Request$Builder;->tag(Ljava/lang/Class; Ljava/lang/Object;)Lokhttp3/Request$Builder;
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Ljava/lang/String;
+    invoke-virtual           v0, Ljava/lang/String;->length()I
+    move-result              v1
+    if-lez                   v1, +02fh
+    new-instance             v1, Ljava/lang/StringBuilder;
+    invoke-direct            v1, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual           v0, v6, Ljava/lang/String;->charAt(I)C
+    move-result              v2
+    invoke-static            v2, Ljava/lang/Character;->isLowerCase(C)Z
+    move-result              v3
+    if-eqz                   v3, +00eh
+    invoke-static            Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v2, v3, Ljy3;->w(C Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v2
+    goto                     +5h
+    invoke-static            v2, Ljava/lang/String;->valueOf(C)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, v7, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    invoke-virtual           v0, v4, Lvm;->b(Lzq;)V
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Lsx3;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v0, Lvm;->c Lokhttp3/Request$Builder;
+    const-string             v1, "Referer"
+    const-string             v2, "https://dokoplay.xyz"
+    invoke-virtual           v0, v1, v2, Lokhttp3/Request$Builder;->header(Ljava/lang/String; Ljava/lang/String;)Lokhttp3/Request$Builder;
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Ljava/lang/String;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, Ljava/lang/String;->length()I
+    move-result              v1
+    if-lez                   v1, +02fh
+    new-instance             v1, Ljava/lang/StringBuilder;
+    invoke-direct            v1, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual           v0, v6, Ljava/lang/String;->charAt(I)C
+    move-result              v2
+    invoke-static            v2, Ljava/lang/Character;->isLowerCase(C)Z
+    move-result              v3
+    if-eqz                   v3, +00eh
+    invoke-static            Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+    move-result-object       v3
+    invoke-virtual           v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static            v2, v3, Ljy3;->w(C Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object       v2
+    goto                     +5h
+    invoke-static            v2, Ljava/lang/String;->valueOf(C)Ljava/lang/String;
+    move-result-object       v2
+    invoke-virtual           v1, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual           v0, v7, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v1, v0, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v1, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v0
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lb53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v4, "SELECT * FROM notifications"
+    invoke-interface         v0, v4, Lb53;->n0(Ljava/lang/String;)Lh53;
+    move-result-object       v4
+    invoke-static            v4, v2, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v0
+    invoke-static            v4, v1, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v1
+    const-string             v2, "body"
+    invoke-static            v4, v2, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v2
+    invoke-static            v4, v3, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v3
+    const-string             v5, "type"
+    invoke-static            v4, v5, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v5
+    const-string             v9, "query"
+    invoke-static            v4, v9, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v9
+    const-string             v10, "date"
+    invoke-static            v4, v10, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v10
+    const-string             v11, "isViewed"
+    invoke-static            v4, v11, Lng1;->j(Lh53; Ljava/lang/String;)I
+    move-result              v11
+    new-instance             v12, Ljava/util/ArrayList;
+    invoke-direct            v12, Ljava/util/ArrayList;-><init>()V
+    invoke-interface         v4, Lh53;->g0()Z
+    move-result              v13
+    if-eqz                   v13, +055h
+    invoke-interface         v4, v0, Lh53;->getLong(I)J
+    move-result-wide         v13
+    long-to-int              v13, v13
+    invoke-interface         v4, v1, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v17
+    invoke-interface         v4, v2, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v18
+    invoke-interface         v4, v3, Lh53;->isNull(I)Z
+    move-result              v14
+    if-eqz                   v14, +005h
+    const/16                 v19, 0
+    goto                     +7h
+    invoke-interface         v4, v3, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v14
+    move-object/from16       v19, v14
+    invoke-interface         v4, v5, Lh53;->getLong(I)J
+    move-result-wide         v14
+    long-to-int              v14, v14
+    invoke-interface         v4, v9, Lh53;->isNull(I)Z
+    move-result              v15
+    if-eqz                   v15, +005h
+    const/16                 v21, 0
+    goto                     +7h
+    invoke-interface         v4, v9, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v15
+    move-object/from16       v21, v15
+    invoke-interface         v4, v10, Lh53;->W(I)Ljava/lang/String;
+    move-result-object       v22
+    move/from16              v25, v9
+    invoke-interface         v4, v11, Lh53;->getLong(I)J
+    move-result-wide         v8
+    long-to-int              v8, v8
+    if-eqz                   v8, +005h
+    move/from16              v23, v7
+    goto                     +3h
+    move/from16              v23, v6
+    new-instance             v15, Lsh2;
+    move/from16              v16, v13
+    move/from16              v20, v14
+    invoke-direct/range      v15 ... v23, Lsh2;-><init>(I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; I Ljava/lang/String; Ljava/lang/String; Z)V
+    invoke-virtual           v12, v15, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    move/from16              v9, v25
+    goto                     -56h
+    move-exception           v0
+    goto                     +5h
+    invoke-interface         v4, Ljava/lang/AutoCloseable;->close()V
+    return-object            v12
+    invoke-interface         v4, Ljava/lang/AutoCloseable;->close()V
+    throw                    v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lb53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "UPDATE notifications SET isViewed = ? WHERE type = 0"
+    invoke-interface         v0, v1, Lb53;->n0(Ljava/lang/String;)Lh53;
+    move-result-object       v1
+    const-wide/16            v2, 1
+    invoke-interface         v1, v7, v2, v3, Lh53;->b(I J)V
+    invoke-interface         v1, Lh53;->g0()Z
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    return-object            v9
+    move-exception           v0
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    throw                    v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lb53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "SELECT COUNT(*) FROM notifications WHERE isViewed = 0"
+    invoke-interface         v0, v1, Lb53;->n0(Ljava/lang/String;)Lh53;
+    move-result-object       v1
+    invoke-interface         v1, Lh53;->g0()Z
+    move-result              v0
+    if-eqz                   v0, +015h
+    invoke-interface         v1, v6, Lh53;->isNull(I)Z
+    move-result              v0
+    if-eqz                   v0, +003h
+    goto                     +dh
+    invoke-interface         v1, v6, Lh53;->getLong(I)J
+    move-result-wide         v2
+    long-to-int              v0, v2
+    invoke-static            v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object       v8
+    goto                     +4h
+    move-exception           v0
+    goto                     +6h
+    const/4                  v8, 0
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    return-object            v8
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    throw                    v0
+    move-object/from16       v0, v25
+    check-cast               v0, Lb53;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string             v1, "DELETE FROM notifications"
+    invoke-interface         v0, v1, Lb53;->n0(Ljava/lang/String;)Lh53;
+    move-result-object       v1
+    invoke-interface         v1, Lh53;->g0()Z
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    return-object            v9
+    move-exception           v0
+    invoke-interface         v1, Ljava/lang/AutoCloseable;->close()V
+    throw                    v0
+    move-object/from16       v0, v25
+    check-cast               v0, Ljava/lang/Throwable;
+    return-object            v9
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/view/View;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const                    v1, 2131362470
+    invoke-virtual           v0, v1, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+    move-result-object       v0
+    instance-of              v1, v0, Ljava/lang/ref/WeakReference;
+    if-eqz                   v1, +00ch
+    check-cast               v0, Ljava/lang/ref/WeakReference;
+    invoke-virtual           v0, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    move-result-object       v0
+    move-object              v8, v0
+    check-cast               v8, Lod2;
+    goto                     +ah
+    instance-of              v1, v0, Lod2;
+    if-eqz                   v1, +006h
+    move-object              v8, v0
+    check-cast               v8, Lod2;
+    goto                     +2h
+    const/4                  v8, 0
+    return-object            v8
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/view/View;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    move-result-object       v0
+    instance-of              v1, v0, Landroid/view/View;
+    if-eqz                   v1, +006h
+    move-object              v8, v0
+    check-cast               v8, Landroid/view/View;
+    goto                     +2h
+    const/4                  v8, 0
+    return-object            v8
+    move-object/from16       v0, v25
+    check-cast               v0, Ljd2;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    instance-of              v1, v0, Lld2;
+    if-eqz                   v1, +00dh
+    check-cast               v0, Lld2;
+    iget-object              v1, v0, Lld2;->v Ls75;
+    iget                     v1, v1, Ls75;->q I
+    invoke-virtual           v0, v1, Lld2;->i(I)Ljd2;
+    move-result-object       v8
+    goto                     +2h
+    const/4                  v8, 0
+    return-object            v8
+    move-object/from16       v0, v25
+    check-cast               v0, Ljd2;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v0, Ljd2;->r Lld2;
+    return-object            v0
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/content/Context;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    instance-of              v1, v0, Landroid/app/Activity;
+    if-eqz                   v1, +006h
+    move-object              v8, v0
+    check-cast               v8, Landroid/app/Activity;
+    goto                     +2h
+    const/4                  v8, 0
+    return-object            v8
+    move-object/from16       v0, v25
+    check-cast               v0, Landroid/content/Context;
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    instance-of              v1, v0, Landroid/content/ContextWrapper;
+    if-eqz                   v1, +005h
+    check-cast               v0, Landroid/content/ContextWrapper;
+    goto                     +2h
+    const/4                  v0, 0
+    if-eqz                   v0, +007h
+    invoke-virtual           v0, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+    move-result-object       v8
+    goto                     +2h
+    const/4                  v8, 0
+    return-object            v8
+    packed-switch-payload    0 1 2 3 4 5 6 7 8 9 a b c d e f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c
+    fill-array-data-payload  b'\xad\x14\xefFg\xf4\x19\\\x83\x854\xcd\x07\xad' | \xad\x14\xef\x46\x67\xf4\x19\x5c\x83\x85\x34\xcd\x07\xad
+.end method

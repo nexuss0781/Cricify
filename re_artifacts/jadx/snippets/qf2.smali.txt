@@ -1,0 +1,269 @@
+# class Lqf2; extends Ljava/lang/Object;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lqf2;
+    invoke-direct            v0, Ljava/lang/Object;-><init>()V
+    sput-object              v0, Lqf2;->a Lqf2;
+    return-void              
+    fill-array-data-payload  b"x\xca\x87[`C\xfbW\xbbA\xf42\x7f'\x16\x00" | \x78\xca\x87\x5b\x60\x43\xfb\x57\xbb\x41\xf4\x32\x7f\x27\x16\x00
+.end method
+
+.method a(Lokhttp3/Interceptor$Chain;)V  access=0x9
+    sget-object              v0, Ljf2;->g Ljava/util/concurrent/ConcurrentLinkedQueue;
+    new-instance             v1, Ljava/lang/ref/WeakReference;
+    invoke-interface         v2, Lokhttp3/Interceptor$Chain;->call()Lokhttp3/Call;
+    move-result-object       v2
+    invoke-direct            v1, v2, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-virtual           v0, v1, Ljava/util/concurrent/ConcurrentLinkedQueue;->add(Ljava/lang/Object;)Z
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\x19\x18W \x864\xd0\x01u;\x99;1\xde\xb8x\x1b\xf7\xf4fx\xf4\xb9\x160\x81\xddq2J\x1dQ@\x8a\xa2=\x82-J\xe8\xd9\x1c\xfd\xa4)SCi\xa83\xd3\x00' | \x19\x18\x57\x20\x86\x34\xd0\x01\x75\x3b\x99\x3b\x31\xde\xb8\x78\x1b\xf7\xf4\x66\x78\xf4\xb9\x16\x30\x81\xdd\x71\x32\x4a\x1d\x51\x40\x8a\xa2\x3d\x82\x2d\x4a\xe8\xd9\x1c\xfd\xa4\x29\x53\x43\x69\xa8\x33\xd3\x00
+.end method
+
+.method b(Lokhttp3/Interceptor$Chain;)V  access=0x9
+    sget-object              v0, Ljf2;->g Ljava/util/concurrent/ConcurrentLinkedQueue;
+    invoke-virtual           v0, Ljava/util/concurrent/ConcurrentLinkedQueue;->iterator()Ljava/util/Iterator;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v0, Ljava/util/Iterator;->hasNext()Z
+    move-result              v1
+    if-eqz                   v1, +021h
+    invoke-interface         v0, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Ljava/lang/ref/WeakReference;
+    invoke-virtual           v1, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+    move-result-object       v1
+    check-cast               v1, Lokhttp3/Call;
+    if-nez                   v1, +006h
+    invoke-interface         v0, Ljava/util/Iterator;->remove()V
+    goto                     -17h
+    invoke-interface         v3, Lokhttp3/Interceptor$Chain;->call()Lokhttp3/Call;
+    move-result-object       v2
+    invoke-virtual           v1, v2, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result              v1
+    if-eqz                   v1, -020h
+    invoke-interface         v0, Ljava/util/Iterator;->remove()V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'(-\xbat=J\xd0qGF\r\x15\xdbE`\xe0\xb5\x96o\xb6\x8b\xb360\x90\x00' | \x28\x2d\xba\x74\x3d\x4a\xd0\x71\x47\x46\x0d\x15\xdb\x45\x60\xe0\xb5\x96\x6f\xb6\x8b\xb3\x36\x30\x90\x00
+.end method
+
+.method intercept(Lokhttp3/Interceptor$Chain;)Lokhttp3/Response;  access=0x11
+    invoke-virtual           v10, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface         v10, Lokhttp3/Interceptor$Chain;->request()Lokhttp3/Request;
+    move-result-object       v9
+    invoke-virtual           v9, Lokhttp3/Request;->body()Lokhttp3/RequestBody;
+    move-result-object       v0
+    const/4                  v1, 0
+    if-eqz                   v0, +010h
+    const-class              v2, Lfg2;
+    invoke-virtual           v9, v2, Lokhttp3/Request;->tag(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/util/concurrent/ConcurrentLinkedQueue;
+    new-instance             v3, Lrf2;
+    invoke-direct            v3, v0, v2, Lrf2;-><init>(Lokhttp3/RequestBody; Ljava/util/concurrent/ConcurrentLinkedQueue;)V
+    goto                     +2h
+    move-object              v3, v1
+    const-class              v0, Lj11;
+    invoke-virtual           v9, v0, Lokhttp3/Request;->tag(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lj11;
+    if-nez                   v0, +004h
+    sget-object              v0, Ljf2;->d Lj11;
+    const-class              v2, Lzq;
+    invoke-virtual           v9, v2, Lokhttp3/Request;->tag(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lzq;
+    invoke-virtual           v9, Lokhttp3/Request;->newBuilder()Lokhttp3/Request$Builder;
+    move-result-object       v4
+    if-eqz                   v0, +018h
+    if-eqz                   v2, +016h
+    new-instance             v5, Lokhttp3/CacheControl$Builder;
+    invoke-direct            v5, Lokhttp3/CacheControl$Builder;-><init>()V
+    invoke-virtual           v5, Lokhttp3/CacheControl$Builder;->noCache()Lokhttp3/CacheControl$Builder;
+    move-result-object       v5
+    invoke-virtual           v5, Lokhttp3/CacheControl$Builder;->noStore()Lokhttp3/CacheControl$Builder;
+    move-result-object       v5
+    invoke-virtual           v5, Lokhttp3/CacheControl$Builder;->build()Lokhttp3/CacheControl;
+    move-result-object       v5
+    invoke-virtual           v4, v5, Lokhttp3/Request$Builder;->cacheControl(Lokhttp3/CacheControl;)Lokhttp3/Request$Builder;
+    invoke-virtual           v9, Lokhttp3/Request;->method()Ljava/lang/String;
+    move-result-object       v9
+    invoke-virtual           v4, v9, v3, Lokhttp3/Request$Builder;->method(Ljava/lang/String; Lokhttp3/RequestBody;)Lokhttp3/Request$Builder;
+    move-result-object       v9
+    invoke-virtual           v9, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
+    move-result-object       v4
+    invoke-static            v10, Lqf2;->a(Lokhttp3/Interceptor$Chain;)V
+    if-eqz                   v0, +07eh
+    if-nez                   v2, +004h
+    const/4                  v9, -1
+    goto                     +9h
+    sget-object              v9, Lpf2;->a [I
+    invoke-virtual           v2, Ljava/lang/Enum;->ordinal()I
+    move-result              v2
+    aget                     v9, v9, v2
+    const/4                  v2, 1
+    if-eq                    v9, v2, +05eh
+    const/4                  v2, 2
+    if-eq                    v9, v2, +04ch
+    const/4                  v2, 3
+    if-eq                    v9, v2, +02fh
+    const/4                  v2, 4
+    if-eq                    v9, v2, +023h
+    invoke-interface         v10, v4, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    goto/16                  +064h
+    move-exception           v0
+    move-object              v9, v0
+    move-object              v6, v9
+    move-object              v9, v1
+    goto/16                  +0aah
+    move-exception           v0
+    move-object              v9, v0
+    move-object              v2, v1
+    goto/16                  +0b0h
+    move-exception           v0
+    move-object              v9, v0
+    move-object              v2, v1
+    goto/16                  +0afh
+    move-exception           v0
+    move-object              v9, v0
+    move-object              v6, v9
+    move-object              v9, v1
+    goto/16                  +0b6h
+    move-exception           v0
+    move-object              v9, v0
+    move-object              v2, v1
+    goto/16                  +0bah
+    invoke-interface         v10, v4, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    invoke-virtual           v0, v9, Lj11;->j(Lokhttp3/Response;)Lokhttp3/Response;
+    move-result-object       v9
+    goto                     +3fh
+    invoke-interface         v10, v4, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    invoke-virtual           v0, v9, Lj11;->j(Lokhttp3/Response;)Lokhttp3/Response;
+    move-result-object       v9
+    goto                     +36h
+    invoke-virtual           v0, v4, Lj11;->f(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    if-eqz                   v9, +003h
+    goto                     +2fh
+    new-instance             v3, Lcom/drake/net/exception/NoCacheException;
+    const/4                  v7, 6
+    const/4                  v8, 0
+    const/4                  v5, 0
+    const/4                  v6, 0
+    invoke-direct/range      v3 ... v8, Lcom/drake/net/exception/NoCacheException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable; I Lhd0;)V
+    throw                    v3
+    invoke-virtual           v0, v4, Lj11;->f(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    if-nez                   v9, +020h
+    invoke-interface         v10, v4, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    invoke-virtual           v0, v9, Lj11;->j(Lokhttp3/Response;)Lokhttp3/Response;
+    move-result-object       v9
+    goto                     +16h
+    invoke-virtual           v0, v4, Lj11;->f(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    if-eqz                   v9, +003h
+    goto                     +fh
+    new-instance             v3, Lcom/drake/net/exception/NoCacheException;
+    const/4                  v7, 6
+    const/4                  v8, 0
+    const/4                  v5, 0
+    const/4                  v6, 0
+    invoke-direct/range      v3 ... v8, Lcom/drake/net/exception/NoCacheException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable; I Lhd0;)V
+    throw                    v3
+    invoke-interface         v10, v4, Lokhttp3/Interceptor$Chain;->proceed(Lokhttp3/Request;)Lokhttp3/Response;
+    move-result-object       v9
+    invoke-virtual           v9, Lokhttp3/Response;->body()Lokhttp3/ResponseBody;
+    move-result-object       v0
+    if-eqz                   v0, +02dh
+    const-class              v2, Lbg2;
+    invoke-virtual           v4, v2, Lokhttp3/Request;->tag(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Ljava/util/concurrent/ConcurrentLinkedQueue;
+    new-instance             v3, Lc91;
+    const/4                  v5, 5
+    invoke-direct            v3, v10, v5, Lc91;-><init>(Ljava/lang/Object; I)V
+    new-instance             v5, Ltf2;
+    invoke-direct            v5, v0, v2, v3, Ltf2;-><init>(Lokhttp3/ResponseBody; Ljava/util/concurrent/ConcurrentLinkedQueue; Lc91;)V
+    goto                     +19h
+    move-object              v6, v0
+    goto                     +31h
+    move-object              v2, v9
+    move-object              v9, v0
+    goto                     +39h
+    move-object              v2, v9
+    move-object              v9, v0
+    goto                     +3ah
+    move-object              v6, v0
+    goto                     +45h
+    move-object              v2, v9
+    move-object              v9, v0
+    goto                     +4bh
+    move-exception           v0
+    goto                     -eh
+    move-exception           v0
+    goto                     -eh
+    move-exception           v0
+    goto                     -dh
+    move-exception           v0
+    goto                     -ch
+    move-exception           v0
+    goto                     -ch
+    move-object              v5, v1
+    if-eqz                   v5, +00eh
+    invoke-virtual           v9, Lokhttp3/Response;->newBuilder()Lokhttp3/Response$Builder;
+    move-result-object       v0
+    invoke-virtual           v0, v5, Lokhttp3/Response$Builder;->body(Lokhttp3/ResponseBody;)Lokhttp3/Response$Builder;
+    move-result-object       v0
+    invoke-virtual           v0, Lokhttp3/Response$Builder;->build()Lokhttp3/Response;
+    move-result-object       v9
+    if-eqz                   v9, +006h
+    invoke-virtual           v9, Lokhttp3/Response;->body()Lokhttp3/ResponseBody;
+    move-result-object       v1
+    if-nez                   v1, +005h
+    invoke-static            v10, Lqf2;->b(Lokhttp3/Interceptor$Chain;)V
+    return-object            v9
+    new-instance             v3, Lcom/drake/net/exception/HttpFailureException;
+    const/4                  v7, 2
+    const/4                  v8, 0
+    const/4                  v5, 0
+    invoke-direct/range      v3 ... v8, Lcom/drake/net/exception/HttpFailureException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable; I Lhd0;)V
+    throw                    v3
+    move-exception           v0
+    goto                     +25h
+    throw                    v9
+    move-exception           v0
+    move-object              v9, v2
+    goto                     +21h
+    new-instance             v3, Lcom/drake/net/exception/NetUnknownHostException;
+    invoke-virtual           v9, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+    move-result-object       v5
+    const/4                  v7, 4
+    const/4                  v8, 0
+    const/4                  v6, 0
+    invoke-direct/range      v3 ... v8, Lcom/drake/net/exception/NetUnknownHostException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable; I Lhd0;)V
+    throw                    v3
+    new-instance             v3, Lcom/drake/net/exception/NetConnectException;
+    const/4                  v7, 2
+    const/4                  v8, 0
+    const/4                  v5, 0
+    invoke-direct/range      v3 ... v8, Lcom/drake/net/exception/NetConnectException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable; I Lhd0;)V
+    throw                    v3
+    new-instance             v0, Lcom/drake/net/exception/NetSocketTimeoutException;
+    invoke-virtual           v9, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+    move-result-object       v3
+    invoke-direct            v0, v4, v3, v9, Lcom/drake/net/exception/NetSocketTimeoutException;-><init>(Lokhttp3/Request; Ljava/lang/String; Ljava/lang/Throwable;)V
+    throw                    v0
+    if-eqz                   v9, +006h
+    invoke-virtual           v9, Lokhttp3/Response;->body()Lokhttp3/ResponseBody;
+    move-result-object       v1
+    if-nez                   v1, +005h
+    invoke-static            v10, Lqf2;->b(Lokhttp3/Interceptor$Chain;)V
+    throw                    v0
+    nop                      
+    fill-array-data-payload  b"\x0f\xefI0\xa0[\xec\x14\x81\xa5\xdaT<Q\x18m\x0e-f';\x02w]#Z\x06\x8c\x0cVD\xd6\x04\x842\x8a\x13v\x9d\x99\x84C\x80K\x14\x0b1\x94;yAn\t\x88g\x82p9@%\x00\xf30\xd1.\xc2k\x91" | \x0f\xef\x49\x30\xa0\x5b\xec\x14\x81\xa5\xda\x54\x3c\x51\x18\x6d\x0e\x2d\x66\x27\x3b\x02\x77\x5d\x23\x5a\x06\x8c\x0c\x56\x44\xd6\x04\x84\x32\x8a\x13\x76\x9d\x99\x84\x43\x80\x4b\x14\x0b\x31\x94\x3b\x79\x41\x6e\x09\x88\x67\x82\x70\x39\x40\x25\x00\xf3\x30\xd1\x2e\xc2\x6b\x91
+.end method

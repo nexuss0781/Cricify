@@ -1,0 +1,13 @@
+   154: 000000000006b44c  3932 FUNC    GLOBAL DEFAULT   14 Java_com_android_vending_networking_PlaylistCipher_seal
+   579: 0000000000064a90  1092 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace19detectFridaByFdScanEv
+   841: 00000000000643c4  1012 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace20detectFridaByThreadsEv
+   876: 0000000000064ed4  1648 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace23detectFridaByMemPatternEv
+   937: 000000000006485c   564 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace20detectFridaByModulesEv
+   938: 0000000000067f00  3636 FUNC    GLOBAL DEFAULT   14 _Z18AesDecrypt_decryptRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+   987: 0000000000066098   144 FUNC    GLOBAL DEFAULT   14 _ZN10AntiTamper10isTamperedEP7_JNIEnvP8_jobject
+  1263: 0000000000063560  1252 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace17detectFridaByPortEv
+  1312: 0000000000065c3c   960 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace14isLiveTvDeviceEP7_JNIEnvP8_jobject
+  1330: 000000000006a038  3736 FUNC    GLOBAL DEFAULT   14 Java_com_android_vending_networking_PlaylistCipher_open
+  1385: 00000000000640b4   784 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace22detectFridaByNamedPipeEv
+  1633: 0000000000063ba0  1300 FUNC    GLOBAL DEFAULT   14 _ZN15AntiTamperSpace17detectFridaByMapsEv
+  1786: 0000000000068fe4   580 FUNC    GLOBAL DEFAULT   14 Java_com_android_vending_networking_Baker_merge

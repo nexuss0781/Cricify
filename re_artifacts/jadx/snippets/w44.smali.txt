@@ -1,0 +1,298 @@
+# class Lw44; extends Lim3;  (dex=classes.dex)
+
+.method <init>(Lij3; Lk60;)V  access=0x10001
+    iput-object              v1, v0, Lw44;->x Lij3;
+    const/4                  v1, 2
+    invoke-direct            v0, v1, v2, Lim3;-><init>(I Lk60;)V
+    return-void              
+    nop                      
+    fill-array-data-payload  b'\xe9\x01X&\x98{\x1b,\x97<8\x00' | \xe9\x01\x58\x26\x98\x7b\x1b\x2c\x97\x3c\x38\x00
+.end method
+
+.method create(Ljava/lang/Object; Lk60;)Lk60;  access=0x11
+    new-instance             v1, Lw44;
+    iget-object              v0, v0, Lw44;->x Lij3;
+    invoke-direct            v1, v0, v2, Lw44;-><init>(Lij3; Lk60;)V
+    return-object            v1
+    fill-array-data-payload  b'\xa6;\tJmBSNi\xdc\xb1NC\xbe\xc4\x89\x02\xe2' | \xa6\x3b\x09\x4a\x6d\x42\x53\x4e\x69\xdc\xb1\x4e\x43\xbe\xc4\x89\x02\xe2
+.end method
+
+.method invoke(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    check-cast               v1, Lg70;
+    check-cast               v2, Lk60;
+    invoke-virtual           v0, v1, v2, Lw44;->create(Ljava/lang/Object; Lk60;)Lk60;
+    move-result-object       v0
+    check-cast               v0, Lw44;
+    sget-object              v1, Liw3;->a Liw3;
+    invoke-virtual           v0, v1, Lw44;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v0
+    return-object            v0
+    nop                      
+    fill-array-data-payload  b'\xb1\xdc\x91V\x8b\x8f6J:z&+\xecM\xb4\x00' | \xb1\xdc\x91\x56\x8b\x8f\x36\x4a\x3a\x7a\x26\x2b\xec\x4d\xb4\x00
+.end method
+
+.method invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;  access=0x11
+    move-object/from16       v0, v26
+    iget-object              v1, v0, Lw44;->x Lij3;
+    iget                     v2, v0, Lw44;->w I
+    const/4                  v3, 2
+    const/4                  v4, 0
+    const-string             v5, "Origin"
+    const-string             v6, "Referer"
+    const-string             v7, "User-Agent"
+    const/4                  v8, 1
+    const/4                  v9, 0
+    if-eqz                   v2, +027h
+    if-ne                    v2, v8, +01fh
+    iget                     v1, v0, Lw44;->v I
+    iget                     v2, v0, Lw44;->u I
+    iget-object              v10, v0, Lw44;->t Ljava/util/Set;
+    iget-object              v11, v0, Lw44;->s Ljava/util/ArrayDeque;
+    iget-object              v12, v0, Lw44;->r Ljava/util/Map;
+    iget-object              v13, v0, Lw44;->q Ljava/lang/String;
+    iget-object              v14, v0, Lw44;->p Ljava/util/Map;
+    invoke-static/range      v27, Luz;->I(Ljava/lang/Object;)V
+    move-object/from16       v3, v27
+    move/from16              v16, v4
+    move-object/from16       v18, v9
+    goto/16                  +12fh
+    move-object/from16       v18, v9
+    goto/16                  +1ceh
+    const-string             v0, "call to 'resume' before 'invoke' with coroutine"
+    invoke-static            v0, Lc;->h(Ljava/lang/String;)V
+    return-object            v9
+    invoke-static/range      v27, Luz;->I(Ljava/lang/Object;)V
+    iget-object              v2, v1, Lij3;->a Ljava/lang/String;
+    invoke-static            v2, Luz;->E(Ljava/lang/String;)Lfj3;
+    move-result-object       v2
+    iget-object              v1, v1, Lij3;->e Ljava/util/Map;
+    iget-object              v10, v2, Lfj3;->b Ljava/util/Map;
+    new-array                v11, v3, [Ljava/util/Map;
+    aput-object              v1, v11, v4
+    aput-object              v10, v11, v8
+    invoke-static            v11, Luz;->w([Ljava/util/Map;)Lwt1;
+    move-result-object       v1
+    invoke-virtual           v1, v7, Lwt1;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object       v10
+    check-cast               v10, Ljava/lang/String;
+    if-nez                   v10, +004h
+    const-string             v10, "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+    new-instance             v11, Ljava/util/LinkedHashMap;
+    invoke-direct            v11, Ljava/util/LinkedHashMap;-><init>()V
+    invoke-virtual           v1, Lwt1;->entrySet()Ljava/util/Set;
+    move-result-object       v12
+    check-cast               v12, Lxt1;
+    invoke-virtual           v12, Lxt1;->iterator()Ljava/util/Iterator;
+    move-result-object       v12
+    invoke-interface         v12, Ljava/util/Iterator;->hasNext()Z
+    move-result              v13
+    if-eqz                   v13, +026h
+    invoke-interface         v12, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v13
+    check-cast               v13, Ljava/util/Map$Entry;
+    invoke-interface         v13, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    move-result-object       v14
+    check-cast               v14, Ljava/lang/String;
+    invoke-static            v14, v6, v8, Lxj3;->D(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v15
+    if-nez                   v15, -016h
+    invoke-static            v14, v5, v8, Lxj3;->D(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v14
+    if-nez                   v14, -01ch
+    invoke-interface         v13, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    move-result-object       v14
+    invoke-interface         v13, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    move-result-object       v13
+    invoke-virtual           v11, v14, v13, Ljava/util/AbstractMap;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+    goto                     -29h
+    new-instance             v12, Ljava/util/ArrayDeque;
+    invoke-direct            v12, Ljava/util/ArrayDeque;-><init>()V
+    new-instance             v13, Lzt3;
+    iget-object              v2, v2, Lfj3;->a Ljava/lang/String;
+    new-instance             v14, Ljava/lang/Integer;
+    invoke-direct            v14, v4, Ljava/lang/Integer;-><init>(I)V
+    invoke-direct            v13, v2, v9, v14, Lzt3;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-virtual           v12, v13, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
+    new-instance             v2, Ljava/util/LinkedHashSet;
+    invoke-direct            v2, Ljava/util/LinkedHashSet;-><init>()V
+    move-object              v13, v12
+    move-object              v12, v11
+    move-object              v11, v13
+    move-object              v14, v1
+    move                     v1, v4
+    move-object              v13, v10
+    move-object              v10, v2
+    invoke-interface         v11, Ljava/util/Collection;->isEmpty()Z
+    move-result              v2
+    if-nez                   v2, -088h
+    const/4                  v2, 6
+    if-ge                    v1, v2, -08bh
+    invoke-interface         v0, Lk60;->getContext()Lu60;
+    move-result-object       v2
+    invoke-static            v2, Lyf2;->q(Lu60;)V
+    invoke-virtual           v11, Ljava/util/ArrayDeque;->removeFirst()Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lzt3;
+    iget-object              v15, v2, Lzt3;->p Ljava/lang/Object;
+    check-cast               v15, Ljava/lang/String;
+    move/from16              v16, v4
+    iget-object              v4, v2, Lzt3;->q Ljava/lang/Object;
+    check-cast               v4, Ljava/lang/String;
+    iget-object              v2, v2, Lzt3;->r Ljava/lang/Object;
+    check-cast               v2, Ljava/lang/Number;
+    invoke-virtual           v2, Ljava/lang/Number;->intValue()I
+    move-result              v2
+    invoke-interface         v10, v15, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+    move-result              v17
+    if-eqz                   v17, +11ah
+    invoke-static            v7, v13, Ljava/util/Collections;->singletonMap(Ljava/lang/Object; Ljava/lang/Object;)Ljava/util/Map;
+    move-result-object       v17
+    invoke-virtual/range     v17, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    if-eqz                   v4, +00ch
+    invoke-static            v6, v4, Ljava/util/Collections;->singletonMap(Ljava/lang/Object; Ljava/lang/Object;)Ljava/util/Map;
+    move-result-object       v4
+    invoke-virtual           v4, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-object/from16       v18, v9
+    goto                     +4h
+    move-object              v4, v9
+    move-object/from16       v18, v4
+    const/4                  v9, 3
+    new-array                v9, v9, [Ljava/util/Map;
+    aput-object              v14, v9, v16
+    aput-object              v17, v9, v8
+    aput-object              v4, v9, v3
+    invoke-static            v9, Luz;->w([Ljava/util/Map;)Lwt1;
+    move-result-object       v4
+    new-instance             v9, Lokhttp3/Request$Builder;
+    invoke-direct            v9, Lokhttp3/Request$Builder;-><init>()V
+    invoke-virtual           v9, v15, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
+    move-result-object       v9
+    invoke-virtual           v4, Lwt1;->entrySet()Ljava/util/Set;
+    move-result-object       v4
+    check-cast               v4, Lxt1;
+    invoke-virtual           v4, Lxt1;->iterator()Ljava/util/Iterator;
+    move-result-object       v4
+    invoke-interface         v4, Ljava/util/Iterator;->hasNext()Z
+    move-result              v15
+    if-eqz                   v15, +01bh
+    invoke-interface         v4, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v15
+    check-cast               v15, Ljava/util/Map$Entry;
+    invoke-interface         v15, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    move-result-object       v17
+    move-object/from16       v3, v17
+    check-cast               v3, Ljava/lang/String;
+    invoke-interface         v15, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    move-result-object       v15
+    check-cast               v15, Ljava/lang/String;
+    invoke-virtual           v9, v3, v15, Lokhttp3/Request$Builder;->header(Ljava/lang/String; Ljava/lang/String;)Lokhttp3/Request$Builder;
+    const/4                  v3, 2
+    goto                     -1eh
+    invoke-virtual           v9, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
+    move-result-object       v3
+    add-int/lit8             v1, v1, 1
+    sget-object              v4, Lx44;->a Ljava/util/Set;
+    iput-object              v14, v0, Lw44;->p Ljava/util/Map;
+    iput-object              v13, v0, Lw44;->q Ljava/lang/String;
+    iput-object              v12, v0, Lw44;->r Ljava/util/Map;
+    iput-object              v11, v0, Lw44;->s Ljava/util/ArrayDeque;
+    iput-object              v10, v0, Lw44;->t Ljava/util/Set;
+    iput                     v1, v0, Lw44;->u I
+    iput                     v2, v0, Lw44;->v I
+    iput                     v8, v0, Lw44;->w I
+    invoke-static            v3, v0, Lx44;->d(Lokhttp3/Request; Lw44;)Ljava/lang/Object;
+    move-result-object       v3
+    sget-object              v4, Lh70;->p Lh70;
+    if-ne                    v3, v4, +003h
+    return-object            v4
+    move/from16              v25, v2
+    move                     v2, v1
+    move/from16              v1, v25
+    check-cast               v3, Lbl2;
+    if-nez                   v3, +004h
+    goto/16                  +08eh
+    iget-object              v4, v3, Lbl2;->q Ljava/lang/Object;
+    iget-object              v3, v3, Lbl2;->p Ljava/lang/Object;
+    sget-object              v9, Lx44;->a Ljava/util/Set;
+    move-object              v9, v4
+    check-cast               v9, Ljava/lang/String;
+    move-object              v15, v3
+    check-cast               v15, Ljava/lang/String;
+    invoke-static            v9, v15, Lx44;->k(Ljava/lang/String; Ljava/lang/String;)Lp44;
+    move-result-object       v9
+    if-eqz                   v9, +04ch
+    iget-object              v1, v9, Lp44;->a Ljava/lang/String;
+    iget-object              v2, v9, Lp44;->b Ljava/lang/String;
+    iget-object              v3, v9, Lp44;->c Ljava/lang/String;
+    new-instance             v4, Lbl2;
+    invoke-direct            v4, v5, v3, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    new-instance             v5, Ljava/lang/StringBuilder;
+    invoke-direct            v5, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual           v5, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string             v3, "/"
+    invoke-virtual           v5, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual           v5, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object       v3
+    new-instance             v5, Lbl2;
+    invoke-direct            v5, v6, v3, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    new-instance             v3, Lbl2;
+    invoke-direct            v3, v7, v13, Lbl2;-><init>(Ljava/lang/Object; Ljava/lang/Object;)V
+    filled-new-array         v4, v5, v3, [Lbl2;
+    move-result-object       v3
+    invoke-static            v3, Lgv1;->l0([Lbl2;)Ljava/util/Map;
+    move-result-object       v3
+    const/4                  v4, 2
+    new-array                v4, v4, [Ljava/util/Map;
+    aput-object              v12, v4, v16
+    aput-object              v3, v4, v8
+    invoke-static            v4, Luz;->w([Ljava/util/Map;)Lwt1;
+    move-result-object       v23
+    iget-object              v0, v0, Lw44;->x Lij3;
+    const/16                 v22, 4
+    const/16                 v24, 232
+    move-object/from16       v19, v0
+    move-object/from16       v20, v1
+    move-object/from16       v21, v2
+    invoke-static/range      v19 ... v24, Lij3;->a(Lij3; Ljava/lang/String; Ljava/lang/String; I Ljava/util/Map; I)Lij3;
+    move-result-object       v0
+    return-object            v0
+    const/4                  v9, 2
+    if-ge                    v1, v9, +02fh
+    check-cast               v4, Ljava/lang/String;
+    move-object              v15, v3
+    check-cast               v15, Ljava/lang/String;
+    invoke-static            v4, v15, Lx44;->e(Ljava/lang/String; Ljava/lang/String;)Ljava/util/List;
+    move-result-object       v4
+    invoke-interface         v4, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    move-result-object       v4
+    invoke-interface         v4, Ljava/util/Iterator;->hasNext()Z
+    move-result              v15
+    if-eqz                   v15, +01ch
+    invoke-interface         v4, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object       v15
+    check-cast               v15, Ljava/lang/String;
+    new-instance             v8, Lzt3;
+    add-int/lit8             v9, v1, 1
+    new-instance             v0, Ljava/lang/Integer;
+    invoke-direct            v0, v9, Ljava/lang/Integer;-><init>(I)V
+    invoke-direct            v8, v15, v3, v0, Lzt3;-><init>(Ljava/lang/Object; Ljava/lang/Object; Ljava/lang/Object;)V
+    invoke-virtual           v11, v8, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
+    const/4                  v8, 1
+    move-object/from16       v0, v26
+    const/4                  v9, 2
+    goto                     -1fh
+    move-object/from16       v0, v26
+    move                     v1, v2
+    move/from16              v4, v16
+    move-object/from16       v9, v18
+    const/4                  v3, 2
+    const/4                  v8, 1
+    goto/16                  -144h
+    move-object/from16       v0, v26
+    move/from16              v4, v16
+    goto/16                  -14ah
+    return-object            v18
+    move-exception           v0
+    throw                    v0
+    fill-array-data-payload  b'R\x1d}A\x91\x18\xb0\xf0\xbd0\x04\x15P\x7fV\x0b?\x15\x8c\xa0\xe5\x7f\xac\xb4[\xe9,\x014\x19Ue\xbd\xfc\xae\x00' | \x52\x1d\x7d\x41\x91\x18\xb0\xf0\xbd\x30\x04\x15\x50\x7f\x56\x0b\x3f\x15\x8c\xa0\xe5\x7f\xac\xb4\x5b\xe9\x2c\x01\x34\x19\x55\x65\xbd\xfc\xae\x00
+.end method

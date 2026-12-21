@@ -1,0 +1,192 @@
+# class Lcom/android/vending/fragments/HomeFragment; extends Lj21;  (dex=classes.dex)
+
+.method <clinit>()V  access=0x10008
+    new-instance             v0, Lvt2;
+    const-string             v1, "binding"
+    const-string             v2, "getBinding()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;"
+    const-class              v3, Lcom/android/vending/fragments/HomeFragment;
+    invoke-direct            v0, v3, v1, v2, Lvt2;-><init>(Ljava/lang/Class; Ljava/lang/String; Ljava/lang/String;)V
+    const/4                  v1, 1
+    new-array                v1, v1, [Lal1;
+    const/4                  v2, 0
+    aput-object              v0, v1, v2
+    sput-object              v1, Lcom/android/vending/fragments/HomeFragment;->u0 [Lal1;
+    return-void              
+    fill-array-data-payload  b'\xf8\x10\xefgU\x80@1\x11\xee\x1eX\x16\xcb\x06\xec[z\xe5\x95K6\t\xc8\xe4;\xa8.*\xcf\x08Ci\x048I\xdaF\xa7e\x9b\xa1\xc4m\xaan\xfe\xc7e\xe1*kWq' | \xf8\x10\xef\x67\x55\x80\x40\x31\x11\xee\x1e\x58\x16\xcb\x06\xec\x5b\x7a\xe5\x95\x4b\x36\x09\xc8\xe4\x3b\xa8\x2e\x2a\xcf\x08\x43\x69\x04\x38\x49\xda\x46\xa7\x65\x9b\xa1\xc4\x6d\xaa\x6e\xfe\xc7\x65\xe1\x2a\x6b\x57\x71
+.end method
+
+.method <init>()V  access=0x10001
+    const                    v0, 2131558487
+    invoke-direct            v3, v0, Lj21;-><init>(I)V
+    new-instance             v0, Lza;
+    const/4                  v1, 4
+    invoke-direct            v0, v3, v1, Lza;-><init>(Landroid/content/ComponentCallbacks; I)V
+    new-instance             v1, Lrv;
+    const/4                  v2, 2
+    invoke-direct            v1, v3, v0, v2, Lrv;-><init>(Lj21; Lp41; I)V
+    sget-object              v0, Lrm1;->r Lrm1;
+    invoke-static            v0, v1, Ljy3;->p(Lrm1; Lp41;)Ljm1;
+    move-result-object       v0
+    iput-object              v0, v3, Lcom/android/vending/fragments/HomeFragment;->p0 Ljm1;
+    const-class              v0, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+    invoke-static            v3, v0, Ldv3;->L(Lj21; Ljava/lang/Class;)Ls31;
+    move-result-object       v0
+    iput-object              v0, v3, Lcom/android/vending/fragments/HomeFragment;->q0 Ls31;
+    new-instance             v0, Lib1;
+    const/4                  v1, 1
+    invoke-direct            v0, v3, v1, Lib1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    new-instance             v1, Ltm3;
+    invoke-direct            v1, v0, Ltm3;-><init>(Lp41;)V
+    iput-object              v1, v3, Lcom/android/vending/fragments/HomeFragment;->r0 Ltm3;
+    new-instance             v0, Lib1;
+    invoke-direct            v0, v3, v2, Lib1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    new-instance             v1, Ltm3;
+    invoke-direct            v1, v0, Ltm3;-><init>(Lp41;)V
+    iput-object              v1, v3, Lcom/android/vending/fragments/HomeFragment;->s0 Ltm3;
+    new-instance             v0, Lt2;
+    const/16                 v1, 21
+    invoke-direct            v0, v1, Lt2;-><init>(I)V
+    new-instance             v1, Ltm3;
+    invoke-direct            v1, v0, Ltm3;-><init>(Lp41;)V
+    iput-object              v1, v3, Lcom/android/vending/fragments/HomeFragment;->t0 Ltm3;
+    return-void              
+    fill-array-data-payload  b'\x83\xcd\x82D\x8ez\xd5\x1c\xf3&pO\x0e\xca\xf9L\x0eCIGb\xe9\x98r\x1fLYFJjh\x0e[\xf8\xf6lp\x90\x18\x011\x1f' | \x83\xcd\x82\x44\x8e\x7a\xd5\x1c\xf3\x26\x70\x4f\x0e\xca\xf9\x4c\x0e\x43\x49\x47\x62\xe9\x98\x72\x1f\x4c\x59\x46\x4a\x6a\x68\x0e\x5b\xf8\xf6\x6c\x70\x90\x18\x01\x31\x1f
+.end method
+
+.method B(Landroid/view/View;)V  access=0x11
+    invoke-virtual           v8, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->M()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+    move-result-object       v8
+    iget-object              v8, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->b Landroid/widget/TextView;
+    const-string             v0, "Live Events"
+    filled-new-array         v0, [Ljava/lang/Object;
+    move-result-object       v0
+    const                    v1, 2132017335
+    invoke-virtual           v7, v1, v0, Lj21;->j(I [Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object       v0
+    invoke-virtual           v8, v0, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->M()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+    move-result-object       v8
+    iget-object              v8, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->c Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;
+    iget-object              v8, v8, Lcom/cricfytv/sports/databinding/ErrorLayoutBinding;->c Lcom/google/android/material/button/MaterialButton;
+    new-instance             v0, Lrm;
+    const/4                  v1, 7
+    invoke-direct            v0, v7, v1, Lrm;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v8, v0, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->M()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+    move-result-object       v8
+    iget-object              v0, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->a Landroidx/recyclerview/widget/RecyclerView;
+    iget-object              v1, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->f Landroidx/recyclerview/widget/RecyclerView;
+    iget-object              v2, v7, Lcom/android/vending/fragments/HomeFragment;->s0 Ltm3;
+    invoke-virtual           v2, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lrq0;
+    invoke-virtual           v0, v2, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Lbx2;)V
+    iget-object              v0, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->e Lcom/cricfytv/sports/databinding/MessageLyBinding;
+    invoke-static            v0, Ll23;->h0(Lcom/cricfytv/sports/databinding/MessageLyBinding;)V
+    iget-object              v8, v8, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;->g Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;
+    new-instance             v0, Lba1;
+    const/4                  v2, 1
+    invoke-direct            v0, v7, v2, Lba1;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v8, v0, Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->setOnRefreshListener(Lmm3;)V
+    new-instance             v8, Lz20;
+    iget-object              v0, v7, Lcom/android/vending/fragments/HomeFragment;->r0 Ltm3;
+    invoke-virtual           v0, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lzp1;
+    iget-object              v3, v7, Lcom/android/vending/fragments/HomeFragment;->t0 Ltm3;
+    invoke-virtual           v3, Ltm3;->getValue()Ljava/lang/Object;
+    move-result-object       v3
+    check-cast               v3, Lml;
+    const/4                  v4, 2
+    new-array                v5, v4, [Lbx2;
+    const/4                  v6, 0
+    aput-object              v0, v5, v6
+    aput-object              v3, v5, v2
+    invoke-direct            v8, v5, Lz20;-><init>([Lbx2;)V
+    invoke-virtual           v7, Lj21;->F()Ldb;
+    move-result-object       v0
+    invoke-static            v0, Ll23;->L(Landroid/content/Context;)Z
+    move-result              v0
+    if-eqz                   v0, +009h
+    invoke-virtual           v1, v6, v6, v6, v6, Landroid/view/View;->setPadding(I I I I)V
+    const/4                  v0, 3
+    invoke-static            v1, v6, v0, v8, v4, Ll23;->X(Landroidx/recyclerview/widget/RecyclerView; Z I Lz20; I)V
+    invoke-virtual           v1, v8, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Lbx2;)V
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->N()Ln14;
+    move-result-object       v8
+    iget-object              v8, v8, Ln14;->l Lb70;
+    invoke-virtual           v7, Lj21;->k()Lt31;
+    move-result-object       v0
+    new-instance             v1, Lhb1;
+    invoke-direct            v1, v7, v6, Lhb1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    new-instance             v3, Ljb1;
+    invoke-direct            v3, v1, v6, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v8, v0, v3, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->N()Ln14;
+    move-result-object       v8
+    iget-object              v8, v8, Ln14;->j Lki3;
+    invoke-static            v8, Lgh1;->E(Lpy0;)Lb70;
+    move-result-object       v8
+    invoke-virtual           v7, Lj21;->k()Lt31;
+    move-result-object       v0
+    new-instance             v1, Lhb1;
+    invoke-direct            v1, v7, v2, Lhb1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    new-instance             v2, Ljb1;
+    invoke-direct            v2, v1, v6, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v8, v0, v2, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v7, Lcom/android/vending/fragments/HomeFragment;->N()Ln14;
+    move-result-object       v8
+    iget-object              v8, v8, Ln14;->i Lb70;
+    invoke-virtual           v7, Lj21;->k()Lt31;
+    move-result-object       v0
+    new-instance             v1, Lhb1;
+    invoke-direct            v1, v7, v4, Lhb1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    new-instance             v2, Ljb1;
+    invoke-direct            v2, v1, v6, Ljb1;-><init>(Lr41; I)V
+    invoke-virtual           v8, v0, v2, Lrp1;->d(Lmn1; Lyi2;)V
+    invoke-virtual           v7, Lj21;->F()Ldb;
+    move-result-object       v8
+    check-cast               v8, Lcom/android/vending/activities/MainActivity;
+    new-instance             v0, Lib1;
+    invoke-direct            v0, v7, v6, Lib1;-><init>(Lcom/android/vending/fragments/HomeFragment; I)V
+    iput-object              v0, v8, Lcom/android/vending/activities/MainActivity;->H Lp41;
+    return-void              
+    nop                      
+    fill-array-data-payload  b'U>.<\xed\xba\xe6\x14H\xd2\x8aq5\xae\x95W\xb2\x13\xb8\xfd_\x8e#9ZV\xe5\xc0-\xfa\x12\x1e\x03\xdd' | \x55\x3e\x2e\x3c\xed\xba\xe6\x14\x48\xd2\x8a\x71\x35\xae\x95\x57\xb2\x13\xb8\xfd\x5f\x8e\x23\x39\x5a\x56\xe5\xc0\x2d\xfa\x12\x1e\x03\xdd
+.end method
+
+.method M()Lcom/cricfytv/sports/databinding/FragmentHomeBinding;  access=0x11
+    sget-object              v0, Lcom/android/vending/fragments/HomeFragment;->u0 [Lal1;
+    const/4                  v1, 0
+    aget-object              v0, v0, v1
+    iget-object              v1, v2, Lcom/android/vending/fragments/HomeFragment;->q0 Ls31;
+    invoke-virtual           v1, v2, v0, Ls31;->d1(Ljava/lang/Object; Lal1;)Ljava/lang/Object;
+    move-result-object       v2
+    check-cast               v2, Lcom/cricfytv/sports/databinding/FragmentHomeBinding;
+    return-object            v2
+    fill-array-data-payload  b'%\xe4\xcaO\x8d\x1aOE\xee\x13\x1cd\x92\xdaL\x00' | \x25\xe4\xca\x4f\x8d\x1a\x4f\x45\xee\x13\x1c\x64\x92\xda\x4c\x00
+.end method
+
+.method N()Ln14;  access=0x11
+    iget-object              v0, v0, Lcom/android/vending/fragments/HomeFragment;->p0 Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Ln14;
+    return-object            v0
+    nop                      
+    fill-array-data-payload  b'\x9d]\x1bO%\xb2\xfe_\xbc\xc411j\xfdp\x8ds\r\xf2*\xd4\x00' | \x9d\x5d\x1b\x4f\x25\xb2\xfe\x5f\xbc\xc4\x31\x31\x6a\xfd\x70\x8d\x73\x0d\xf2\x2a\xd4\x00
+.end method
+
+.method a(Ljava/lang/String;)V  access=0x11
+    invoke-virtual           v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v1, Lcom/android/vending/fragments/HomeFragment;->N()Ln14;
+    move-result-object       v1
+    iget-object              v1, v1, Ln14;->f Lki3;
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4                  v0, 0
+    invoke-virtual           v1, v0, v2, Lki3;->k(Ljava/lang/Object; Ljava/lang/Object;)Z
+    return-void              
+    nop                      
+    fill-array-data-payload  b'<\xb1\x1e\n\xb1\xdb\xec&\x9a^\xd1q\xbb0\x02+"%8\xd3\xaf\xef1M\x9b7y\xf9)/B!\xd9\xe8\x07\xb4\xb2\xbd' | \x3c\xb1\x1e\x0a\xb1\xdb\xec\x26\x9a\x5e\xd1\x71\xbb\x30\x02\x2b\x22\x25\x38\xd3\xaf\xef\x31\x4d\x9b\x37\x79\xf9\x29\x2f\x42\x21\xd9\xe8\x07\xb4\xb2\xbd
+.end method

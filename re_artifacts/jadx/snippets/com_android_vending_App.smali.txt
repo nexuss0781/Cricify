@@ -1,0 +1,135 @@
+# class Lcom/android/vending/App; extends Landroid/app/Application;  (dex=classes.dex)
+
+.method onCreate()V  access=0x11
+    invoke-static            Lob;->k()V
+    invoke-super             v5, Landroid/app/Application;->onCreate()V
+    iget-object              v0, v5, Lcom/android/vending/App;->r Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Landroid/content/SharedPreferences;
+    const-string             v1, "has_crash_handling"
+    const/4                  v2, 1
+    invoke-interface         v0, v1, v2, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z
+    move-result              v0
+    if-eqz                   v0, +00fh
+    sget-object              v0, Ln70;->a Ln70;
+    sput-object              v5, Ln70;->b Landroid/app/Application;
+    invoke-static            Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+    move-result-object       v1
+    sput-object              v1, Ln70;->c Ljava/lang/Thread$UncaughtExceptionHandler;
+    invoke-static            v0, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+    new-instance             v0, Lg5;
+    invoke-direct            v0, v5, v2, Lg5;-><init>(Ljava/lang/Object; I)V
+    invoke-virtual           v5, v0, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+    iget-object              v0, v5, Lcom/android/vending/App;->r Ljm1;
+    invoke-interface         v0, Ljm1;->getValue()Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Landroid/content/SharedPreferences;
+    const-string             v1, "cashraven_enabled"
+    invoke-interface         v0, v1, v2, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String; Z)Z
+    move-result              v0
+    if-eqz                   v0, +005h
+    invoke-virtual           v5, Lcom/android/vending/App;->a()V
+    const-class              v0, Lcom/google/firebase/messaging/FirebaseMessaging;
+    monitor-enter            v0
+    invoke-static            Lcom/google/firebase/FirebaseApp;->getInstance()Lcom/google/firebase/FirebaseApp;
+    move-result-object       v1
+    invoke-static            v1, Lcom/google/firebase/messaging/FirebaseMessaging;->getInstance(Lcom/google/firebase/FirebaseApp;)Lcom/google/firebase/messaging/FirebaseMessaging;
+    move-result-object       v1
+    monitor-exit             v0
+    invoke-virtual           v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object              v0, v1, Lcom/google/firebase/messaging/FirebaseMessaging;->i Li85;
+    new-instance             v1, Lhr0;
+    const/16                 v2, 17
+    invoke-direct            v1, v2, Lhr0;-><init>(I)V
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sget-object              v2, Leo3;->a Lb91;
+    new-instance             v3, Li85;
+    invoke-direct            v3, Li85;-><init>()V
+    new-instance             v4, Ljt4;
+    invoke-direct            v4, v2, v1, v3, Ljt4;-><init>(Ljava/util/concurrent/Executor; Lfl3; Li85;)V
+    iget-object              v1, v0, Li85;->b Ls95;
+    invoke-virtual           v1, v4, Ls95;->d(Lz25;)V
+    invoke-virtual           v0, Li85;->r()V
+    invoke-static            Lcom/google/firebase/FirebaseApp;->getInstance()Lcom/google/firebase/FirebaseApp;
+    move-result-object       v0
+    const-class              v1, Lsz2;
+    invoke-virtual           v0, v1, Lcom/google/firebase/FirebaseApp;->get(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object       v0
+    check-cast               v0, Lsz2;
+    invoke-virtual           v0, Lsz2;->c()Lix0;
+    move-result-object       v0
+    invoke-virtual           v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v0, Lix0;->e()Li85;
+    invoke-virtual           v0, Lix0;->a()Li85;
+    new-instance             v1, Lxa;
+    const/4                  v2, 0
+    invoke-direct            v1, v0, v2, Lxa;-><init>(Ljava/lang/Object; I)V
+    iget-object              v3, v0, Lix0;->j Lr32;
+    monitor-enter            v3
+    iget-object              v4, v3, Lr32;->p Ljava/lang/Object;
+    check-cast               v4, Ljava/util/concurrent/CopyOnWriteArraySet;
+    invoke-virtual           v4, v1, Ljava/util/concurrent/CopyOnWriteArraySet;->add(Ljava/lang/Object;)Z
+    invoke-virtual           v3, Lr32;->b()V
+    monitor-exit             v3
+    sget-object              v1, Ljf2;->a Landroid/content/Context;
+    const-string             v1, "cric_api2"
+    invoke-virtual           v0, v1, Lix0;->b(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    const-string             v1, "/"
+    invoke-static            v0, v1, v2, Lxj3;->B(Ljava/lang/String; Ljava/lang/String; Z)Z
+    move-result              v3
+    if-eqz                   v3, +004h
+    const-string             v1, ""
+    invoke-virtual           v0, v1, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object       v0
+    new-instance             v1, Lva;
+    invoke-direct            v1, v5, v2, Lva;-><init>(Lcom/android/vending/App; I)V
+    sput-object              v0, Ljf2;->b Ljava/lang/String;
+    sput-object              v5, Ljf2;->a Landroid/content/Context;
+    new-instance             v5, Lokhttp3/OkHttpClient$Builder;
+    invoke-direct            v5, Lokhttp3/OkHttpClient$Builder;-><init>()V
+    invoke-virtual           v1, v5, Lva;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual           v5, Lokhttp3/OkHttpClient$Builder;->interceptors()Ljava/util/List;
+    move-result-object       v0
+    sget-object              v1, Lqf2;->a Lqf2;
+    invoke-interface         v0, v1, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result              v0
+    if-nez                   v0, +005h
+    invoke-virtual           v5, v1, Lokhttp3/OkHttpClient$Builder;->addInterceptor(Lokhttp3/Interceptor;)Lokhttp3/OkHttpClient$Builder;
+    invoke-virtual           v5, Lokhttp3/OkHttpClient$Builder;->build()Lokhttp3/OkHttpClient;
+    move-result-object       v5
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual           v5, Lokhttp3/OkHttpClient;->interceptors()Ljava/util/List;
+    move-result-object       v0
+    invoke-interface         v0, v1, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result              v0
+    if-nez                   v0, +00eh
+    invoke-virtual           v5, Lokhttp3/OkHttpClient;->newBuilder()Lokhttp3/OkHttpClient$Builder;
+    move-result-object       v5
+    invoke-virtual           v5, v1, Lokhttp3/OkHttpClient$Builder;->addInterceptor(Lokhttp3/Interceptor;)Lokhttp3/OkHttpClient$Builder;
+    move-result-object       v5
+    invoke-virtual           v5, Lokhttp3/OkHttpClient$Builder;->build()Lokhttp3/OkHttpClient;
+    move-result-object       v5
+    sput-object              v5, Ljf2;->c Lokhttp3/OkHttpClient;
+    invoke-virtual           v5, Lokhttp3/OkHttpClient;->cache()Lokhttp3/Cache;
+    move-result-object       v5
+    if-eqz                   v5, +00fh
+    new-instance             v0, Lj11;
+    invoke-static            v5, Lokhttp3/OkHttpUtils;->diskLruCache(Lokhttp3/Cache;)Lokhttp3/internal/cache/DiskLruCache;
+    move-result-object       v5
+    invoke-virtual           v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-direct            v0, v5, Lj11;-><init>(Lokhttp3/internal/cache/DiskLruCache;)V
+    goto                     +2h
+    const/4                  v0, 0
+    sput-object              v0, Ljf2;->d Lj11;
+    return-void              
+    move-exception           v5
+    monitor-exit             v3
+    throw                    v5
+    move-exception           v5
+    monitor-exit             v0
+    throw                    v5
+    nop                      
+    fill-array-data-payload  b'\n\xbc%(\n\x90\x1a\x80e\xfew?\xef[\x9e\xa0\xd4,I\xd4\x7f\xc4\xb6;\xf7\x00' | \x0a\xbc\x25\x28\x0a\x90\x1a\x80\x65\xfe\x77\x3f\xef\x5b\x9e\xa0\xd4\x2c\x49\xd4\x7f\xc4\xb6\x3b\xf7\x00
+.end method

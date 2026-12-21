@@ -1,0 +1,6 @@
+# sub_69b4c va=0x69b4c size=20
+0x069b4c: stp      x29, x30, [sp, #-0x10]!                    
+0x069b50: mov      x29, sp                                    
+0x069b54: adrp     x0, #0x40000                               
+0x069b58: add      x0, x0, #0x832                             -> str@0x40832 'vector'
+0x069b5c: bl       #0x67928                                   -> sub_67928
